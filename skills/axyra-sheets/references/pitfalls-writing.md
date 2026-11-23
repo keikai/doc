@@ -5,6 +5,18 @@ the project resolves: confirm it by writing, saving, reopening and reading back.
 
 ## Workbook, sheets and cells
 
+- `Workbook.create()` starts with no sheets. There is no `sheetNames()` method:
+  iterate `sheets()` and read `name()`, or use `sheetCount()` and `sheet(i)`.
+  `createSheet` appends; use `insertSheet` / `moveSheet` for a different tab order.
+- `usedRange()` returns null for an empty sheet. A range has no A1-address method:
+  use its zero-based bounds and `new CellRef(sheetIndex, row, column).a1()` for a cell.
+- `freezePanes(rows, cols)` does not change `activeCell()`. When selection matters,
+  explicitly call `setActiveCell(a1, null)`.
+- Resolve a template's defined name with `NamedRange named = wb.findName(name)`;
+  reject a missing (`null`) name, then use `named.asRange()`. `wb.range("LineItems")`
+  does not resolve that name and throws `reference names no sheet`. A signature
+  accepting `String` does not establish named-reference semantics. Keep the
+  resulting range inside the owning workbook's lifetime.
 - `Sheet`, `Range` and `Cell` are views of the workbook. After `close()`, reading or
   writing through them throws `IllegalStateException` (for example `Range.values()`),
   while plain coordinate getters such as `firstRow()` may still answer; that does

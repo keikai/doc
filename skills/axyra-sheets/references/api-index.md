@@ -1,15 +1,6 @@
 # Axyra Sheets API index — 1.0.0-Beta-Eval
 
-Generated with `javap -public` from `axyra-sheets-1.0.0-Beta-Eval.jar` (every public
-type except `internal`). One member per line: `Type.method(params) → return`. The
-`io.keikai.axyra.sheets.` and `java.*` package prefixes are dropped, nested types are
-written `Outer.Inner`, and each type line (`Type :: kind in package`) gives the import.
-Signatures only: behavior is in SKILL.md and the pitfalls files.
-
-**Do not read this file whole — grep it**, for example:
-`grep -E '^Sheet\.(set|cell)' api-index.md`, `grep -i '^pdfoptions' api-index.md`,
-`grep ' :: ' api-index.md` (all types with their packages). If the project resolves
-another version, confirm with `javap` on that JAR.
+Public type declarations give imports; member lines give signatures.
 
 AggregateFunction :: class in io.keikai.axyra.sheets (extends Enum<AggregateFunction>)
 AggregateFunction.SUM (field AggregateFunction)

@@ -16,6 +16,11 @@ reopening and inspecting the output. Page setup, `PdfOptions` and fonts are in
 
 ## Rendering fidelity
 
+`addSparkline(type, dataRef, location)` creates one sparkline per destination cell:
+use one data row for one cell, or matching source/destination row counts
+(`Data!B2:M6` to `N2:N6`). A shape mismatch throws `AxyraException`.
+`consolidate` aligns source ranges by position, not by matching labels.
+
 Do not promise exact Excel visual equivalence without comparing representative
 output; a nonempty PDF file alone is not a visual-fidelity test. Check PDF text
 (for example with `pdftotext`) and page count, and look at the pages when layout

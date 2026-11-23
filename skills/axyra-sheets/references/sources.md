@@ -14,7 +14,7 @@ repository credentials.
 
 | Source | Public entry | Local checkout, if the user happens to have one |
 |---|---|---|
-| Product docs | https://doc.keikai.io/axyra | a `doc` checkout, under its `axyra/` directory |
+| Product docs | https://doc.keikai.io/axyra/sheets/java | a `doc` checkout, under its `axyra/sheets/java/` directory |
 | Runnable examples | https://github.com/keikai/axyra-sheets-examples | an `axyra-sheets-examples` checkout |
 | Javadoc | the `-javadoc` JAR next to the resolved artifact (see below); https://keikai.io/javadoc/axyra-sheets/latest/index.html for the latest public API | none; the JAR is the version-matched copy |
 
@@ -69,9 +69,9 @@ not match the dependency.
 
 ## Topic routing
 
-Website paths below are relative to `https://doc.keikai.io/axyra/`.
+Website paths below are relative to `https://doc.keikai.io/axyra/sheets/java/`.
 Example paths are relative to
-`src/main/java/io/keikai/axyra/examples/` in the examples repository.
+`java/src/main/java/io/keikai/axyra/examples/` in the examples repository.
 
 | Need | Documentation | Java API to inspect | Example |
 |---|---|---|---|
@@ -90,7 +90,7 @@ Example paths are relative to
 Documentation pages link to their matching example through the **Get code at
 GitHub** button, using `_data/axyra_code_links.yml` in the documentation
 repository. If a file named above is missing, check that mapping and list the
-examples repository's `src/main/java/io/keikai/axyra/examples/` tree rather than
+examples repository's `java/src/main/java/io/keikai/axyra/examples/` tree rather than
 guessing a name.
 The template entry point is `TemplateMarkers.process(Sheet, Map)`. Check the
 resolved artifact before writing or changing imports, and treat a name in prose
@@ -111,6 +111,7 @@ one.
 From the examples checkout, its documented runner accepts:
 
 ```sh
+cd java
 ./mvnw exec:java -Dexec.args="tutorial/quick-start"
 ./mvnw exec:java -Dexec.args="guides/create-excel-file output"
 ```

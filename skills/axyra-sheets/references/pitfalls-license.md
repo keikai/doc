@@ -1,7 +1,7 @@
 # Pitfalls: license, evaluation mode and runtime
 
 Measured on `1.0.0-Beta-Eval`; recheck against the resolved build. Docs:
-`https://doc.keikai.io/axyra/dev-ref/License` and `dev-ref/Native_Loader`.
+`https://doc.keikai.io/axyra/sheets/java/dev-ref/License` and `dev-ref/Native_Loader`.
 
 ## Installing a license
 

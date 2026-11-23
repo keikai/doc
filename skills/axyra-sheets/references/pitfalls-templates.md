@@ -1,7 +1,7 @@
 # Pitfalls: TemplateMarkers reports
 
 Measured on `1.0.0-Beta-Eval`; recheck against the resolved build. Docs:
-`https://doc.keikai.io/axyra/dev-ref/Template_Markers` and
+`https://doc.keikai.io/axyra/sheets/java/dev-ref/Template_Markers` and
 `guides/generate-excel-reports-java`. Examples: `devref/TemplateMarkersExample.java`,
 `guides/GenerateReportExample.java` in the examples repository.
 

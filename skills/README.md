@@ -25,7 +25,7 @@ packager uses fixed timestamps and file permissions for reproducible archives.
 Jekyll excludes `skills/` because `SKILL.md` front matter is agent metadata, not
 website front matter; customers get the intact files through the ZIP or GitHub.
 
-The customer entry is `axyra/dev-ref/AI_Assisted_Development.md`, linked from
+The customer entry is `axyra/sheets/java/dev-ref/AI_Assisted_Development.md`, linked from
 Quick Start. Keep installation instructions and download paths aligned with the
 archive. Behavioral evaluation requests are in `internal/evaluation.md`, which stays
 outside `axyra-sheets/` so the packager cannot ship it -- put anything else that
