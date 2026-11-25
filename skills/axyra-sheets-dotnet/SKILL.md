@@ -13,6 +13,60 @@ Check the resolved `PackageReference` version once (csproj, `Directory.Build.pro
 `Directory.Packages.props` or `dotnet list package`). These facts and the
 [API index](references/api-index.md) target **1.0.0-fl.20261116**.
 
+The common signatures and namespaces below are exact for this version; use them
+directly without re-checking. For any other member, grep the index (one member per
+line); never read it whole or page through it with `sed -n`/`head`:
+`grep -E '^Sheet\.(Freeze|Import)|^PdfOptions\.' references/api-index.md`.
+
+```
+new Workbook() / Workbook.Open(path | byte[], WorkbookFormat) → Workbook (IDisposable)
+  · Sheets.Add(name) · Sheets[name|int] · Sheets.TryGet(name, out Sheet?) · Names.TryGet(name, out NamedRange?)
+  · Save(path[, SaveOptions]) · Save(Stream, WorkbookFormat) · ToByteArray(WorkbookFormat)
+  · SavePdf(path[, PdfOptions]) · ToPdf() · Recalculate() · CalcMode · DefaultFont
+License.Apply(string|byte[]|Stream token, LicenseMode.Required) → LicenseInfo (throws AxyraException) · License.Status
+sheet["B2"] / sheet["A1:C3"] → CellRange · sheet[row, col] → Cell · GetRange(r1, c1, r2, c2) · UsedRange (nullable)
+  · ImportData<T>(row, col, IEnumerable<T>[, new ImportOptions { Headers = true }]) → rows · FreezePanes(rows, cols)
+  · Columns[i].Width (characters) · Columns[i].AutoFit() · Rows[i].Height (pt) · RenderImage(ImageFormat.Png)
+  · Charts.Add(ChartType, DrawingAnchor) · Validations.Add(range, Validation) · ConditionalFormats.Add(range, rule)
+  · Tables.Add(name, range, params columns) · PivotTables.Add(name, location, source)
+  · PageSetup.Orientation = PageOrientation.Landscape · .PaperSize (9 = A4) · .PrintArea · .FitToPages(wide, tall)
+Cell.Value (CellValue?) · Formula (string?, no '=') · DateValue (DateOnly?) · Style · GetValue<T>() (throws on blank)
+CellRange.Value · Style · GetValues() → CellValue[,] · SetValues(CellValue[,] | object[,]) · SetNumbers(double[,])
+  · SetFormula(string) · SetFormulas(string[,]) · GetFormulas() · AutoFill(CellRange) · CopyTo(Sheet, row, col) · Merge()
+  (block setters require the array shape to equal the range; a one-cell sheet["D1"] is a CellRange: no .Formula)
+CellValue: implicit from double/string/bool · CellValue.Of(decimal|long|…) · CellValue.Empty
+  read: if (v is CellValue.Number n) n.Value   (also CellValue.Text, .Bool, .Blank, .Error)
+cell.Style = cell.Style with { NumberFormat = "#,##0.00", Font = cell.Style.Font with { Bold = true },
+  Fill = Fill.Solid(Color.FromRgb(r, g, b)), Borders = Borders.Around(BorderStyle.Thin, Color.Black) }
+Chart ch = sheet.Charts.Add(ChartType.Column, new DrawingAnchor(fromRow, fromCol, toRow, toCol));
+  ch.Title = "Sales"; ch.Series.Add("Price", "Data!B2:B6", "Data!A2:A6");
+Validation.List("Open", "Closed") · Validation.WholeNumber(ValidationOperator.Between, "1", "10")
+new CellValueRule(ComparisonOperator.LessThan, "0") { Style = new ConditionalStyle { FillColor = Color.Red } }
+  · new FormulaRule("$B2>100") { Style = … } · ColorScaleRule.TwoColor(Color.White, Color.Green)
+new PdfOptions { SheetNames = ["Report"] } · new SaveOptions { FormulaPolicy = FormulaPolicy.Keep }
+using var sw = new StreamWorkbook(path); int s = sw.AddStyle(StreamStyle.Default with { NumberFormat = "0.00", Bold = true });
+  sw.StartSheet("Data"); sw.StartRow(0).AddText(t).AddNumber(x, s).AddDate(d, s).Commit(); sw.Finish();
+TemplateMarkers.Process(sheet, IDictionary<string, object> | object data)
+```
+
+Namespaces:
+
+```
+Axyra.Sheets           Workbook Sheet Cell CellRange CellValue NamedRange License LicenseMode LicenseInfo
+                       WorkbookFormat ImportOptions PageSetup PageOrientation AxyraException
+Axyra.Sheets.Style     CellStyle Font Fill Borders BorderStyle Color HorizontalAlignment
+Axyra.Sheets.Charts    Chart ChartType
+Axyra.Sheets.Drawing   DrawingAnchor AnchorPoint Picture PictureFormat
+Axyra.Sheets.Content   Validation ValidationOperator ConditionalStyle CellValueRule FormulaRule
+                       ColorScaleRule ComparisonOperator
+Axyra.Sheets.IO        SaveOptions PdfOptions OpenOptions CsvOptions FormulaPolicy ImageFormat
+                       StreamWorkbook StreamStyle StreamRow
+Axyra.Sheets.Calc      CalcMode
+Axyra.Sheets.Template  TemplateMarkers
+Axyra.Sheets.Pivots    PivotTable AggregateFunction
+Axyra.Sheets.Tables    Table
+```
+
 ## Execution mode
 
 When the task prohibits compilation, application execution or runtime checks,

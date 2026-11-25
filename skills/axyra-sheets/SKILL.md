@@ -7,10 +7,57 @@ description: Build Java spreadsheet workflows with Axyra Sheets or migrate POI/A
 
 Version: `io.keikai:axyra-sheets:1.0.0-Beta-Eval`. Package:
 `io.keikai.axyra.sheets`, separate from Keikai UI's `io.keikai.api`.
-The [API index](references/api-index.md) lists matching-version imports and
-signatures. It is not a behavioral specification. The optional bounded lookup
-script is `scripts/api_lookup.py`; its arguments include `--version`, repeated
-`--type`, repeated `--member`, `--limit`, and `--offset`.
+The common signatures and imports below are exact for this version; use them
+directly without re-checking. For any other member, grep the
+[API index](references/api-index.md) (one public type or member per line); never
+read it whole or page through it with `sed -n`/`head`:
+`grep -E '^Sheet\.(set|cell)|^PdfOptions\.Builder\.' .skill/axyra-sheets/references/api-index.md`.
+Batch several types in one grep. When execution is allowed, the bounded helper
+works too: `python3 .skill/axyra-sheets/scripts/api_lookup.py --version 1.0.0-Beta-Eval --type Sheet --member setColumnWidth`.
+The index lists signatures, not behavior.
+
+```
+Workbook.create()/open(Path) → Workbook (AutoCloseable) · createSheet(String) · sheet(String|int)
+  · sheets() · findName(String) → NamedRange · save(Path[, SaveOptions]) · recalculate()
+  · renderPdf(Path[, PdfOptions]) · static setLicense(byte[], LicenseMode) · static licenseStatus()
+Sheet.cell(int r, int c) · range(String a1) · range(r1, c1, r2, c2) · usedRange()
+  · importData(int r, int c, List<T>[, ImportOptions]) · freezePanes(int rows, int cols)
+  · setColumnWidth(int col, double chars) · addChart(Chart) · addPivotTable(name, location, sourceRef)
+  · pivotTable(int|String) → PivotTableView.refresh() · setPaperSize(int; 9=A4)
+  · setLandscape(boolean) · setPrintArea(String) · fitToPage(int w, int h)
+Cell.value() → CellValue · setValue(CellValue) · setFormula(String) · formula() → String|null
+  · setDate(LocalDate) · style() · setStyle(CellStyle)
+Range.values() → CellValue[][] · setValues(CellValue[][]) · setNumbers(double[])
+  · setFormula(String) · setFormulas(String[][]) · formulas() · autoFill(Range)
+  · copyTo(Sheet, int r, int c) · setStyle(CellStyle) · setValidation(Validation)
+  · addConditionalFormat(ConditionalFormat)
+CellValue.number(double) · text(String) · bool(boolean) · blank()
+  read: if (v instanceof CellValue.Number n) n.value()
+CellStyle.builder().bold().fill(Color.rgb(r, g, b)).numberFormat("#,##0.00").build() · style.toBuilder()
+PdfOptions.builder().sheetNames("Report").build()
+Chart.column()/bar()/line() → Chart.Builder .title(String) .series(name, valuesRef[, categoriesRef])
+  .anchor(int, int, int, int) .build()
+Validation.list(String...) · Validation.builder() · ConditionalFormat.builder()
+  · DataLabels.value() · ImportOptions.builder()
+StreamWorkbook.create(Path) · addStyle(StreamStyle) → int · startSheet(String) · row(int) → StreamRow
+  · finish() · close();  StreamStyle.defaults().withNumberFormat(String).withBold()
+StreamRow.addNumber(double[, int style]) · addText(String[, int style]) · addDate(LocalDate, int style) · commit()
+TemplateMarkers.process(Sheet, Map<String,Object>)
+```
+
+Imports:
+
+```
+io.keikai.axyra.sheets           Workbook Sheet Cell Range CellValue CellRef NamedRange ChartView
+                                 PivotTableView AggregateFunction SubtotalFunction ImportOptions
+                                 AxyraException License LicenseInfo LicenseStatus LicenseMode
+io.keikai.axyra.sheets.calc      CalcMode
+io.keikai.axyra.sheets.style     CellStyle Color BorderStyle
+io.keikai.axyra.sheets.content   Chart DataLabels Validation ConditionalFormat Table FormControl
+io.keikai.axyra.sheets.io        PdfOptions ImageOptions Renderer SaveOptions FormulaPolicy
+                                 StreamWorkbook StreamRow StreamStyle CsvOptions
+io.keikai.axyra.sheets.template  TemplateMarkers
+```
 
 ## Workbook and addressing
 
