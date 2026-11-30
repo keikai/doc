@@ -40,21 +40,10 @@ loads the matching one at runtime. Nothing needs configuring. See
 [Native Library Loading]({{ site.axyra_dotnet_devref }}/Native_Loader) for
 details, including publishing for one platform and running against a local build.
 
-## Evaluation Mode
-
-You do not need a license key to follow this Quick Start. Without a key, Axyra Sheets runs in Evaluation Mode, which is intended for evaluation purposes only.
-
-In Evaluation Mode, every saved workbook gets an extra first sheet named
-**Axyra Evaluation Copy**, a notice row below each sheet's data, and a notice in
-the page header. PDF and image output carries a one-line banner. A process can
-perform at most 100 opens, saves, renders, and streaming workbook creations
-combined; the next attempt throws `AxyraException`, so restart the process to
-continue. The program also prints a one-line evaluation notice to standard error
-the first time it opens, saves, or renders. For the full Evaluation Mode behavior,
-a 30-day full-featured evaluation key, and production licensing, see
+No license key is needed for this Quick Start. Axyra runs in Evaluation Mode
+and adds evaluation marks to saved and rendered output. For evaluation limits
+and production licensing, see
 [Licensing and Evaluation]({{ site.axyra_dotnet_devref }}/License).
-Stuck at any step?
-[Request evaluation help]({{ '/axyra/sheets/evaluation-help' | relative_url }}?src=dotnet_quickstart_eval_mode).
 
 # 2. Create a workbook
 
@@ -141,3 +130,4 @@ in the .NET examples project. Run it with
   existing workbook and edit it.
 - [Workbook and Sheet]({{ site.axyra_dotnet_devref }}/Workbook_and_Sheet) — the full
   model reference.
+- [Request evaluation help]({{ "/axyra/sheets/evaluation-help" | relative_url }}?src=dotnet_quickstart_eval_mode) — help with setup and evaluation.

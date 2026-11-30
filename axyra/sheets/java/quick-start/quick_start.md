@@ -34,21 +34,10 @@ from source, you must add the native resource yourself or use the
 `-Daxyra.native.path` development override. See
 [Native Library Loading]({{ site.axyra_devref }}/Native_Loader) for details.
 
-## Evaluation Mode
-
-You do not need a license key to follow this Quick Start. Without a key, Axyra Sheets runs in Evaluation Mode, which is intended for evaluation purposes only.
-
-In Evaluation Mode, every saved workbook gets an extra first sheet named
-**Axyra Evaluation Copy**, a notice row below each sheet's data, and a notice in
-the page header. PDF and image output carries a one-line banner. A process can
-perform at most 100 opens, saves, renders, and streaming workbook creations
-combined; the next attempt throws `AxyraException`, so restart the process to
-continue. The program also prints a one-line evaluation
-notice when it starts. For the full Evaluation Mode behavior, a 30-day
-full-featured evaluation key, and production licensing, see
+No license key is needed for this Quick Start. Axyra runs in Evaluation Mode
+and adds evaluation marks to saved and rendered output. For evaluation limits
+and production licensing, see
 [Licensing and Evaluation]({{ site.axyra_devref }}/License).
-Stuck at any step?
-[Request evaluation help]({{ '/axyra/sheets/evaluation-help' | relative_url }}?src=quickstart_eval_mode).
 
 # 2. Create a workbook
 
@@ -130,3 +119,4 @@ Range header = sheet.range("A1:D1");    // same as sheet.range(0, 0, 0, 3)
   existing workbook and edit it.
 - [Workbook and Sheet]({{ site.axyra_devref }}/Workbook_and_Sheet) — the full
   model reference.
+- [Request evaluation help]({{ "/axyra/sheets/evaluation-help" | relative_url }}?src=quickstart_eval_mode) — help with setup and evaluation.
