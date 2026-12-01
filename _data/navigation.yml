@@ -20,8 +20,6 @@ axyra_main:
     url: /axyra/sheets/java/guides/
   - title: "Developer Reference"
     url: /axyra/sheets/java/dev-ref/
-  - title: ".NET"
-    url: /axyra/sheets/dotnet/
   - divider: true
   - title: "Keikai"
     url: /dev-ref
@@ -369,8 +367,6 @@ axyra_dotnet_main:
     url: /axyra/sheets/dotnet/guides/
   - title: "Developer Reference"
     url: /axyra/sheets/dotnet/dev-ref/
-  - title: "Java"
-    url: /axyra/sheets/java/
 
 axyra-dotnet:
   - title: "Axyra Sheets for .NET"
