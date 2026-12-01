@@ -80,7 +80,7 @@ Choose the installation method that fits your coding assistant:
 </div>
 
 {: .notice--info} 
-Recommended setup: For best results, we recommend Claude Code with Opus 5.5 or OpenAI Codex with 6.1 Sol. Claude Code with Sonnet 5.5 and OpenAI Codex with 6 Astra are also supported.
+Recommended setup: For best results, we recommend Claude Code with Opus 5.5 or OpenAI Codex with 6 Astra. Claude Code with Sonnet 5.5 and OpenAI Codex with 6.1 Sol are also supported.
 
 For Claude Code, install it in `~/.claude/skills/` or your project's
 `.claude/skills/` directory. For Codex, install the `axyra-sheets` folder in `~/.codex/skills/` (or your
