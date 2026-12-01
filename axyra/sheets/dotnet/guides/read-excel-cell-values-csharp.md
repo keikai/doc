@@ -56,6 +56,7 @@ The type describes the stored or calculated value, not its visual style. A curre
 Open the workbook and select the worksheet by name, then read a rectangular range with `GetValues()`. This example prints the values from an `Orders` worksheet; `ToDebugText` is defined in the next section.
 
 ```csharp
+using System.Globalization;
 using Axyra.Sheets;
 
 using Workbook wb = Workbook.Open("orders.xlsx");

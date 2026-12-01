@@ -53,11 +53,13 @@ sheet[50, 3].Formula = "SUBTOTAL(109, Sales[Total])";
 Typing below a table extends it, as it does in Excel:
 
 ```csharp
-sheet.Tables.AutoExpand(50, 0, "APAC");
+sheet[50, 0].Value = "APAC";                 // A51, just below the table
+sheet.Tables.AutoExpand(50, 0, "APAC");      // the table now covers A1:D51
 ```
 
 Call it when your application writes a value adjacent to a table and you want
-the table's range, banding, and column formulas to follow.
+the table's range, banding, and column formulas to follow. `AutoExpand` changes
+only the tables, and returns whether one grew; it does not write the cell.
 
 # Conditional formats
 
@@ -215,9 +217,10 @@ approved.Checked = true;
 Types: `CheckBox`, `OptionButton`, `Button`, `ComboBox`, `ListBox`, `ScrollBar`,
 `SpinButton`, `EditBox`, `Label`, `GroupBox`.
 
-A control's linked cell is the bridge to the model: a checkbox writes
+A control's linked cell is the bridge to the model: in Excel, a checkbox writes
 `TRUE`/`FALSE` into it, a combo box writes the selected index. Formulas reading
-that cell recalculate as usual.
+that cell recalculate as usual. Setting `Checked` in code changes the control
+only; write the linked cell yourself when formulas should see the new state.
 
 # Other content
 

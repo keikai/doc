@@ -134,8 +134,6 @@ be current. Saving alone does not recalculate.
 format. In a workbook with a `sheet` variable, use:
 
 ```csharp
-public sealed record DatedSale(string OrderId, DateOnly OrderDate, decimal Amount);
-
 var orders = new List<DatedSale>
 {
     new("00042", new DateOnly(2026, 10, 16), 1250.00m),
@@ -144,6 +142,8 @@ var orders = new List<DatedSale>
 sheet.ImportData(0, 0, orders);
 sheet.GetRange(1, 1, orders.Count, 1).Style = new CellStyle { NumberFormat = "yyyy-mm-dd" };
 sheet.GetRange(1, 2, orders.Count, 2).Style = new CellStyle { NumberFormat = "#,##0.00" };
+
+public sealed record DatedSale(string OrderId, DateOnly OrderDate, decimal Amount);
 ```
 
 Amounts are stored as spreadsheet numbers; use a number format for their display.

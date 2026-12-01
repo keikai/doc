@@ -94,10 +94,12 @@ pivot.Fields["Region"].Sort = null;                                             
 # Grouping
 
 ```csharp
+pivot.RowFields.Add("OrderDate");             // only a row or column field can be grouped
 pivot.Fields["OrderDate"].GroupByDate(PivotDateGroupBy.Months);
 pivot.Fields["OrderDate"].GroupByDate(
         PivotDateGroupBy.Years, PivotDateGroupBy.Quarters, PivotDateGroupBy.Months);
 
+pivot.RowFields.Add("Amount");
 pivot.Fields["Amount"].GroupByNumber(0, 10000, 1000);   // start, end, interval
 pivot.Fields["Amount"].Ungroup();
 ```

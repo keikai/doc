@@ -30,6 +30,7 @@ Evaluation note: Files saved in Evaluation Mode include an Axyra Evaluation Copy
 For an encrypted workbook, pass the password in `OpenOptions`:
 
 ```csharp
+using Axyra.Sheets;
 using Axyra.Sheets.IO;
 
 using Workbook wb = Workbook.Open("secret.xlsx", new OpenOptions { Password = "pa55w0rd" });

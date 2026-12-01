@@ -155,7 +155,7 @@ wb.SaveCsv("orders.csv", new CsvOptions
 });
 ```
 
-`CsvValues.Formatted` (the default) writes what each cell shows, `13%` for `0.125` formatted `0%`; `CsvValues.Raw` writes `0.125`, which suits a data feed. Dates are written as `yyyy-mm-dd` either way.
+`CsvValues.Formatted` (the default) writes what each cell shows, `13%` for `0.125` formatted `0%`, and a date in its number format; `CsvValues.Raw` writes `0.125`, and a date as `yyyy-mm-dd`, which suits a data feed.
 
 When a CSV file is opened in a spreadsheet application, a cell that starts with `=`, `+`, `-`, or `@` can be interpreted as a formula. Attackers use this to run commands or leak data through a crafted value, an attack known as [CSV injection](https://owasp.org/www-community/attacks/CSV_Injection). Axyra Sheets writes text cells to CSV verbatim, as Excel does, so a customer name such as `=HYPERLINK(...)` reaches the file unchanged. (When Axyra itself *reads* a CSV, such a field stays text.) If the text comes from untrusted users and the file will be opened in Excel, neutralize it when you write the cells, for example by prefixing an apostrophe:
 
