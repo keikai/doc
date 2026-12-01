@@ -87,6 +87,8 @@ axyra-guides:
         url: /axyra/sheets/java/guides/calculate-modern-excel-formulas-java
       - title: "Create Excel Charts"
         url: /axyra/sheets/java/guides/create-excel-charts-java
+      - title: "Export Charts to PNG or PDF"
+        url: /axyra/sheets/java/guides/export-excel-charts-png-pdf-java
       - title: "Format Excel Cells"
         url: /axyra/sheets/java/guides/apply-excel-styles-formatting-java
       - title: "Convert Excel to PDF"
@@ -109,6 +111,8 @@ axyra-guides:
         url: /axyra/sheets/java/guides/fill-excel-template-agent-skill-java
       - title: "Migrate POI with the Agent Skill"
         url: /axyra/sheets/java/guides/migrate-apache-poi-agent-skill-java
+      - title: "Migrate POI Manually"
+        url: /axyra/sheets/java/guides/migrate-apache-poi-to-axyra-java
   - title: "More"
     children:
       - title: "Quick Start"

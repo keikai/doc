@@ -26,6 +26,7 @@ covers the object model these guides assume.
 | [Recalculate Excel Formulas in Java]({{ site.axyra_guides }}/evaluate-recalculate-excel-formulas-java) | Automatic and manual calculation, `recalculate()` vs `recalculateDirty()`, expression evaluation, formula errors |
 | [Calculate Excel Formulas in Java: XLOOKUP, FILTER & More]({{ site.axyra_guides }}/calculate-modern-excel-formulas-java) | XLOOKUP prices, FILTER order detail, UNIQUE and SORT region lists, and automatic formula updates |
 | [How to Create Charts in Excel Using Java]({{ site.axyra_guides }}/create-excel-charts-java) | Editable sales charts, series and axes, new data, and PNG/PDF output |
+| [How to Export Excel Charts to PNG or PDF in Java]({{ site.axyra_guides }}/export-excel-charts-png-pdf-java) | Exporting an existing chart as PNG, a chart-only PDF, or a PDF report with its source data |
 | [How to Apply Styles and Formatting in Excel Using Java]({{ site.axyra_guides }}/apply-excel-styles-formatting-java) | Reusable report styles, dates, currency, percentages, existing formatting, and conditional text formatting |
 | [How to Convert Excel to PDF in Java]({{ site.axyra_guides }}/convert-excel-to-pdf-java) | Server-side PDF rendering, page setup, fonts, watermarks |
 | [How to Write Data to Excel in Java]({{ site.axyra_guides }}/write-data-to-excel-java) | Populating a sheet from a `ResultSet` or JSON, including very large exports |
@@ -37,6 +38,7 @@ covers the object model these guides assume.
 | [Populate a Profit and Loss Excel Template from Java]({{ site.axyra_guides }}/populate-excel-template-database-java) | Querying database totals, filling a fixed P&L template, and verifying formulas |
 | [Fill an Excel Template with Java Data Using Axyra Agent Skill]({{ site.axyra_guides }}/fill-excel-template-agent-skill-java) | Asking a coding assistant to fill an existing template, expand formatted rows, and verify the completed report |
 | [Migrate Apache POI to Axyra Sheets with the Axyra Agent Skill]({{ site.axyra_guides }}/migrate-apache-poi-agent-skill-java) | Translating a POI sales report with AI assistance and comparing saved values, formulas, formatting, and totals |
+| [How to Migrate Apache POI to Axyra Sheets in Java]({{ site.axyra_guides }}/migrate-apache-poi-to-axyra-java) | Manual API mapping, Java code comparisons, and preserving report values, formulas, and formatting |
 
 # Where to go next
 
