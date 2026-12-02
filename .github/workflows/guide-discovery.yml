@@ -1,0 +1,89 @@
+name: Guide discovery and Search Console
+
+on:
+  page_build:
+  workflow_dispatch:
+    inputs:
+      submit_sitemap:
+        description: Submit the existing sitemap to Search Console (requires Google setup)
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 2 * * *' # Daily at 10:17 Asia/Taipei; also catches missed Pages events.
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guide-discovery
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      id-token: write # Used only by the optional Google authentication step.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r scripts/seo-requirements.txt
+      - name: Test discovery checks
+        run: python -m unittest discover -s scripts -p 'test_guide_discovery.py'
+      - name: Check published guides (allow time for Pages/CDN propagation)
+        run: >-
+          python scripts/guide-discovery.py audit
+          --output "$RUNNER_TEMP/guide-discovery.json"
+          --attempts 12 --retry-delay 45
+      - name: Validate optional Search Console configuration
+        env:
+          SITE_URL: ${{ vars.GSC_SITE_URL }}
+          PROVIDER: ${{ vars.GSC_WORKLOAD_IDENTITY_PROVIDER }}
+          SERVICE_ACCOUNT: ${{ vars.GSC_SERVICE_ACCOUNT }}
+        run: |
+          python - <<'PY'
+          import os
+          configured = [bool(os.environ.get(key)) for key in ('SITE_URL', 'PROVIDER', 'SERVICE_ACCOUNT')]
+          if any(configured) and not all(configured):
+              raise SystemExit('Configure all three GSC repository variables, or leave all three empty.')
+          if not any(configured):
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as stream:
+                  stream.write('\nSearch Console is not configured: sitemap submission and Google index inspection were skipped.\n')
+          PY
+      - name: Authenticate to Google (optional)
+        if: ${{ vars.GSC_SITE_URL != '' }}
+        id: google
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GSC_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GSC_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Submit sitemap and inspect Google index status (optional)
+        if: ${{ vars.GSC_SITE_URL != '' }}
+        env:
+          GSC_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+          SUBMIT_SITEMAP: ${{ github.event_name == 'page_build' || inputs.submit_sitemap == true }}
+        run: |
+          args=()
+          if [ "$SUBMIT_SITEMAP" = "true" ]; then args+=(--submit-sitemap); fi
+          python scripts/guide-discovery.py search-console \
+            --report "$RUNNER_TEMP/guide-discovery.json" \
+            --site-url "$GSC_SITE_URL" "${args[@]}"
+      - name: Save audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide-discovery
+          path: ${{ runner.temp }}/guide-discovery.json
+          if-no-files-found: warn
+          retention-days: 30

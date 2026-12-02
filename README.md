@@ -18,6 +18,12 @@
 
 `preview.sh`
 
+## Guide discovery and Search Console
+
+The sitemap is generated automatically. See
+[Guide discovery automation](scripts/guide-discovery.md) for the post-publication
+checks and the optional one-time Google Search Console setup.
+
 
 Ref: [Setting up your GitHub Pages site locally with Jekyll](https://help.github.com/en/articles/setting-up-your-github-pages-site-locally-with-jekyll)
 
