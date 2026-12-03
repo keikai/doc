@@ -4,7 +4,7 @@ main:
   - title: "Developer Reference"
     url: /dev-ref
   - title: "JavaDoc"
-    url: https://keikai.io/javadoc/spreadsheet/latest/
+    url: /javadoc/
   # Axyra Sheets is not released yet, so it is not advertised from the Keikai
   # masthead. Uncomment at release. The /axyra/sheets/java/ pages stay reachable by URL and
   # keep their own masthead (axyra_main) in the meantime.

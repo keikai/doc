@@ -25,7 +25,7 @@ The result:
 
 # Set Rich Text via API
 
-`io.keikai.Range` API allows
+`io.keikai.api.Range` API allows
 you to get or set rich text in HTML format of a cell:
 
 {% highlight java linenos %}

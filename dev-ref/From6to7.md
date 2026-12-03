@@ -109,6 +109,33 @@ application transitively. In 7.0 the POI dependency is removed entirely.
   `EngineFactory.getInstance().getCalendarUtil().dateToDoubleValue(date)`
   (`io.keikai.model.sys.EngineFactory`).
 
+## Javadoc pages for `org.apache.poi.*` return 404
+
+[keikai.io/javadoc/latest](https://keikai.io/javadoc/latest/) now
+documents Keikai 7. The Keikai 6.x Javadoc also covered the bundled POI
+fork. Since 7.0 no longer ships POI, every page under
+`https://keikai.io/javadoc/latest/org/apache/poi/...` is gone. Examples
+are `org/apache/poi/hpsf/Thumbnail.html` and
+`org/apache/poi/hssf/record/LabelSSTRecord.html`.
+
+If you are still on Keikai 6, use the Javadoc for your version. It
+includes the `org.apache.poi.*` classes:
+
+| Version | Javadoc |
+| --- | --- |
+| 6.3.0 | [keikai.io/javadoc/spreadsheet/6.3.0](https://keikai.io/javadoc/spreadsheet/6.3.0/) |
+| 6.2.0 | [keikai.io/javadoc/spreadsheet/6.2.0](https://keikai.io/javadoc/spreadsheet/6.2.0/) |
+| 6.1.0 | [keikai.io/javadoc/spreadsheet/6.1.0](https://keikai.io/javadoc/spreadsheet/6.1.0/) |
+| 6.0.0 | [keikai.io/javadoc/spreadsheet/6.0.0](https://keikai.io/javadoc/spreadsheet/6.0.0/) |
+
+If you are upgrading to Keikai 7:
+
+| You were looking up | Where to find it now |
+| --- | --- |
+| An `org.apache.poi.*` class your own code uses | The Javadoc of the Apache POI version you add to your `pom.xml` (see [POI is no longer on the classpath](#poi-is-no-longer-on-the-classpath)). |
+| A POI type used to write custom formula functions (`ValueEval`, `FreeRefFunction`, …) | The Keikai 7 equivalents in [`io.keikai.range.formula`](https://keikai.io/javadoc/latest/io/keikai/range/formula/package-summary.html). See the [type rename map](#type-rename-map). |
+| An `io.keikai.*` class | The same URL under [keikai.io/javadoc/latest](https://keikai.io/javadoc/latest/). These APIs are unchanged (see [API compatibility](#api-compatibility--what-is-unchanged)), except the [removed classes](#removed-classes-and-properties). |
+
 ---
 
 # API compatibility — what is unchanged

@@ -4,7 +4,7 @@ title: 'Chart'
 
 # Overview
 
-The following `io.keikai.api.model.Range` methods allow you to add, move, and delete a chart:
+The following `io.keikai.api.Range` methods allow you to add, move, and delete a chart:
 
 ```java
 

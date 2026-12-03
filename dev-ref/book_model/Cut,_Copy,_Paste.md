@@ -47,7 +47,7 @@ Range destination = Ranges.range(getDestinationSheet(), "A1");
 src.paste(destination, true);
 {% endhighlight %}
 
-There is also a [`pasteSpecial()`](https://keikai.io/javadoc/latest/io/keikai/api/Range.html#pasteSpecial-io.keikai.api.Range-io.keikai.api.Range.PasteType-io.keikai.api.Range.PasteOperation-boolean-boolean-) to do special pasting like pasting value only or pasting formula only.
+There is also a [`pasteSpecial()`](https://keikai.io/javadoc/latest/io/keikai/api/Range.html#pasteSpecial%28io.keikai.api.Range,io.keikai.api.Range.PasteType,io.keikai.api.Range.PasteOperation,boolean,boolean%29) to do special pasting like pasting value only or pasting formula only.
 
 
 

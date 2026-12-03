@@ -262,20 +262,20 @@ Another is to get cell reference with specified row and column index.
 
 ``` java
 // Gets single cell reference, e.g. A1
-String ref1 = Ranges.getCellReference(row, column);
+String ref1 = Ranges.getCellRefString(row, column);
 // Gets single  cell reference with sheet name, e.g. Sheet1!A1
-String ref2 = Ranges.getCellReference(spreadsheet.getSelectedSheet(), row, column);
+String ref2 = Ranges.getCellRefString(spreadsheet.getSelectedSheet(), row, column);
 
 // Gets a range of cell reference, e.g. A1:B2
-String ref3 = Ranges.getAreaReference(topRow, leftColumn, bottomRow, rightColumn);
+String ref3 = Ranges.getAreaRefString(topRow, leftColumn, bottomRow, rightColumn);
 // Gets a range of cell reference with sheet name, e.g. Sheet1!A1:B2
-String ref4 = Ranges.getAreaReference(spreadsheet.getSelectedSheet(),
+String ref4 = Ranges.getAreaRefString(spreadsheet.getSelectedSheet(),
                              topRow, leftColumn, bottomRow, rightColumn);
 
 // Gets column reference, e.g. A or B
-String ref5 = Ranges.getColumnReference(column);
+String ref5 = Ranges.getColumnRefString(column);
 // Gets a row reference, e.g. 1 or 12
-String ref6 = Ranges.getRowReference(row);
+String ref6 = Ranges.getRowRefString(row);
 ```
 
 ## Read Data from Cells

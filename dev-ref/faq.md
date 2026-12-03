@@ -39,12 +39,27 @@ There are many reasons, but we list the most common ones:
   resolve it by applying the correct font.
     - The computer of your PDF viewer software doesn't install
       corresponding fonts.
-  For Keikai doesn't embed fonts into a exported PDF file, your computer
+
+  **Keikai 7.0 and later:** the exported PDF embeds (subsets of) the
+  fonts it uses, so the viewer's computer doesn't need them installed.
+  If characters are still wrong, check the server's fonts (see the next
+  item).
+
+  **Keikai 6.x:** Keikai doesn't embed fonts into an exported PDF file, so your computer
   should install the corresponding fonts to display the file correctly. You can test it by opening the PDF file in another
     computer or different OS. Please check installed fonts on your
     computer. Installing missing fonts can solve this problem.
 
-* iText bundled in Keikai will find fonts from the following paths. Please
+* The font is not installed on the server that exports PDF files.
+
+  **Keikai 7.0 and later:** PDF rendering uses the fonts installed on
+  the server. The Microsoft core families (Calibri, Cambria, Arial, …)
+  need no installation, because metric-compatible substitutes are
+  built in. Install CJK fonts (e.g. `apt-get install fonts-noto-cjk`)
+  and any custom or corporate fonts on the server. See
+  [Fonts on Linux servers](/dev-ref/From6to7#fonts-on-linux-servers).
+
+  **Keikai 6.x:** iText bundled in Keikai will find fonts from the following paths. Please
 check the fonts you apply are available in these paths: 
 
 **It won't scan its subdirectories**
@@ -66,13 +81,10 @@ check the fonts you apply are available in these paths:
 
 Extracted from FontFactoryImp com.lowagie.text.FontFactoryImp.
 
-* The corresponding font is not installed the server that exports PDF files. <br/>
-It might happen when you export a PDF on a Linux server without
-    Microsoft fonts installed. (Unbuntu should install the package
-    `ttf-mscorefonts-installer`, "installer for Microsoft TrueType core
-    fonts"). You will find the exported PDF's size is smaller than the
-    one exported correctly. Install the corresponding fonts can solve
-    this issue.
+On Keikai 6.x, exporting on a Linux server without the Microsoft fonts
+also causes missing characters. The exported PDF is smaller than a
+correct one. On Ubuntu, install the package `ttf-mscorefonts-installer`
+("installer for Microsoft TrueType core fonts").
 
 # How do I know my file can be loaded correctly by Keikai?
 
@@ -96,6 +108,8 @@ Please check our documentaiton for supported features, or consult with us if you
 No. Even [MS Office 365](https://social.technet.microsoft.com/Forums/office/en-US/7c46823c-2581-47a6-baac-66fb99ac3ea8) doesn't support VB Macro in the Web.
 
 If you need a similar function, you can port your macro to Java in your controller to achieve the same.
+
+Since Keikai 7.0, importing a macro-enabled workbook (`.xlsm`) keeps its VBA project, and exporting with `Exporters.getExporter("xlsm")` writes it back. Macros are preserved, not executed.
 
 # How to validate an XLSX format Excel file
 

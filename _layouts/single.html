@@ -58,7 +58,9 @@ layout: default
           {% assign code_url = code_url | append: "/tree/main/java" %}
         {% endif %}
       {% endif %}
+      {% unless page.hide_code_link %}
       <a href="{{ code_url }}" target="_blank" {% unless page.code_link_style == "text" %}class="btn btn--success"{% endunless %}>Get code at GitHub</a>
+      {% endunless %}
 
       <footer class="page__meta">
         {% if site.data.ui-text[site.locale].meta_label %}

@@ -143,7 +143,7 @@ Default: **bottom**
 
 Acceptable values: `bottom`, `top`
 
-The position that keikai shows the focused cell when you call [`Spreadsheet.focusTo(int row, int column)`](https://keikai.io/javadoc/latest/io/keikai/ui/Spreadsheet.html#focusTo-int-int-).
+The position that keikai shows the focused cell when you call [`Spreadsheet.focusTo(int row, int column)`](https://keikai.io/javadoc/latest/io/keikai/ui/Spreadsheet.html#focusTo%28int,int%29).
 
 ```xml
 <library-property>

@@ -9,8 +9,9 @@ If you use Maven, adding this dependency will automatically includes the followi
 
 * keikai.jar
 * keikai-model.jar
-* keikai-poiex.jar
-* keikai-poi.jar
+* keikai-native.jar (the native spreadsheet engine, since 7.0)
+
+Keikai 6.x also pulled in `keikai-poiex.jar` and `keikai-poi.jar` (a fork of Apache POI). Since 7.0 they are no longer included. See [From 6 to 7](/dev-ref/From6to7#poi-is-no-longer-on-the-classpath).
 
 You can check a project's dependencies by the goal: `dependency:tree`
 

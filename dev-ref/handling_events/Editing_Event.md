@@ -207,7 +207,7 @@ public class EventsComposer extends SelectorComposer<Component>{
 
 - Line 4, 5: Specify onAfterCellChange in `@Listen` and apply it to a
   method. A `io.keikai.ui.event.CellAreaEvent` object is passed in when the method is invoked.
-- Line 9: `getArea()` returns a `io.keikai.ui.Rect` object to
+- Line 9: `getArea()` returns an `io.keikai.api.AreaRef` object to
     indicate the area where the change event happens. We need to
     convert the object to a readable area reference like B2:B2 with a
     utility method of Ranges.

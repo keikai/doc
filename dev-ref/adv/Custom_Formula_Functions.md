@@ -410,7 +410,7 @@ public class MyCell implements FreeRefFunction {
 ```
 
 ## Register a FreeRefFunction
-After implementing your custom function, to make keikai find your function, you also need to register it by [`ZKUDFFinder.putFunction()`](https://keikai.io/javadoc/latest/io/keikaiex/formula/ZKUDFFinder.html#putFunction-java.lang.String-io.keikai.range.formula.FreeRefFunction-).
+After implementing your custom function, to make keikai find your function, you also need to register it by [`ZKUDFFinder.putFunction()`](https://keikai.io/javadoc/latest/io/keikaiex/formula/ZKUDFFinder.html#putFunction%28java.lang.String,io.keikai.range.formula.FreeRefFunction%29).
 
 ```java
 public class FunctionRegistration implements WebAppInit {

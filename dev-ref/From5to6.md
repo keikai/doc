@@ -14,6 +14,20 @@ This document provides information on upgrading from version 5 to version 6.
 		</dependency>
 ```
 
+# Javadoc
+
+[keikai.io/javadoc/latest](https://keikai.io/javadoc/latest/) documents
+the latest Keikai release (7.x), which no longer includes the POI
+classes. Use the Javadoc for your version instead:
+
+| Version | Javadoc | POI package |
+| --- | --- | --- |
+| 6.3.0 | [keikai.io/javadoc/spreadsheet/6.3.0](https://keikai.io/javadoc/spreadsheet/6.3.0/) | `org.apache.poi` |
+| 6.2.0 | [keikai.io/javadoc/spreadsheet/6.2.0](https://keikai.io/javadoc/spreadsheet/6.2.0/) | `org.apache.poi` |
+| 6.1.0 | [keikai.io/javadoc/spreadsheet/6.1.0](https://keikai.io/javadoc/spreadsheet/6.1.0/) | `org.apache.poi` |
+| 6.0.0 | [keikai.io/javadoc/spreadsheet/6.0.0](https://keikai.io/javadoc/spreadsheet/6.0.0/) | `org.apache.poi` |
+| 5.12.2 | [keikai.io/javadoc/spreadsheet/5.12.2](https://keikai.io/javadoc/spreadsheet/5.12.2/) | `org.zkoss.poi` |
+
 # Incompatible Changes
 ## Based on ZK 10
 When including Keikai 6.0.0, you need to use ZK 10.0.0 or later. To upgrade to ZK 10, please see ["Important Upgrade Note"](https://www.zkoss.org/wiki/Small_Talks/2024/February/New_Features_of_ZK_10.0.0#Important_Upgrade_Notes).
@@ -25,6 +39,8 @@ From 6.0.0, Keikai POI now bases on [Apache POI 5](https://poi.apache.org/).
 or most methods, simply updating the import statements to the new package should suffice. However, for certain methods, adjustments to their usage are necessary
 
 ### org.apache.poi.ss.formula.SheetRangeEvaluator
+See [`SheetRangeEvaluator`](https://keikai.io/javadoc/spreadsheet/6.0.0/org/apache/poi/ss/formula/SheetRangeEvaluator.html) (6.0.0).
+
 Before:
 `SheetRangeEvaluator.getEvalForCell(int rowIndex, int columnIndex)`
 
@@ -52,6 +68,7 @@ public class MyCell implements FreeRefFunction {
 ```
 
 ### org.apache.poi.ss.formula.eval.RefEval
+See [`RefEval`](https://keikai.io/javadoc/spreadsheet/6.0.0/org/apache/poi/ss/formula/eval/RefEval.html) (6.0.0).
 
 Before:
 `RefEval.getInnerValueEval()`

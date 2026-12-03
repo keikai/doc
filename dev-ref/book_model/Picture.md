@@ -7,7 +7,7 @@ toc: false
 # Overview
 
 We can add, move, and delete a picture of a Spreadsheet with
-`io.keikai.Range`API:
+`io.keikai.api.Range`API:
 
 {% highlight java linenos %}
 public Picture addPicture(SheetAnchor anchor,byte[] image,Format format);
@@ -19,14 +19,14 @@ public void deletePicture(Picture picture);
 
 A picture is a simple object that you can only get its ID and position.
 Current supported picture formats are listed in
-`io.keikai.model.Picture.Format`
+`io.keikai.api.model.Picture.Format`
 which include `EMF, WMF, PICT, JPEG, PNG`, and `DIB`.
 
 The [`SheetAnchor`](https://keikai.io/javadoc/latest/io/keikai/api/SheetAnchor.html) represents a picture's position on a sheet. 
 When adding or moving a picture, you must provide one `SheetAnchor` to assign 
 a picture's position. You can create a `SheetAnchor` by passing 4 index numbers, 
 left top corner's and right bottom's row and column of an image. 
-After you add a picture, you will get the newly-created [`io.keikai.model.Picture`](https://keikai.io/javadoc/latest/io/keikai/api/model/Picture.html) object. 
+After you add a picture, you will get the newly-created [`io.keikai.api.model.Picture`](https://keikai.io/javadoc/latest/io/keikai/api/model/Picture.html) object. 
 You had better store it somewhere you can retrieve it back later
 if you plan to delete or move it. Otherwise, you can only get them from
 a `Sheet` method:
@@ -38,7 +38,7 @@ a `Sheet` method:
 Then, use its ID or position to identify a picture.
 
 If you think passing byte array of an image is troublesome for you, you
-can use `io.keikai.image.AImage`. It has several
+can use `org.zkoss.image.AImage`. It has several
 convenient constructors to create a object for an image like:
 
 ```java
@@ -46,7 +46,7 @@ AImage image = new AImage(WebApps.getCurrent().getResource("/zklogo.png"));
 ```
 
 Then, you can pass `AImage` to
-`io.keikai.SheetOperationUtil`
+`io.keikai.api.SheetOperationUtil`
 to add a picture:
 
 ```java
