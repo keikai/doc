@@ -27,6 +27,16 @@ analytics:
     ads_id: "AW-18521710216" # Google Ads tag, same account as keikai.io
 
 defaults:
+  # Search Console verification file: must stay reachable, but is not a page.
+  - scope:
+      path: "google615404f737c48d38.html"
+    values:
+      sitemap: false
+  # The site root only redirects to /tutorial, so it is not a page to index.
+  - scope:
+      path: "index.html"
+    values:
+      sitemap: false
   - scope:
       path: ""
     values:
@@ -34,16 +44,25 @@ defaults:
       toc: true
       comments: true
       share: true
+  # Keikai pages use extensionless URLs (/dev-ref/faq, not /dev-ref/faq.html),
+  # matching every internal link and the Axyra pages. The file is still written
+  # as faq.html, so the old .html URLs keep working; their canonical points here.
   - scope:
       path: "dev-ref"
     values:
+      permalink: /:path/:basename
       sidebar:
         nav: "dev-ref"
   - scope:
       path: "tutorial"
     values:
+      permalink: /:path/:basename
       sidebar:
         nav: "tutorial"
+  - scope:
+      path: "doc"
+    values:
+      permalink: /:path/:basename
   # Axyra Sheets is a separate product: its own sidebars, never the Keikai ones.
   - scope:
       path: "axyra/sheets/java"

@@ -1,5 +1,7 @@
 ---
 title: 'Control Component'
+redirect_from:
+  - /dev-ref/ui-configurations
 ---
 # Overview
 There are 2 ways to control a Keikai spreadsheet component:

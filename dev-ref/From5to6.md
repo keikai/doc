@@ -1,5 +1,7 @@
 ---
 title: 'From 5 to 6'
+redirect_from:
+  - /dev-ref/Upgrade_Notes
 ---
 
 This document provides information on upgrading from version 5 to version 6.
@@ -36,7 +38,9 @@ When including Keikai 6.0.0, you need to use ZK 10.0.0 or later. To upgrade to Z
 From 6.0.0, Keikai POI now bases on [Apache POI 5](https://poi.apache.org/).
 
 ### Change package from `org.zkoss.poi` to `org.apache.poi`
-or most methods, simply updating the import statements to the new package should suffice. However, for certain methods, adjustments to their usage are necessary
+The previous `zpoi` was our custom ZK POI based on Apache POI. The API is the same; the main difference is the **package name**. If your code references classes from `zpoi`, replace the package `org.zkoss.poi.*` with `org.apache.poi.*` (see [KEIKAI-684](https://tracker.zkoss.org/browse/KEIKAI-684) and [KEIKAI-670](https://tracker.zkoss.org/browse/KEIKAI-670)).
+
+For most methods, updating the import statements is enough. The methods below need changes to their usage.
 
 ### org.apache.poi.ss.formula.SheetRangeEvaluator
 See [`SheetRangeEvaluator`](https://keikai.io/javadoc/spreadsheet/6.0.0/org/apache/poi/ss/formula/SheetRangeEvaluator.html) (6.0.0).
@@ -75,6 +79,9 @@ Before:
 
 After:
 `RefEval.getInnerValueEval(int sheetIndex)`
+
+## Other API Changes
+* Replace `io.keikaiex.ui.dialog.Formulas.getFormulaInfos()` with `io.keikaiex.ui.dialog.Formulas.getFormulaInfosByCategory()`.
 
 # JDK 11
 The binary-compatible level is Java 11. Please make sure to use Java 11 or higher, combined with either a javax or Jakarta EE compatible environment.

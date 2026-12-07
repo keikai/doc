@@ -53,7 +53,7 @@ write Spreadsheet JSP tag with a specified prefix.
 - Line 15: A special attribute of spreadsheet JSP tag which should be
     specified with a book provider class name, and we will explain it
     later.
-- Line 16~18: For component attributes, refer to [Control Components](Control_Components).
+- Line 16~18: For component attributes, refer to [Control Components](/dev-ref/Control_Components).
 
 
 ## Tag attributes
@@ -202,7 +202,7 @@ public class ApplicationForLeaveServlet extends HttpServlet{
 ## Manipulate Book Model
 
 Inside the `Consumer` function passed to `withBook()`, you can use those APIs we mentioned
-in [Manipulating Book Model](book_model/Manipulating_Book_Model)
+in [Manipulating Book Model](/dev-ref/book_model/Manipulating_Book_Model)
 to implement your business logic. In our example, we use `io.keikai.api.Range` to set cell
 edit text and get a value from the cells.
 

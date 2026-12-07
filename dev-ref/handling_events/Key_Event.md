@@ -78,6 +78,6 @@ actionManager.setHandler(Category.KEYSTROKE.getName(), "^V", new MyCustomPasteHa
 ```
 
 Please refer to [
-Toolbar\_Customization](Toolbar_Customization) for how you can implement a UserActionHandler and to find out the difference between
+Toolbar\_Customization](/dev-ref/adv/Toolbar_Customization) for how you can implement a UserActionHandler and to find out the difference between
 `registerHandler()` and `setHandler()`
 

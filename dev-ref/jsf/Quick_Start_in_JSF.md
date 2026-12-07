@@ -28,7 +28,7 @@ Notice that the dependency below is required:
 * You might also need to add JSF related dependencies according to your application server.
 
 ##  Setup web.xml (optional)
-1. Please refer to [Sample of web.xml](ZK_Installation_Guide/ZK_Background/Sample_of_web.xml).<br/>
+1. Please refer to [Sample of web.xml](https://www.zkoss.org/wiki/ZK_Installation_Guide/ZK_Background/Sample_of_web.xml).<br/>
 If your application use servlet 3.0, then you can skip this step.
 2. Add servlet mapping for JSF:
 

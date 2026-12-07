@@ -88,7 +88,7 @@ If you have previously applied any custom CSS or JavaScript to your existing ZSS
 # Backward Compatibility
 The following configurations also change in Keikai, but you can keep your original one since Keikai still reads the old configuration.
 
-* [JSP Tag URI](Get_Spreadsheet_Running_Quickly_in_JSP)
+* [JSP Tag URI](/dev-ref/jsp/Get_Spreadsheet_Running_Quickly_in_JSP)
 * [Library Property Name](Configuration)
 
 # Supported Excel format

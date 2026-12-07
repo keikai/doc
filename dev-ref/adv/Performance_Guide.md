@@ -42,7 +42,7 @@ public class PerformanceComposer extends SelectorComposer<Component> {
   - line 8: disable the auto-refresh before changing cells data/style
   - line 14: notify the changed range of cells or the whole sheet
 
-You can run [Example Source](Download_Example_Source_Code) to see how the performance differs between the 2 cases.
+You can run [Example Source](/dev-ref/Download_Example_Source_Code) to see how the performance differs between the 2 cases.
 
 ## Notify Affected Range
 

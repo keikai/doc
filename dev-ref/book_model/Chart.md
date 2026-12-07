@@ -314,7 +314,7 @@ Get a specific chart object(`ZssCharts`) and modify its options directly. You ca
 * By its name: `ChartsHelper.getChartsByName(Spreadsheet spreadsheet, String name)`
 * Iterate all charts: `ChartsHelper.getAllCharts(Spreadsheet spreadsheet)`
 
-`ZssCharts` is a subclass of `ZK Charts` and supports various chart options, see [ZK Charts Essentials](/zk_charts_essentials/working_with_zk_charts) for details.
+`ZssCharts` is a subclass of `ZK Charts` and supports various chart options, see [ZK Charts Essentials](https://docs.zkoss.org/zk_charts_essentials/working_with_zk_charts) for details.
 
 ```java
     @Listen("onClick = #customize")
