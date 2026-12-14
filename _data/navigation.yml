@@ -353,6 +353,8 @@ dev-ref:
       url: /dev-ref/From5to6
     - title: Migrate from ZSS
       url: /dev-ref/Migrate_from_ZSS
+    - title: Security & Support Policy
+      url: /dev-ref/Security_and_Support_Policy
   - title: FAQ
     url: /dev-ref/faq
   - title: Using Official Version
