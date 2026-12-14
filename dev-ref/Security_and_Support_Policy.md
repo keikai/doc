@@ -12,15 +12,13 @@ Keikai runs on ZK Framework, so each Keikai generation's lifecycle is tied to th
 
 # 2. Vulnerability Remediation & Patching
 
-Security updates for Keikai are triaged and delivered according to the generation's lifecycle classification, and are always provided within the supported environment of the affected generation (including its minimum Java version and required ZK version). See the [ZK Security & Support Policy](https://docs.zkoss.org/zk_dev_ref/security_tips/security_and_support_policy) for details on release cadence, high-severity exceptions, and on-demand triage.
-
-The final scheduled maintenance release for Keikai 5.x is planned for summer 2027. Between that release and the End-of-Support date, critical and high-severity security issues continue to be addressed through out-of-band patches or mitigation guidance.
+Security updates for Keikai are triaged and delivered according to the generation's lifecycle classification, and are always provided within the supported environment of the affected generation (including its minimum Java version and required ZK version). See the [ZK Security & Support Policy](https://docs.zkoss.org/zk_dev_ref/security_tips/security_and_support_policy) for details.
 
 For the most complete security coverage, we recommend running the Active Maintenance Generation. Customers with specific security requirements on earlier generations are encouraged to contact us to discuss their options.
 
 # 3. After End-of-Support
 
-Once a Keikai generation reaches its End-of-Support date, public maintenance releases for that generation end. Customers with an active M&S subscription may use support hours to request workarounds or customer-specific patches; these are delivered to the customer and are not released as official updates. Additional support hours can be purchased when needed. For longer-term requirements, contact us to arrange a custom extended support agreement.
+Once a Keikai generation reaches its End-of-Support date, public maintenance releases for that generation end. Customers with an active M&S subscription can also continue to contact us about a post-lifecycle version. Depending on the request, we may provide workarounds or customer-specific patches, which can involve the use of support hours. These are delivered to the customer and are not released as official updates.
 
 # 4. Product Release Matrix Table
 
