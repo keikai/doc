@@ -42,6 +42,7 @@ New to Axyra Sheets? Start with the [Quick Start]({{ site.axyra_tutorial }}/quic
 | [Workbook and Sheet]({{ site.axyra_devref }}/Workbook_and_Sheet) | Lifecycle, sheet management, chart sheets, workbook settings |
 | [Cells and Ranges]({{ site.axyra_devref }}/Cell_and_Range) | `CellValue`, bulk reads and writes, structural edits, sorting, filling |
 | [Formulas]({{ site.axyra_devref }}/Formulas) | Evaluation, calculation modes, arrays and spill, user-defined functions |
+| [Supported Formula Functions](/axyra/sheets/java/dev-ref/Supported_Formula_Functions) | Alphabetical list of built-in functions |
 | [Styles and Formats]({{ site.axyra_devref }}/Styles) | `CellStyle`, colours, borders, themes, number format codes |
 
 # Content

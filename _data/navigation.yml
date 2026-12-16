@@ -147,6 +147,8 @@ axyra-dev-ref:
         url: /axyra/sheets/java/dev-ref/Cell_and_Range
       - title: "Formulas"
         url: /axyra/sheets/java/dev-ref/Formulas
+      - title: "Supported Formula Functions"
+        url: /axyra/sheets/java/dev-ref/Supported_Formula_Functions
       - title: "Styles and Formats"
         url: /axyra/sheets/java/dev-ref/Styles
   - title: Content
@@ -435,6 +437,8 @@ axyra-dotnet-dev-ref:
         url: /axyra/sheets/dotnet/dev-ref/Cell_and_Range
       - title: "Formulas"
         url: /axyra/sheets/dotnet/dev-ref/Formulas
+      - title: "Supported Formula Functions"
+        url: /axyra/sheets/dotnet/dev-ref/Supported_Formula_Functions
       - title: "Styles and Formats"
         url: /axyra/sheets/dotnet/dev-ref/Styles
   - title: Content

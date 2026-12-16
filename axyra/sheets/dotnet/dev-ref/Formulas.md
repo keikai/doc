@@ -17,9 +17,7 @@ Console.WriteLine(BuiltInFunctions.Contains("XLOOKUP"));
 foreach (string name in BuiltInFunctions.Names) { /* ... */ }
 ```
 
-`BuiltInFunctions.Names` is the authoritative answer for a given build — prefer it
-over any list in documentation. Names are upper-case and sorted, and `Contains`
-ignores case.
+Browse the full list of [Supported Formula Functions](/axyra/sheets/dotnet/dev-ref/Supported_Formula_Functions), or use `BuiltInFunctions.Names` to check your installed version.
 
 # Writing and evaluating
 

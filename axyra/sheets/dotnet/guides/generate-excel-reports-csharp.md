@@ -18,7 +18,7 @@ An Excel report in C# often needs application data and a layout that finance or 
 - Design the report in Excel and put template markers such as `${title}` and `${lines.amount}` in the cells where data belongs.
 - Call `TemplateMarkers.Process(sheet, data)` with a `Dictionary<string, object?>` or an anonymous object. A row whose markers point into a `List<T>` is repeated once per record.
 - Use aggregate markers such as `${lines.amount:sum}` for totals and `:group` with `:subtotal-sum` for grouped subtotals.
-- Call `wb.Recalculate()` before saving, then write XLSX with `Save` and PDF with `SavePdf`.
+- Call `wb.Recalculate()` if the template needs a full refresh, then write XLSX with `Save` and PDF with `SavePdf`.
 - Scheduling and delivery belong to your application. Run the same method from a `BackgroundService`, a message consumer, or an ASP.NET Core endpoint.
 
 ## Table of contents
@@ -97,7 +97,7 @@ The data can also be any object whose public properties are the top-level keys, 
 
 A repeating section must be a list such as `List<T>`, **not an array**. An array in the data is not treated as a list, so `${lines.region}` over a `Line[]` resolves as an unknown marker and renders blank.
 
-Calling `Recalculate()` once after `Process` is cheap insurance. Marker replacement and row insertion go through the normal cell API, so formulas that depend on the filled cells update as usual; but the template came from a file, so a formula the fill does not touch keeps the result Excel stored in the template, and `Save` writes cached results without recalculating.
+In automatic mode, filling a marker updates formulas that depend on its cell. If the workbook uses manual calculation, or you need to refresh cached results for untouched formulas such as `NOW()`, call `wb.Recalculate()` once after filling and before saving or exporting to PDF.
 
 ## Which template markers are available?
 
@@ -247,7 +247,7 @@ Template markers fill a layout that is known in advance. They are not the right 
 |---|---|---|
 | A value silently does not appear | The marker's first segment is not a key in the data, and unknown markers render blank | Compare the marker path with your keys and property names |
 | Only one row appears instead of one per record, or the row is blank | The bound value is an array or another non-list type | Pass a `List<T>` for repeating sections |
-| Totals are blank or stale in the saved file | `Recalculate()` was not called after `Process` | Call `wb.Recalculate()` before `Save` |
+| Totals are blank or stale in the saved file | The workbook uses manual calculation or contains stale cached results | Call `wb.Recalculate()` before `Save` |
 | A total covers only the first data row | A plain `SUM` formula below the block is not widened | Use an aggregate marker such as `${lines.amount:sum}` |
 | A subtotal row was ignored | It is not directly below a template row with a `:group` marker | Move it to the row immediately below |
 | A number arrives as text | The cell contains the marker plus other text | Put the marker alone in its own cell |
@@ -259,7 +259,7 @@ Template markers fill a layout that is known in advance. They are not the right 
 
 ### How do I create Excel reports automatically in C#?
 
-Design an Excel template with `${...}` markers, open it with `Workbook.Open` or `Workbook.OpenAsync`, fill it with `TemplateMarkers.Process(sheet, data)`, call `Recalculate()`, and save it. Then call that method from a `BackgroundService`, a queue consumer, or an ASP.NET Core endpoint so the report is produced without manual work.
+Design an Excel template with `${...}` markers, open it with `Workbook.Open` or `Workbook.OpenAsync`, fill it with `TemplateMarkers.Process(sheet, data)`, call `Recalculate()` if a full refresh is needed, and save it. Then call that method from a `BackgroundService`, a queue consumer, or an ASP.NET Core endpoint so the report is produced without manual work.
 
 ### Can business users change the report layout without a code change?
 

@@ -33,6 +33,8 @@ TemplateMarkers.Process(sheet, data);
 wb.Save("report.xlsx");
 ```
 
+In automatic mode, filling a marker updates formulas that depend on its cell. If the workbook uses manual calculation, or you need to refresh cached results for untouched formulas such as `NOW()`, call `wb.Recalculate()` once after filling and before saving or exporting to PDF.
+
 A list marker repeats its template row. In this package, supply a `List<T>` (an
 `IList` that is not an array): arrays are treated as unknown scalar values and
 render blank. Lowercase marker paths can resolve PascalCase .NET properties.

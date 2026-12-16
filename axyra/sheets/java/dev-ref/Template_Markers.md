@@ -23,7 +23,6 @@ try (Workbook wb = Workbook.open(Path.of("invoice-template.xlsx"))) {
             "logo", logoBytes);
 
     TemplateMarkers.process(wb.sheet("Invoice"), data);
-    wb.recalculate();
     wb.renderPdf(Path.of("invoice.pdf"));
 }
 ```
@@ -148,9 +147,7 @@ in row 5 sums the amounts.
 - **Markers are text, so processing is destructive.** `process` rewrites the
   sheet. Open the template fresh for each render rather than reusing a processed
   workbook.
-- **Recalculate afterwards.** Filled-down formulas are ordinary formulas. They are
-  evaluated as they are written, but call `recalculate()` before saving so every
-  dependent result is current.
+- In automatic mode, filling a marker updates formulas that depend on its cell. If the workbook uses manual calculation, or you need to refresh cached results for untouched formulas such as `NOW()`, call `wb.recalculate()` once after filling and before saving or exporting to PDF.
 
 # When to use something else
 

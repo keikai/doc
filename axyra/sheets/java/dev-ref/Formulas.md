@@ -15,8 +15,7 @@ System.out.println(Functions.contains("XLOOKUP"));
 for (String name : Functions.list()) { ... }
 ```
 
-`Functions.list()` is the authoritative answer for a given build — prefer it over
-any list in documentation.
+Browse the full list of [Supported Formula Functions](/axyra/sheets/java/dev-ref/Supported_Formula_Functions), or use `Functions.list()` to check your installed version.
 
 # Writing and evaluating
 

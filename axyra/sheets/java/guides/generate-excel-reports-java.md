@@ -16,7 +16,7 @@ An Excel report in Java often needs application data and a layout that finance o
 - Design the report in Excel and put template markers such as `${title}` and `${lines.amount}` in the cells where data belongs.
 - Call `TemplateMarkers.process(sheet, data)` with a `Map<String, Object>`. A row whose markers point into a `List` is repeated once per record.
 - Use aggregate markers such as `${lines.amount:sum}` for totals and `:group` with `:subtotal-sum` for grouped subtotals.
-- Call `wb.recalculate()` before saving, then write XLSX with `save` and PDF with `renderPdf`.
+- Call `wb.recalculate()` if the template needs a full refresh, then write XLSX with `save` and PDF with `renderPdf`.
 - Scheduling and delivery belong to your application. Run the same method from a scheduler, a message consumer, or an HTTP endpoint.
 
 ## Table of contents
@@ -90,7 +90,7 @@ try (Workbook wb = Workbook.open(Path.of("sales-template.xlsx"))) {
 }
 ```
 
-The call to `recalculate()` is important. Row insertion and marker replacement change the cells that formulas depend on, and `save` writes the cached results without recalculating, so a report saved without this call can show stale totals.
+In automatic mode, filling a marker updates formulas that depend on its cell. If the workbook uses manual calculation, or you need to refresh cached results for untouched formulas such as `NOW()`, call `wb.recalculate()` once after filling and before saving or exporting to PDF.
 
 ## Which template markers are available?
 
@@ -233,7 +233,7 @@ Template markers fill a layout that is known in advance. They are not the right 
 |---|---|---|
 | A value silently does not appear | The marker's first segment is not a key in the data map, and unknown markers render blank | Compare the marker path with your keys and record components |
 | Only one row appears instead of one per record | The bound value is not a `List` | Pass a `List` for repeating sections |
-| Totals are blank or stale in the saved file | `recalculate()` was not called after `process` | Call `wb.recalculate()` before `save` |
+| Totals are blank or stale in the saved file | The workbook uses manual calculation or contains stale cached results | Call `wb.recalculate()` before `save` |
 | A total covers only the first data row | A plain `SUM` formula below the block is not widened | Use an aggregate marker such as `${lines.amount:sum}` |
 | A subtotal row was ignored | It is not directly below a template row with a `:group` marker | Move it to the row immediately below |
 | A number arrives as text | The cell contains the marker plus other text | Put the marker alone in its own cell |
@@ -244,7 +244,7 @@ Template markers fill a layout that is known in advance. They are not the right 
 
 ### How do I create Excel reports automatically in Java?
 
-Design an Excel template with `${...}` markers, open it with `Workbook.open`, fill it with `TemplateMarkers.process(sheet, data)`, call `recalculate()`, and save it. Then call that method from a scheduler, a queue consumer, or a web endpoint so the report is produced without manual work.
+Design an Excel template with `${...}` markers, open it with `Workbook.open`, fill it with `TemplateMarkers.process(sheet, data)`, call `recalculate()` if a full refresh is needed, and save it. Then call that method from a scheduler, a queue consumer, or a web endpoint so the report is produced without manual work.
 
 ### Can business users change the report layout without a code change?
 
