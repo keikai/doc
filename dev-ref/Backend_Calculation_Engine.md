@@ -22,7 +22,7 @@ Using Keikai as a backend calculation engine provides these benefits:
 
 # Steps
 The general steps to use Keikai in headless way are:
-1. [Import an XLSX file](/dev-ref/import) to instantiate a Book model. 
+1. [Import an XLSX file](/dev-ref/Import) to instantiate a Book model. 
 The file may contain predefined formulas.
 2. [Load input data](/dev-ref/book_model/Manipulating_Book_Model) into the model with `Range` API.
 Recommend to use named range instead of cell address for readability and stability.

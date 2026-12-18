@@ -125,11 +125,6 @@ For rich content with formatting, tables, and other HTML elements, use the `attr
     </document>
 </zk>
 ```
-The result will look like this, with proper formatting and styling applied:
-
-
-![](assets/images/keikaidocPE-value.png)
-
 
 ## Supported HTML Tags
 Keikai Doc PE supports a comprehensive set of HTML tags for content formatting. The table below outlines all supported tags and their respective functions:
