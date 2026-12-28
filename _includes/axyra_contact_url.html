@@ -1,0 +1,2 @@
+{%- assign message_key = include.type | append: "_message" -%}
+{{- site.axyra_leads.contact_url -}}?product={{ site.axyra_leads.updates_product | url_encode }}&message={{ site.axyra_leads[message_key] | url_encode }}&src={{ include.src | url_encode -}}

@@ -8,23 +8,20 @@
                 this surface (subscribe only; placement and offer stay the same)
     title, text, button   copy; defaults follow the lead type
 
-  A subscribe invitation links to the prefilled keikai.io contact form.
+  All invitations link to the prefilled keikai.io contact form.
 
   Keep this include free of blank lines: it is used inside Markdown HTML blocks.
 {%- endcomment -%}
 {%- assign type = include.type | default: "subscribe" -%}
 {%- if type == "evaluation" -%}
-  {%- assign page_url = "/axyra/sheets/evaluation-help" -%}
   {%- assign title = include.title | default: "Evaluating Axyra Sheets for a project?" -%}
   {%- assign text = include.text | default: "Request evaluation help and learn about available license options." -%}
   {%- assign button = include.button | default: "Request evaluation help" -%}
 {%- elsif type == "commercial" -%}
-  {%- assign page_url = "/axyra/sheets/contact-sales" -%}
   {%- assign title = include.title | default: "Planning a production deployment?" -%}
   {%- assign text = include.text | default: "Discuss pricing or deployment with our sales team." -%}
   {%- assign button = include.button | default: "Discuss pricing or deployment" -%}
 {%- else -%}
-  {%- capture page_url -%}{{ site.axyra_leads.contact_url }}?product={{ site.axyra_leads.updates_product | url_encode }}&amp;message={{ site.axyra_leads.updates_message | url_encode }}{%- endcapture -%}
   {%- assign title = include.title | default: "Get Axyra migration examples and compatibility updates." -%}
   {%- assign text = include.text | default: "Get Axyra tips, examples, and updates about new releases and the Axyra Agent Skill by email." -%}
   {%- assign button = include.button | default: "Keep me updated" -%}
@@ -37,10 +34,10 @@
   <p class="axyra-cta__title">{{ title }}</p>
 {%- endif %}
   <p class="axyra-cta__text">{{ text }}</p>
+  {%- assign purpose = type | replace: "subscribe", "updates" -%}
+  {%- capture page_url -%}{% include axyra_contact_url.html type=purpose src=include.touchpoint %}{%- endcapture %}
+  <a class="btn btn--primary" data-cta-link href="{{ page_url | escape }}" target="_blank" rel="noopener">{{ button }}</a>
   {%- if type == "subscribe" %}
-  <a class="btn btn--primary" data-cta-link href="{{ page_url }}&amp;src={{ include.touchpoint | url_encode }}" target="_blank" rel="noopener">{{ button }}</a>
   <p class="axyra-cta__legal">You can unsubscribe at any time by emailing <a href="mailto:{{ site.axyra_leads.unsubscribe_email }}">{{ site.axyra_leads.unsubscribe_email }}</a>. See our <a href="{{ site.axyra_leads.privacy_url }}" target="_blank" rel="noopener">Privacy Policy</a>.</p>
-  {%- else %}
-  <a class="btn btn--primary" data-cta-link href="{{ page_url | relative_url }}?src={{ include.touchpoint | url_encode }}">{{ button }}</a>
   {%- endif %}
 </aside>

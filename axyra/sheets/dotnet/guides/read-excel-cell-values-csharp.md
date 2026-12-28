@@ -269,4 +269,4 @@ It returns the formula result as a `CellValue`. Read `Formula` to get the formul
 - [How to Read an Excel File in C#]({{ site.axyra_dotnet }}/guides/read-excel-file-csharp) covers opening files, uploads, and used ranges.
 - [How to Read Large Excel Files Efficiently in C#]({{ site.axyra_dotnet }}/guides/read-large-excel-files-efficiently-csharp) focuses on bulk access and memory.
 - [Recalculate Excel Formulas in C# with Axyra Sheets]({{ site.axyra_dotnet }}/guides/evaluate-recalculate-excel-formulas-csharp) explains cached results and calculation modes.
-- **Explore Axyra Sheets** — See [live demos]({{ site.axyra_site_link }}/demo/), [pricing]({{ site.axyra_sheets }}/contact-sales), and [product details]({{ site.axyra_site_link }}).
+- **Explore Axyra Sheets** — See [live demos]({{ site.axyra_site_link }}/demo/), [pricing]({% include axyra_contact_url.html type="commercial" src="read-excel-cell-values-csharp" %}), and [product details]({{ site.axyra_site_link }}).

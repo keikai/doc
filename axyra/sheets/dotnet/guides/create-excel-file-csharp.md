@@ -344,7 +344,7 @@ gets an extra **Axyra Evaluation Copy** sheet at index 0. Look sheets up by name
   render what you just built
 - [Cells and Ranges](/axyra/sheets/dotnet/dev-ref/Cell_and_Range) — the full data-access API
 - [Styles and Formats](/axyra/sheets/dotnet/dev-ref/Styles) — fonts, fills, borders, number formats
-- **Explore Axyra Sheets** — See [live demos](https://keikai.io/axyra/demo/), [pricing](/axyra/sheets/contact-sales), and [product details](https://keikai.io/axyra).
+- **Explore Axyra Sheets** — See [live demos](https://keikai.io/axyra/demo/), [pricing]({% include axyra_contact_url.html type="commercial" src="create-excel-file-csharp" %}), and [product details](https://keikai.io/axyra).
 
 # Beyond Your First Excel File
 

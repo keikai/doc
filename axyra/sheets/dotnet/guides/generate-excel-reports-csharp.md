@@ -239,7 +239,7 @@ Template markers fill a layout that is known in advance. They are not the right 
 | The number or order of columns depends on the data | Build the sheet with the API, as shown in [How to Write Data to Excel in C#]({{ site.axyra_dotnet }}/guides/write-data-to-excel-csharp) |
 | The report contains millions of rows | Use the streaming writer `StreamWorkbook`, described in [Streaming Large Files]({{ site.axyra_dotnet_devref }}/Streaming), because `Process` works on a workbook held in memory |
 | The reader needs to pivot the data interactively | Add a real pivot table, as described in [Pivot Tables]({{ site.axyra_dotnet_devref }}/Pivot_Table) |
-| The report is a raw dump of a database query | Map the query to records and use `Sheet.ImportData`, as shown in [How to Write Data to Excel in C#]({{ site.axyra_dotnet }}/guides/write-data-to-excel-csharp#sources) |
+| The report is a raw dump of a database query | Map the query to records and use `Sheet.ImportData`, as shown in [How to Write Data to Excel in C#]({{ site.axyra_dotnet }}/guides/write-data-to-excel-csharp#database-input) |
 
 ## What are the common mistakes?
 
@@ -282,4 +282,4 @@ No, Axyra Sheets handles only workbook processing, which means filling, calculat
 - [Template Markers]({{ site.axyra_dotnet_devref }}/Template_Markers) is the full marker reference.
 - [How to Convert Excel to PDF in C#]({{ site.axyra_dotnet }}/guides/convert-excel-to-pdf-csharp) covers the distribution format.
 - [Tables and Content Objects]({{ site.axyra_dotnet_devref }}/Content_Objects) explains table styles and banding for template rows.
-- **Explore Axyra Sheets** — See [live demos]({{ site.axyra_site_link }}/demo/), [pricing]({{ site.axyra_sheets }}/contact-sales), and [product details]({{ site.axyra_site_link }}).
+- **Explore Axyra Sheets** — See [live demos]({{ site.axyra_site_link }}/demo/), [pricing]({% include axyra_contact_url.html type="commercial" src="generate-excel-reports-csharp" %}), and [product details]({{ site.axyra_site_link }}).

@@ -246,4 +246,4 @@ For PDF, pass the sheet name with `new PdfOptions { SheetNames = new[] { "Summar
 - [Import and Export]({{ site.axyra_dotnet_devref }}/Import_and_Export) is the reference for every open and save option.
 - [How to Create an Excel File in C#]({{ site.axyra_dotnet }}/guides/create-excel-file-csharp) shows how to build the workbook you are exporting.
 - [How to Write Data to Excel in C#]({{ site.axyra_dotnet }}/guides/write-data-to-excel-csharp) covers exports that start from a list, a database query, or JSON.
-- **Explore Axyra Sheets** — See [live demos]({{ site.axyra_site_link }}/demo/), [pricing]({{ site.axyra_sheets }}/contact-sales), and [product details]({{ site.axyra_site_link }}).
+- **Explore Axyra Sheets** — See [live demos]({{ site.axyra_site_link }}/demo/), [pricing]({% include axyra_contact_url.html type="commercial" src="export-excel-files-csharp" %}), and [product details]({{ site.axyra_site_link }}).

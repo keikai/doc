@@ -119,4 +119,4 @@ Range header = sheet.range("A1:D1");    // same as sheet.range(0, 0, 0, 3)
   existing workbook and edit it.
 - [Workbook and Sheet]({{ site.axyra_devref }}/Workbook_and_Sheet) — the full
   model reference.
-- [Request evaluation help]({{ "/axyra/sheets/evaluation-help" | relative_url }}?src=quickstart_eval_mode) — help with setup and evaluation.
+- [Request evaluation help]({% include axyra_contact_url.html type="evaluation" src="quickstart_eval_mode" %}) — help with setup and evaluation.

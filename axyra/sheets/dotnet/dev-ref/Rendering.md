@@ -6,6 +6,9 @@ redirect_from:
 ---
 
 Use a full `Workbook` for PDF, images and HTML. `StreamWorkbook` cannot render.
+
+# Page setup
+
 Sheet page setup controls the print area, orientation, margins and repeated
 headers. `PdfOptions` controls export selection, fit, fonts and PDF options.
 

@@ -311,7 +311,7 @@ PDF for paginated output.
 - [Automate Excel Reports in C# with Templates]({{ site.axyra_dotnet }}/guides/generate-excel-reports-csharp) — generate the workbook you are converting
 - [Charts]({{ site.axyra_dotnet_devref }}/Charts) — what renders and how
 - [Supported Formats]({{ site.axyra_dotnet_devref }}/Supported_Formats) — every output format
-- **Explore Axyra Sheets** — See [live demos]({{ site.axyra_site_link }}/demo/), [pricing]({{ site.axyra_sheets }}/contact-sales), and [product details]({{ site.axyra_site_link }}).
+- **Explore Axyra Sheets** — See [live demos]({{ site.axyra_site_link }}/demo/), [pricing]({% include axyra_contact_url.html type="commercial" src="convert-excel-to-pdf-csharp" %}), and [product details]({{ site.axyra_site_link }}).
 
 # Beyond Excel-to-PDF Conversion
 

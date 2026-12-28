@@ -229,4 +229,4 @@ No. `Workbook.Open(stream, format)` reads the whole stream into memory first and
 - [How to Read an Excel File in C#]({{ site.axyra_dotnet }}/guides/read-excel-file-csharp) covers the complete basic read flow.
 - [Cells and Ranges]({{ site.axyra_dotnet_devref }}/Cell_and_Range) documents bulk values, numbers, and range coordinates.
 - [Read Excel Cell Values in C# with Axyra Sheets]({{ site.axyra_dotnet }}/guides/read-excel-cell-values-csharp) continues with strings, numbers, dates, blanks, and errors.
-- **Explore Axyra Sheets** — See [live demos]({{ site.axyra_site_link }}/demo/), [pricing]({{ site.axyra_sheets }}/contact-sales), and [product details]({{ site.axyra_site_link }}).
+- **Explore Axyra Sheets** — See [live demos]({{ site.axyra_site_link }}/demo/), [pricing]({% include axyra_contact_url.html type="commercial" src="read-large-excel-files-efficiently-csharp" %}), and [product details]({{ site.axyra_site_link }}).

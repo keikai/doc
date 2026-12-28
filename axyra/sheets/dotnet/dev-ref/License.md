@@ -61,7 +61,7 @@ A 30-day evaluation license enables all features and produces clean,
 unwatermarked output during the evaluation period, making it suitable for
 realistic performance and deployment testing.
 
-[Contact us](https://keikai.io/contact) to request a 30-day Axyra Sheets
+[Contact us]({% include axyra_contact_url.html type="trial" src="dotnet_license" %}) to request a 30-day Axyra Sheets
 evaluation license. Include your organisation, intended use case, deployment
 platforms, and contact details. You will receive a signed license-key file.
 
@@ -108,7 +108,7 @@ remains clean. After the grace period, Axyra Sheets returns to Evaluation Mode.
 
 # Production License
 
-[Contact us](https://keikai.io/contact) to purchase an Axyra Sheets production
+[Contact us]({% include axyra_contact_url.html type="commercial" src="dotnet_license" %}) to purchase an Axyra Sheets production
 license. Our sales team will confirm the appropriate edition, deployment scope,
 and license term for your application. After purchase, you receive a signed
 production license-key file.

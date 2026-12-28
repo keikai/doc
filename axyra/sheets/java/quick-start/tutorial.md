@@ -14,14 +14,14 @@ first implementation yourself or collaborate with an AI coding assistant.
 
 <div class="axyra-install-options">
   <section class="axyra-install-option">
-    <h2>AI-assisted development</h2>
+    <h2 id="ai-assisted-development">AI-assisted development</h2>
     <p>Install the skill, describe your spreadsheet task or migration, and verify the generated application.</p>
     <a class="btn btn--success"
        href="{{ site.axyra_devref }}/AI_Assisted_Development">Build with the Axyra Sheets skill</a>
     <span class="axyra-badge">Recommended if you are unsure</span>
   </section>
   <section class="axyra-install-option">
-    <h2>Manual development</h2>
+    <h2 id="manual-development">Manual development</h2>
     <p>Add the dependency, create cells and formulas, recalculate, and save an XLSX file.</p>
     <a class="btn btn--success"
        href="{{ site.axyra_tutorial }}/quick_start">Build your first workbook by hand</a>

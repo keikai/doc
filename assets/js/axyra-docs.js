@@ -141,8 +141,8 @@
     });
   }
 
-  // Developer updates are handled by the keikai.io contact form. Open it in a
-  // new tab with the product and message prefilled; the email goes in the
+  // Developer updates are handled by the keikai.io contact form. Open it
+  // in the same tab with the product and message prefilled; the email goes in the
   // fragment, which never reaches server logs or analytics page URLs.
   function openUpdatesContact(form, email) {
     var url = new URL(form.dataset.contactUrl);
@@ -151,7 +151,10 @@
     url.searchParams.set("src", form.dataset.touchpoint || "unknown");
     url.searchParams.set("cta", "default");
     url.hash = "email=" + encodeURIComponent(email);
-    window.open(url.toString(), "_blank", "noopener");
+    trackEvent("axyra_cta_click", {
+      touchpoint: form.dataset.touchpoint, lead_type: "subscribe", cta_variant: "default"
+    });
+    window.location.assign(url.toString());
   }
 
   // Same fields as the keikai.io contact form, with no name: the mail service
@@ -182,8 +185,8 @@
   }
 
   // The download is never held back: the invitation opens as a dialog after
-  // the click starts it. It stays closed once this browser has continued to
-  // the sign-up form.
+  // the click starts it. It stays closed once this browser has received
+  // confirmation from the mail service.
   function setupDownloadCompletion() {
     var dialog = document.querySelector("[data-download-complete]");
     if (!dialog || typeof dialog.showModal !== "function") return;
@@ -245,20 +248,22 @@
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      if (form.elements.website && form.elements.website.value) return;
       var field = form.elements.email;
       var email = field.value.trim();
       var invalid = !email || !field.checkValidity();
-      field.toggleAttribute("aria-invalid", invalid);
+      field.setAttribute("aria-invalid", String(invalid));
       if (invalid) {
         showStatus(form, "error", "Please enter a valid email address.");
         field.focus();
         return;
       }
 
+      if (!form.dataset.endpoint) {
+        openUpdatesContact(form, email);
+        return;
+      }
       var body = updatesRequestBody(form, email);
       if (isLocalPreview()) {
-        if (window.console) console.info("[axyra updates preview] POST " + form.dataset.endpoint, Object.fromEntries(body));
         subscribed(email, true);
         return;
       }
@@ -266,153 +271,31 @@
       button.disabled = true;
       showStatus(form, "preview", "Sending…");
       fetch(form.dataset.endpoint, { method: "POST", body: body }).then(function (response) {
-        if (!response.ok) throw new Error("HTTP " + response.status);
+        if (!response.ok) throw new Error("http_" + response.status);
+        return response.text();
+      }).then(function (message) {
+        if (message.trim() !== "Request has been sent successfully") throw new Error("unexpected_response");
       }).then(function () {
         subscribed(email);
-      }).catch(function () {
-        // The mail service is unreachable or refused the origin: finish on
-        // the prefilled contact form instead of losing the sign-up.
-        trackEvent("axyra_lead_error", analytics);
-        openUpdatesContact(form, email);
-        showStatus(form, "error", "We couldn't sign you up from here, so the contact form opened in a new tab with your email filled in.");
+      }).catch(function (error) {
+        var reason = /^(http_\d{3}|unexpected_response)$/.test(error.message) ? error.message : "network_or_cors";
+        trackEvent("axyra_lead_error", Object.assign({ error_reason: reason }, analytics));
+        form.dataset.endpoint = "";
+        button.textContent = "Continue to contact form";
+        showStatus(form, "error", "We couldn't confirm your sign-up. Continue to the contact page and select Submit to finish.");
       }).then(function () {
         button.disabled = false;
       });
     });
   }
 
-  // Not cryptographic: only keeps raw email addresses out of local storage
-  // when remembering what this browser already submitted.
-  function fingerprint(text) {
-    var hash = 2166136261;
-    for (var i = 0; i < text.length; i++) {
-      hash ^= text.charCodeAt(i);
-      hash = Math.imul(hash, 16777619);
-    }
-    return (hash >>> 0).toString(16);
-  }
-
-  function formPayload(form) {
-    var data = new FormData(form);
-    var payload = {
-      lead_type: form.dataset.leadType,
-      touchpoint: form.dataset.touchpoint || queryParam("src") || "unknown",
-      cta_variant: queryParam("cta") || "unknown",
-      campaign: form.dataset.campaign || "",
-      page: window.location.pathname,
-      referrer: document.referrer || "",
-      submitted_at: new Date().toISOString()
-    };
-    data.forEach(function (value, key) {
-      if (key === "website") return;
-      if (key === "topics") {
-        (payload.topics = payload.topics || []).push(value);
-      } else {
-        payload[key] = typeof value === "string" ? value.trim() : value;
-      }
-    });
-    return payload;
-  }
-
-  function validate(form, payload) {
-    var problems = [];
-    form.querySelectorAll("[required]").forEach(function (field) {
-      var invalid = !field.value.trim() || (field.type === "email" && !field.checkValidity());
-      field.toggleAttribute("aria-invalid", invalid);
-      if (invalid) problems.push(field.closest("label").querySelector("span").textContent.replace(/\s*\(optional\)$/, ""));
-    });
-    var topics = form.querySelector(".axyra-topics");
-    if (topics) {
-      var none = !(payload.topics && payload.topics.length);
-      topics.toggleAttribute("aria-invalid", none);
-      if (none) problems.push("at least one topic");
-    }
-    return problems;
-  }
-
-  function showStatus(form, kind, message, payload) {
+  function showStatus(form, kind, message) {
     var status = form.querySelector(".axyra-form-status");
     status.className = "axyra-form-status is-" + kind;
     status.replaceChildren();
     var text = document.createElement("p");
     text.textContent = message;
     status.appendChild(text);
-    if (payload) {
-      var pre = document.createElement("pre");
-      pre.textContent = JSON.stringify(payload, null, 2);
-      status.appendChild(pre);
-    }
-  }
-
-  var SUCCESS = {
-    evaluation: "Thanks. Your request has been sent to our developer support team, who will reply by email.",
-    commercial: "Thanks. Your inquiry has been sent to our sales team, who will reply by email."
-  };
-
-  function setupLeadForms() {
-    document.querySelectorAll("[data-axyra-lead-form]").forEach(function (form) {
-      var preset = queryParam("topic");
-      if (preset) {
-        form.querySelectorAll('input[name="topics"]').forEach(function (box) {
-          box.checked = box.value === preset;
-        });
-      }
-
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        if (form.elements.website && form.elements.website.value) return;
-
-        var payload = formPayload(form);
-        var problems = validate(form, payload);
-        if (problems.length) {
-          showStatus(form, "error", "Please complete: " + problems.join(", ") + ".");
-          return;
-        }
-
-        var key = "axyra-lead:" + payload.lead_type + ":" + fingerprint(payload.email.toLowerCase());
-        payload.repeat_submission = !!stored(key);
-        var analytics = {
-          lead_type: payload.lead_type,
-          touchpoint: payload.touchpoint,
-          cta_variant: payload.cta_variant,
-          repeat_submission: payload.repeat_submission,
-          topics: (payload.topics || []).join(",")
-        };
-
-        function done() {
-          stored(key, payload.submitted_at);
-          trackEvent("axyra_lead_submit", analytics);
-        }
-
-        var endpoint = form.dataset.endpoint;
-        if (!endpoint) {
-          done();
-          if (window.console) console.info("[axyra lead preview]", payload);
-          showStatus(form, "preview",
-            "Preview mode: no endpoint is configured in _config.yml (axyra_leads), so nothing was sent. A live endpoint would receive:",
-            payload);
-          return;
-        }
-
-        var button = form.querySelector('button[type="submit"]');
-        button.disabled = true;
-        fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        }).then(function (response) {
-          if (!response.ok) throw new Error("HTTP " + response.status);
-          done();
-          form.reset();
-          showStatus(form, "success", SUCCESS[payload.lead_type] || SUCCESS.evaluation);
-        }).catch(function () {
-          trackEvent("axyra_lead_error", analytics);
-          showStatus(form, "error", "Sorry, the form could not be sent. Please try again later.");
-        }).then(function () {
-          button.disabled = false;
-        });
-      });
-    });
   }
 
   function normalize(value) {
@@ -540,7 +423,6 @@
     setupTrackedLinks();
     setupCtas();
     setupDownloadCompletion();
-    setupLeadForms();
     setupSearch();
   });
 }());

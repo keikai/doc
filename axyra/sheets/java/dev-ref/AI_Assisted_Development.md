@@ -27,57 +27,7 @@ verified against Axyra Sheets `{{ site.axyra_version }}`.
 
 # Get the Axyra Sheets skill
 
-Choose the installation method that fits your coding assistant:
-
-<div class="axyra-install-options">
-  <section class="axyra-install-option">
-    <h2>Agent Skills CLI</h2>
-    <p>Install from the Agent Skills marketplace into a supported coding assistant:</p>
-    {% capture agent_skill_install %}npx skills add https://github.com/keikai/doc/tree/master/skills/axyra-sheets{% endcapture %}
-    {% include copy_code.html code=agent_skill_install language="shell" event="copy_agent_skill_install" %}
-  </section>
-  <section class="axyra-install-option">
-    <h2>Download ZIP</h2>
-    <p>Download the folder and install it manually in your assistant's skill directory.</p>
-    <a class="btn btn--success"
-       href="{{ '/assets/downloads/axyra-sheets-skill.zip' | relative_url }}"
-       download data-ga-event="download_agent_skill" data-download-trigger>Download the Axyra Sheets skill (ZIP)</a>
-  </section>
-</div>
-
-<div class="axyra-download-dialog-host">
-<dialog class="axyra-download-dialog" data-download-complete aria-labelledby="axyra-download-dialog-title">
-  <div class="axyra-dialog-head">
-    <p class="axyra-download-complete__status">&#10003; Your download has started. If it didn&rsquo;t, <a href="{{ '/assets/downloads/axyra-sheets-skill.zip' | relative_url }}" download>download the ZIP again</a>.</p>
-    <button class="axyra-dialog-close" type="button" data-dialog-close aria-label="Close">&times;</button>
-  </div>
-  <p id="axyra-download-dialog-title" class="axyra-dialog-title" data-updates-ask>Stay up to date with Axyra</p>
-  <p class="axyra-dialog-text" data-updates-ask>Get Axyra tips, examples, and updates about new releases and the Axyra Agent Skill by email.</p>
-  <form class="axyra-updates-form" data-axyra-updates-form novalidate
-        data-endpoint="{{ site.axyra_leads.updates_endpoint }}"
-        data-contact-url="{{ site.axyra_leads.contact_url }}"
-        data-product="{{ site.axyra_leads.updates_product }}"
-        data-message="{{ site.axyra_leads.updates_message }}"
-        data-touchpoint="download_complete">
-    <label class="axyra-field">
-      <span>Email</span>
-      <input type="email" name="email" autocomplete="email" placeholder="you@company.com" required>
-    </label>
-    <div class="axyra-dialog-actions">
-      <button class="btn btn--success" type="submit">Keep me updated</button>
-      <button class="axyra-dialog-dismiss" type="button" data-dialog-close>No thanks</button>
-    </div>
-    <div class="axyra-form-status" role="status" aria-live="polite"></div>
-  </form>
-  <div class="axyra-dialog-done" data-updates-done hidden>
-    <p class="axyra-dialog-title">Thanks, you&rsquo;re on the list</p>
-    <p class="axyra-dialog-text">We&rsquo;ll email Axyra tips, examples, and release updates to <strong data-updates-email></strong>.</p>
-    <p class="axyra-form-note" data-updates-preview hidden>Local preview: nothing was sent. The request is logged in the browser console.</p>
-    <button class="btn btn--success" type="button" data-dialog-close>Close</button>
-  </div>
-  <p class="axyra-dialog-legal">You can unsubscribe at any time by emailing <a href="mailto:{{ site.axyra_leads.unsubscribe_email }}">{{ site.axyra_leads.unsubscribe_email }}</a>. See our <a href="{{ site.axyra_leads.privacy_url }}" target="_blank" rel="noopener">Privacy Policy</a>.</p>
-</dialog>
-</div>
+{% include axyra_skill_install.html skill="axyra-sheets" label="Axyra Sheets" %}
 
 {: .notice--info} 
 Recommended setup: For best results, we recommend Claude Code with Opus 5.5 or OpenAI Codex with 6 Astra. Claude Code with Sonnet 5.5 and OpenAI Codex with 6.1 Sol are also supported.

@@ -130,4 +130,4 @@ in the .NET examples project. Run it with
   existing workbook and edit it.
 - [Workbook and Sheet]({{ site.axyra_dotnet_devref }}/Workbook_and_Sheet) — the full
   model reference.
-- [Request evaluation help]({{ "/axyra/sheets/evaluation-help" | relative_url }}?src=dotnet_quickstart_eval_mode) — help with setup and evaluation.
+- [Request evaluation help]({% include axyra_contact_url.html type="evaluation" src="dotnet_quickstart_eval_mode" %}) — help with setup and evaluation.

@@ -69,11 +69,17 @@
 .axyra-install-options {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   margin: 1rem 0 1.5rem;
 }
 
+.axyra-install-option .btn,
+.axyra-dialog-actions .btn {
+  white-space: normal;
+}
+
 .axyra-install-option {
+  min-width: 0;
   background: #fff;
   border: 1px solid #d0d0d0;
   border-radius: 0.45rem;
@@ -104,8 +110,7 @@
   margin-bottom: 0;
 }
 
-.axyra-cta,
-.axyra-form-card {
+.axyra-cta {
   background: #fff;
   border: 1px solid #d0d0d0;
   border-radius: 0.45rem;
@@ -211,6 +216,7 @@
 }
 
 .axyra-dialog-actions {
+  flex-wrap: wrap;
   align-items: center;
   display: flex;
   gap: 1.25rem;
@@ -221,7 +227,6 @@
 }
 
 .axyra-dialog-legal,
-.axyra-form-legal,
 .axyra-cta__legal {
   color: #666;
   font-size: 0.72rem;
@@ -233,10 +238,6 @@
   border-top: 1px solid #e8eaed;
   margin-top: 1.1rem;
   padding-top: 0.8rem;
-}
-
-.axyra-form-legal {
-  margin-top: 0.9rem;
 }
 
 .axyra-cta__legal {
@@ -263,15 +264,6 @@
   padding: 0.55rem 0.8rem;
 }
 
-/* Reset the theme's default form panel (gray fill, padding) */
-.axyra-lead-form {
-  background: transparent;
-  font-size: 0.85em;
-  margin: 0;
-  padding: 0;
-}
-
-.axyra-form-intro,
 .axyra-form-note {
   color: #555;
   margin: 0 0 0.9rem;
@@ -288,15 +280,7 @@
   margin-bottom: 0.3rem;
 }
 
-.axyra-field em {
-  color: #777;
-  font-style: normal;
-  font-weight: 400;
-}
-
-.axyra-field input,
-.axyra-field textarea,
-.axyra-field select {
+.axyra-field input {
   background: #fff;
   border: 1px solid #aeb5bf;
   border-radius: 0.35rem;
@@ -308,52 +292,14 @@
   width: 100%;
 }
 
-.axyra-field input:focus,
-.axyra-field textarea:focus,
-.axyra-field select:focus {
+.axyra-field input:focus {
   border-color: #0073b7;
   box-shadow: 0 0 0 2px rgba(0, 115, 183, 0.18);
   outline: 0;
 }
 
-.axyra-field [aria-invalid],
-.axyra-topics[aria-invalid] {
+.axyra-field [aria-invalid="true"] {
   border-color: #b3261e;
-}
-
-.axyra-topics {
-  border: 1px solid transparent;
-  border-radius: 0.35rem;
-  margin: 0 0 0.9rem;
-  padding: 0;
-}
-
-.axyra-topics legend {
-  font-weight: 700;
-  margin-bottom: 0.3rem;
-  padding: 0;
-}
-
-.axyra-topics label {
-  align-items: center;
-  display: flex;
-  gap: 0.5rem;
-  margin: 0.3rem 0;
-}
-
-.axyra-topics input {
-  flex: none;
-  margin: 0;
-  width: auto;
-}
-
-/* Spam trap: invisible to people, filled in by naive bots */
-.axyra-hp {
-  height: 1px;
-  left: -10000px;
-  overflow: hidden;
-  position: absolute;
-  width: 1px;
 }
 
 .axyra-form-status:empty {
@@ -368,17 +314,6 @@
 
 .axyra-form-status p {
   margin: 0;
-}
-
-.axyra-form-status pre {
-  font-size: 0.9em;
-  margin: 0.6rem 0 0;
-  white-space: pre-wrap;
-}
-
-.axyra-form-status.is-success {
-  background: #e6f4ec;
-  color: #14543a;
 }
 
 .axyra-form-status.is-error {

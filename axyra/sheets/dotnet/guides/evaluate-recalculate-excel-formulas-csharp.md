@@ -297,4 +297,4 @@ Read `cell.Formula` or call `range.GetFormulas()`. Read `Value` or call `GetValu
 
 - [Formulas]({{ site.axyra_dotnet_devref }}/Formulas) covers calculation modes, arrays, errors, and user-defined functions.
 - [Read Excel Cell Values in C# with Axyra Sheets]({{ site.axyra_dotnet }}/guides/read-excel-cell-values-csharp) explains formula results alongside strings, numbers, and dates.
-- **Explore Axyra Sheets** — See [live demos]({{ site.axyra_site_link }}/demo/), [pricing]({{ site.axyra_sheets }}/contact-sales), and [product details]({{ site.axyra_site_link }}).
+- **Explore Axyra Sheets** — See [live demos]({{ site.axyra_site_link }}/demo/), [pricing]({% include axyra_contact_url.html type="commercial" src="evaluate-recalculate-excel-formulas-csharp" %}), and [product details]({{ site.axyra_site_link }}).
