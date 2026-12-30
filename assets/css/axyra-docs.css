@@ -145,6 +145,24 @@
   margin: 0;
 }
 
+.axyra-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.axyra-cta ul.axyra-cta__checks {
+  list-style: none;
+  padding-left: 0;
+}
+
+.axyra-cta__checks li::before {
+  color: #176c4b;
+  content: "\2713";
+  font-weight: 700;
+  margin-right: 0.5rem;
+}
+
 .axyra-download-dialog {
   background: #fff;
   border: 0;
