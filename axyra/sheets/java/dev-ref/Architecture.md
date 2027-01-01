@@ -12,47 +12,33 @@ modelled versus preserved, or about why an API is shaped the way it is.
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│  API       Java                                             │
+│  API        Java library (io.keikai.axyra.sheets)           │
 ├─────────────────────────────────────────────────────────────┤
-│  FFI       JNI bridge (libaxyra_jni)                        │
+│  Bridge     JNI binding to the native library               │
 ├─────────────────────────────────────────────────────────────┤
-│  I/O       ooxml · xls · csv · json · html · render         │
+│  File I/O   XLSX · XLSM · XLSB · XLS · ODS · CSV · JSON     │
+│  Rendering  PDF · images · SVG · HTML                       │
 ├─────────────────────────────────────────────────────────────┤
-│  Eval      formula — parser, evaluator, 500+ functions      │
+│  Formulas   parser, evaluator, 500+ functions               │
 ├─────────────────────────────────────────────────────────────┤
-│  Format    format — number and date format codes            │
+│  Formats    number and date format codes                    │
 ├─────────────────────────────────────────────────────────────┤
-│  Model     model — Book · Sheet · Cell · Range · Style ·    │
-│                    Chart · PivotTable                       │
+│  Model      workbook, sheets, cells, ranges, styles,        │
+│             charts, pivot tables                            │
 └─────────────────────────────────────────────────────────────┘
 ```
 
-Each layer depends only on layers below it, with no cycles. The consequence you
-can rely on: the model does not know about file formats, and the formula engine
-does not know about rendering. A bug in XLSX writing cannot change how a formula
-evaluates.
+The engine is one native library that is shared by the Java and .NET SDKs. It
+contains the workbook model, the formula engine, number formats, file reading
+and writing, rendering, and licensing. The model holds both the row-oriented and
+the columnar storage backends.
 
-# The engine
+Each layer depends only on layers below it. The model does not know about file
+formats, and the formula engine does not know about rendering, so file-format
+handling is independent of how a formula evaluates.
 
-Rust, organised as a Cargo workspace:
-
-| Crate | Responsibility |
-|---|---|
-| `axyra-sheets-model` | The workbook model — sheets, cells, ranges, styles, charts, pivot tables. Includes both the row-oriented and columnar storage backends. |
-| `axyra-sheets-formula` | Formula parsing and evaluation, the function library, dependency tracking, spill |
-| `axyra-sheets-format` | Number and date format codes, parsing user input |
-| `axyra-sheets-ooxml` | XLSX / XLSM / XLSB reading and writing; ODS; encryption |
-| `axyra-sheets-xls` | Legacy BIFF8 `.xls` |
-| `axyra-sheets-csv` | CSV import with type sniffing, and export |
-| `axyra-sheets-json` | JSON import and export of sheet data as row objects |
-| `axyra-sheets-html` | HTML export |
-| `axyra-sheets-render` | Page layout, PDF, images, SVG, fonts, chart drawing |
-| `axyra-sheets-signature` | OPC package digital signatures |
-| `axyra-sheets-license` | Signed license tokens and enforcement |
-| `axyra-sheets-ffi-jni` | The JNI bridge the Java library binds to |
-
-`Book` is the model's hub — the type nearly everything else reaches through, and
-the reason `Workbook` is the root of the Java API too.
+The workbook is the model's hub — the object nearly everything else is reached
+through, and the reason `Workbook` is the root of the Java API too.
 
 # The JNI boundary
 
@@ -100,16 +86,15 @@ that it is modelled.
 
 # Correctness methodology
 
-Behaviour is derived from measurement rather than from specification reading. The
-engine's test suite compares its output against Microsoft Excel's actual
-behaviour on generated cases, and the derived rules are what the implementation
-targets. This is why the documentation prefers `Functions.list()` over a printed
-function list, and why the honest answer to "does it handle X exactly like
-Excel?" is a test against your files.
+Behaviour is derived from measurement rather than from specification reading:
+the engine's output is compared against Microsoft Excel's actual behaviour on
+generated cases, and the derived rules are what the implementation targets. This
+is why the documentation prefers `Functions.list()` over a printed function list.
+To confirm that a workbook behaves as in Excel, test it with your own files.
 
 # Relationship to Keikai Spreadsheet
 
 Keikai Spreadsheet, the browser UI component, uses Axyra Sheets as its engine
-since Keikai 7.0.0-Beta. Its own API (`io.keikai.api.*`) is unchanged and
+since Keikai 7. Its own API (`io.keikai.api.*`) is unchanged and
 remains supported. See
 [Axyra Sheets vs. Keikai Spreadsheet]({{ site.axyra_devref }}/Axyra_vs_Keikai).

@@ -51,7 +51,7 @@ Spring Boot Excel export has two parts: an Axyra service builds and saves the wo
 
 ## Which dependencies does the project need?
 
-Add the Spring web and JDBC starters and Axyra Sheets. The Axyra artifact is served from ZK's repository, so the repository entry is required as well. The [Axyra Sheets installation guide](https://doc.keikai.io/axyra/sheets/java/dev-ref/Installation) lists the Gradle equivalent.
+Add the Spring web and JDBC starters and Axyra Sheets. The Axyra artifact is served from the Axyra Maven repository, so the repository entry is required as well. The [Axyra Sheets installation guide](https://doc.keikai.io/axyra/sheets/java/dev-ref/Installation) lists the Gradle equivalent.
 
 ```xml
 <dependencies>
@@ -374,7 +374,7 @@ public ResponseEntity<Resource> exportAll() throws IOException {
 }
 ```
 
-Second, calls into the native engine are serialized across the whole process. Separate workbooks on separate request threads are safe, but their engine calls take turns rather than running in parallel, and a single workbook must never be shared between threads. For a few concurrent users this is not noticeable. If a large report can block other requests, move it to a background job, for example with Spring's `@Async` or a message queue, and let the client download the result when it is ready. The [Native Loader reference](https://doc.keikai.io/axyra/sheets/java/dev-ref/Native_Loader) describes the threading and memory model.
+Second, give each request its own workbook. Separate workbooks on separate request threads run in parallel, but a single workbook must never be shared between threads. A large report still holds a request thread and native memory for as long as it runs, so if that matters, move it to a background job, for example with Spring's `@Async` or a message queue, and let the client download the result when it is ready. The [Native Loader reference](https://doc.keikai.io/axyra/sheets/java/dev-ref/Native_Loader) describes the threading and memory model.
 
 ## Which settings matter in production?
 
@@ -424,7 +424,7 @@ Install it once at startup, for example in an `ApplicationRunner` bean, by calli
 
 ### Is Axyra Sheets thread-safe in a Spring Boot web application?
 
-Use one workbook per request and do not share a workbook between threads. Separate workbooks on separate threads are safe, but calls into the native engine are serialized across the process, so very heavy reports are better moved to a background job.
+Use one workbook per request and do not share a workbook between threads. Separate workbooks on separate threads run in parallel. Very heavy reports are better moved to a background job so that they do not hold request threads.
 
 ### Can I use Axyra Sheets with Spring WebFlux?
 

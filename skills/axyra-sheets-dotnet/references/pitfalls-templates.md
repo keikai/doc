@@ -1,6 +1,6 @@
 # Pitfalls: TemplateMarkers reports
 
-Measured on `1.0.0-fl.20261116`; recheck against the resolved build. The marker
+Applies to 1.0.0; recheck against the resolved version. The marker
 grammar is the same in every Axyra SDK, so the public docs
 `https://doc.keikai.io/axyra/sheets/java/dev-ref/Template_Markers` apply (their code is Java).
 
@@ -31,7 +31,7 @@ place: open a fresh copy of the template (bytes read once) for each report.
 | Behavior | Consequence | Workaround |
 |---|---|---|
 | A cell that is exactly one marker keeps a number, boolean or date type (`DateOnly`/`DateTime` become date serials); an enum or mixed text becomes a string | Mixed marker text loses the original type | Use a marker-only cell when its numeric or date type matters, and give it a date format in the template |
-| Every output row takes the cell formats of its template row. With `:group`, detail rows after the first can take the subtotal row's style (bold) | Inconsistent formatting down the report | Re-apply the data-row styles to every data row after `Process`, and check them |
+| Every output row takes the cell formats of its template row; with `:group`, subtotal rows take the subtotal row's style | Expected | Style the template rows as the output should look, and check every data row |
 | Formulas outside the repeated row keep their ranges: a `SUM(C3:C3)` below the block is not widened | Totals cover only the template row | Use an aggregate marker for totals |
 | Formulas on the template row shift like Excel's fill-down, except `$`-anchored references | Expected; anchors stay fixed | Check one expanded formula |
 | Unknown markers render blank; an empty list blanks the marker cells and inserts no rows (static text on that row stays) | Missing data looks like an empty report | Validate the data dictionary before `Process` |

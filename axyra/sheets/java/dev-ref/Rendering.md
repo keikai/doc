@@ -148,10 +148,10 @@ There are two output shapes, and `HtmlOptions` picks between them.
 
 ```java
 // The package (the default for a path)
-wb.saveHtml(Path.of("report.html"), HtmlOptions.create());
+wb.saveHtml(Path.of("report.html"), HtmlOptions.builder().build());
 
 // The single document
-wb.saveHtml(Path.of("report.html"), HtmlOptions.create().singleFile(true));
+wb.saveHtml(Path.of("report.html"), HtmlOptions.builder().singleFile(true).build());
 ```
 
 | Shape | What is written |
@@ -189,7 +189,7 @@ If output must be identical across machines:
 2. Pass their directory explicitly rather than relying on system fonts.
 3. Pin the same set in CI as in production. A container image is the easy way to
    guarantee this; a developer's laptop with Microsoft fonts installed and a slim
-   Linux container without them is the classic mismatch.
+   Linux container without them is a common mismatch.
 
 CJK text needs a CJK-capable font present. The engine applies kinsoku line
 breaking (no opening bracket at a line end, no closing bracket or period at a
@@ -203,9 +203,8 @@ scales and data bars and icon sets, borders with correct conflict resolution,
 merged cells, freeze panes, rotated and wrapped text, headers and footers, page
 breaks, print titles, and watermarks.
 
-The renderer draws the computed appearance of the workbook. Map charts are the
-current exception: they render as a placeholder frame because geographic region
-geometry is not yet part of the renderer.
+The renderer draws the computed appearance of the workbook. Map charts are read
+and written; rendered output shows a frame in place of the map.
 
 # Next
 

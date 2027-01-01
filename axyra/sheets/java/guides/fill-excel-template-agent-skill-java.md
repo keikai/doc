@@ -75,7 +75,7 @@ npx skills add https://github.com/keikai/doc/tree/master/skills/axyra-sheets
 
 [Skill setup]({{ site.axyra_devref }}/AI_Assisted_Development) · [Java dependency setup]({{ site.axyra_devref }}/Installation) · [Input workbook](https://github.com/keikai/axyra-sheets-examples/blob/main/java/guide-projects/template-report/input/sales-template.xlsx)
 
-The public POM defaults to the evaluation dependency; the `ee` Maven profile selects **Axyra Sheets 1.0.0-Beta**, the non-Eval build used with an active license for the reference checks. See the project's [run instructions](https://github.com/keikai/axyra-sheets-examples/blob/main/java/guide-projects/template-report/README.md) for repository credentials and license setup.
+The project depends on **Axyra Sheets {{ site.axyra_version }}** from the public repository; it runs in Evaluation Mode until a license key is installed. The reference checks were recorded with an active license (on the earlier 1.0.0-Beta build). See the project's [run instructions](https://github.com/keikai/axyra-sheets-examples/blob/main/java/guide-projects/template-report/README.md) for license setup.
 
 The Skill guides development; the finished Java program runs with Axyra Sheets. Instead of finding the APIs and implementing row expansion yourself, you can ask the assistant to build and verify the workflow against your template.
 

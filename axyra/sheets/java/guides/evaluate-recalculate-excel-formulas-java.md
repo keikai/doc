@@ -196,7 +196,7 @@ String spill = sheet.range("A1:A1").spillRange();
 
 If another value blocks the spill area, the result is `#SPILL!`. Treat the anchor as the authored cell and do not write into its calculated spill cells.
 
-Circular references return an error unless iterative calculation is enabled deliberately:
+A circular reference does not produce an error value. As in Excel, the cells in the circle are not computed and keep a value, so do not test for an error to detect one. For a deliberately circular model, enable iterative calculation, which iterates until the change falls below the threshold or the iteration cap is reached:
 
 ```java
 wb.setIterativeCalc(true, 100, 0.001);

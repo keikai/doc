@@ -83,7 +83,10 @@ For deliberately circular models:
 wb.SetIterativeCalculation(true, maxIterations: 100, maxChange: 0.001);
 ```
 
-Without it, a circular reference is an error. With it, the engine iterates until
+Without it, a circular reference is not computed, as in Excel: the cells in the
+circle keep the value they had, and a formula newly written into the circle holds
+0. No `CellValue.Error` is produced, so do not test for one to detect a
+circular reference. With it, the engine iterates until
 either the change falls below the threshold or the iteration cap is reached.
 `wb.SetIterativeCalculation(true)` uses Excel's defaults of 100 passes and 0.001.
 
@@ -224,7 +227,9 @@ The .NET API also covers a few calculation tools of Excel's own UI:
 - **Goal seek:** `wb.GoalSeek(targetCell, 13.0, changingCell)` finds the input
   that makes a formula reach a value.
 - **Reference style:** `wb.FormulaToR1C1(formula, row, column)` and
-  `wb.FormulaToA1(...)` convert between A1 and R1C1.
+  `wb.FormulaToA1(...)` convert between A1 and R1C1. The anchor `row` and
+  `column` are zero-based, as in `sheet[row, column]`
+  (`FormulaToR1C1("A1+$B$2", 2, 2)` is `R[-2]C[-2]+R2C2`).
 - **Scenarios:** `sheet.Scenarios.Add(name, cells, values)` and
   `sheet.Scenarios.Show(index)` store and apply what-if inputs.
 

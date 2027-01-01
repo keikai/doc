@@ -1,6 +1,6 @@
 # Created-workbook defaults when migrating POI output
 
-Measured on Axyra Sheets **1.0.0-Beta-Eval**, with a Calibri 11 reference.
+Applies to Axyra Sheets 1.0.0, with a Calibri 11 reference; recheck against the resolved version.
 These are serialization facts, not a complete report implementation.
 
 ```java
@@ -14,11 +14,11 @@ sheet.setDefaultRowHeight(15);
 sheet.setDefaultColumnWidth(0);
 ```
 
-- `setDefaultColumnWidth(0)` omits OOXML `defaultColWidth` in this build. This
+- `setDefaultColumnWidth(0)` omits OOXML `defaultColWidth` in version 1.0.0. This
   matches a reference that leaves its default width implicit. It does not assign
   zero width to each column. Explicit column widths remain separate.
 - `setDefaultColumnWidth(8.43)` serializes approximately 9.144285714285713,
-  rather than 8.43. For this font/build, `8.43 - 5.0/7.0` serializes 8.43.
+  rather than 8.43. For this font and version, `8.43 - 5.0/7.0` serializes 8.43.
   The subtraction is font-dependent; omission is appropriate only when the
   reference also leaves the default implicit. These are not universal width units.
 - Explicit POI column width `15 * 256` corresponds to Axyra

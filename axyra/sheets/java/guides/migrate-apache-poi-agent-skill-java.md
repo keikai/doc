@@ -53,7 +53,7 @@ These results apply to the selected workbook properties and authored cells in th
 
 ## Get started with the POI migration example
 
-Clone the repository and open `java/guide-projects/poi-migration` in your coding assistant. Use Java 17+ and Maven. The project pins Apache POI 5.3.0 for the original report and independent comparison reader; its `ee` profile selects **Axyra Sheets 1.0.0-Beta**, the non-Eval build used with an active license for the reference checks. The default public dependency is the evaluation build.
+Clone the repository and open `java/guide-projects/poi-migration` in your coding assistant. Use Java 17+ and Maven. The project pins Apache POI 5.3.0 for the original report and independent comparison reader; it depends on **Axyra Sheets {{ site.axyra_version }}** from the public repository, which runs in Evaluation Mode until a license key is installed. The reference checks were recorded with an active license (on the earlier 1.0.0-Beta build).
 
 ```shell
 git clone https://github.com/keikai/axyra-sheets-examples.git
@@ -132,7 +132,7 @@ mvn compile exec:java -Dexec.mainClass=AxyraSalesReport
 mvn exec:java -Dexec.mainClass=CompareReports
 ```
 
-`CompareReports` uses Apache POI to reopen both saved files and check `Sales!A1:D4` plus selected formatting and worksheet properties. All four result groups passed in the non-Eval reference run.
+`CompareReports` uses Apache POI to reopen both saved files and check `Sales!A1:D4` plus selected formatting and worksheet properties. All four result groups passed in the licensed reference run.
 
 [Comparison transcript](https://github.com/keikai/axyra-sheets-examples/blob/main/java/guide-projects/poi-migration/expected/comparison.txt) · [Detailed commands and checks](https://github.com/keikai/axyra-sheets-examples/blob/main/java/guide-projects/poi-migration/expected/verification.txt) · [Migrated workbook](https://github.com/keikai/axyra-sheets-examples/blob/main/java/guide-projects/poi-migration/expected/axyra-sales.xlsx)
 

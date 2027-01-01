@@ -43,7 +43,7 @@ dependencies {
 }
 ```
 
-The artifact is served from ZK's repository rather than Maven Central, so a
+The artifact is served from the Axyra Maven repository rather than Maven Central, so a
 Maven build also needs the `<repositories>` entry shown in
 [Installation]({{ site.axyra_devref }}/Installation).
 
@@ -69,7 +69,7 @@ lifecycle.
 
 {: .notice--warning}
 **Rows and columns are 0-based; formulas are not.** `cell(0, 0)` is `A1`, so the
-cell at row index 1 is row **2** in a formula. This trips up everyone once.
+cell at row index 1 is row **2** in a formula.
 
 # Step 2 — Write the header and the data
 

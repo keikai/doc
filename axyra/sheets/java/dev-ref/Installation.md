@@ -5,16 +5,12 @@ redirect_from:
   - /axyra/dev-ref/Installation
 ---
 
-Axyra Sheets is not published to Maven Central. Choose the public evaluation
-build or the authenticated Enterprise Edition (EE) build, and declare its
-repository alongside the dependency.
+Axyra Sheets is not published to Maven Central. It is published as
+`io.keikai:axyra-sheets` in a public Maven repository that needs no account;
+declare that repository alongside the dependency. There is one artifact per
+version: the same jar serves evaluation and licensed use.
 
-# Evaluation build
-
-Use `{{ site.axyra_version }}` to evaluate Axyra Sheets without repository
-credentials.
-
-## Maven
+# Maven
 
 ```xml
 <repositories>
@@ -31,7 +27,7 @@ credentials.
 </dependency>
 ```
 
-## Gradle
+# Gradle
 
 ```groovy
 repositories {
@@ -42,41 +38,25 @@ repositories {
 implementation "io.keikai:axyra-sheets:{{ site.axyra_version }}"
 ```
 
-The `-Eval` version is an evaluation build. Until a license key is installed it
-runs in Evaluation Mode: saved, rendered, and exported output carries the
-evaluation marks, and one process may perform at most 100 opens, saves, renders,
-and streaming workbook creations combined. See
-[Licensing and Evaluation]({{ site.axyra_devref }}/License).
+The released artifacts are listed in the
+[repository]({{ site.axyra_repo_url }}/io/keikai/axyra-sheets/). Each release also
+has a download zip, `axyra-sheets-bin-<version>.zip`, holding the jar, the
+Javadoc, the runtime dependencies, the release note, and the license texts, for
+projects that do not use a Maven repository.
 
-# Enterprise Edition
+# Evaluation and license key
 
-EE customers can use `{{ site.axyra_ee_version }}` from the authenticated
-Keikai repository:
+Without a license key the jar runs in Evaluation Mode: saved, rendered, and
+exported output carries the evaluation marks, one process may perform at most
+100 opens, saves, renders, and streaming workbook creations combined and stops
+accepting them 72 hours after the first, and features that need a licensed key
+(such as digital signatures) are not available. Installing a license key unlocks the same jar; nothing in the build
+changes. See [Licensing and Evaluation]({{ site.axyra_devref }}/License).
 
-```xml
-<repositories>
-    <repository>
-        <id>{{ site.axyra_ee_repo_id }}</id>
-        <url>{{ site.axyra_ee_repo_url }}</url>
-    </repository>
-</repositories>
-
-<dependency>
-    <groupId>io.keikai</groupId>
-    <artifactId>axyra-sheets</artifactId>
-    <version>{{ site.axyra_ee_version }}</version>
-</dependency>
-```
-
-Keep repository credentials out of `pom.xml`. Configure a Maven `server` with
-the matching `{{ site.axyra_ee_repo_id }}` ID in `~/.m2/settings.xml`, or use
-your build system's credential store. For Gradle, use the same repository URL
-with authenticated Maven repository credentials.
-
-The released artifacts are available in the
-[Eval repository]({{ site.axyra_repo_url }}/io/keikai/axyra-sheets/{{ site.axyra_version }}/)
-and the authenticated
-[EE repository]({{ site.axyra_ee_repo_url }}/io/keikai/axyra-sheets/{{ site.axyra_ee_version }}/).
+Moving from an earlier `-Eval` version, or from the Enterprise Edition
+repository: those versions and repositories receive no new releases. Point the
+repository at `{{ site.axyra_repo_url }}` and name version
+`{{ site.axyra_version }}` (or later), without a suffix.
 
 # The native library
 
@@ -92,21 +72,15 @@ The engine is a native library. The Java library locates it on the **classpath**
 | `/native/windows-x86_64/axyra_jni.dll` | Windows, x86-64 |
 
 The published JAR bundles these libraries, so the Maven or Gradle dependency
-above is sufficient. A thin JAR built directly from source does not contain
-them; for that case, place the required library at the matching classpath path or
-use the development override below.
+above is sufficient. If you repackage the jar, keep these resources at the same
+classpath paths.
 
 **Verify every platform you run on.** Developers on Apple Silicon with CI on
 Linux x86-64 is the common pair, and a missing platform fails only at runtime,
 not at build time.
 
-For local development against a `cargo build` output, skip the classpath
-entirely:
-
-```
--Daxyra.native.path=/path/to/libaxyra_jni.dylib
-```
-
+To load the library from a fixed path instead, for example a pre-extracted copy
+in a read-only container, set `-Daxyra.native.path=/path/to/libaxyra_jni.so`.
 See [Native Library Loading]({{ site.axyra_devref }}/Native_Loader) for the
 resolution order and the failure modes.
 

@@ -112,10 +112,11 @@ are written at all:
 import io.keikai.axyra.sheets.io.SaveOptions;
 import io.keikai.axyra.sheets.io.FormulaPolicy;
 
-wb.save(Path.of("report.xlsx"), SaveOptions.create()
+wb.save(Path.of("report.xlsx"), SaveOptions.builder()
         .formulaPolicy(FormulaPolicy.VALUES_ONLY)   // KEEP | BLANK | VALUES_ONLY
         .skipComments(true)
-        .skipHyperlinks(true));
+        .skipHyperlinks(true)
+        .build());
 ```
 
 `VALUES_ONLY` writes each formula's last calculated result instead of the

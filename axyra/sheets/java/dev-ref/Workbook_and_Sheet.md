@@ -60,9 +60,8 @@ Sheet active = wb.activeSheet();
 ```
 
 Sheet indices are 0-based and shift when sheets are inserted, deleted, or moved.
-In 1.0.0 builds, a held `Sheet` continues to refer to the same tab and its
-`index()` changes with the tab. In 0.1.0 builds a `Sheet` is bound to its old
-index instead, so re-fetch it by name after a structural sheet operation there.
+A held `Sheet` continues to refer to the same tab, and its `index()` changes
+with the tab.
 
 ## Sheet properties
 
@@ -125,10 +124,6 @@ Inserting and deleting rows or columns adjusts what references the shifted
 area, on every sheet: formulas (including references from other sheets), merged
 regions, named ranges, conditional formats, validations, tables, chart series,
 the print area, and anchored objects.
-
-0.1.0 builds adjusted only same-sheet formulas and merged regions; references
-from other sheets, names, conditional formats, validations, chart series, and
-the print area kept their old ranges.
 
 # Workbook settings
 

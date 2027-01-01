@@ -166,8 +166,8 @@ CellStyle date = CellStyle.builder().numberFormat("yyyy-mm-dd").build();
 `Cell.formattedText()` returns the formatted string. Read the raw value through
 the matching `CellValue` variant accessor, such as `CellValue.Number.value()`.
 For dates, currencies, percentages, and anything with a conditional section,
-these differ — which is the usual cause of "the number is wrong" reports that
-turn out to be a format question.
+these differ, so when a displayed number looks wrong, compare the raw value with
+the formatted text before suspecting the value.
 
 ## Formatting outside a workbook
 
@@ -188,8 +188,13 @@ into a cell — recognising numbers, dates, times, percentages, currencies, and
 booleans, and reporting the format code it inferred:
 
 ```java
-ParsedValue pv = Formats.parse("31/12/2026");
+ParsedValue pv = Formats.parse("12/31/2026");   // DATE, 46387
 ```
+
+Dates are read month-first, as en-US types them, so day-first text such as
+`31/12/2026` stays TEXT; ISO `2026-12-31` is a DATE too. The
+`Formats.parse(text, localeTag)` overload changes only the number separators
+(under `"de-DE"`, `1.234,5` is 1234.5), not the date order.
 
 Use it when you accept free-text input and want spreadsheet-compatible behaviour
 rather than your own parsing rules.

@@ -11,7 +11,7 @@ the Java `io.keikai.axyra.sheets` API: members are .NET-shaped (properties, coll
 indexers, records), so never transliterate Java or another library's names.
 Check the resolved `PackageReference` version once (csproj, `Directory.Build.props`,
 `Directory.Packages.props` or `dotnet list package`). These facts and the
-[API index](references/api-index.md) target **1.0.0-fl.20261116**.
+[API index](references/api-index.md) target **1.0.0**.
 
 The common signatures and namespaces below are exact for this version; use them
 directly without re-checking. For any other member, grep the index (one member per
@@ -84,7 +84,7 @@ compiler error, inspect only the relevant type/member. Signatures do not prove b
 Use the bounded lookup helper instead of dumping types or the whole index:
 
 ```sh
-python3 scripts/api_lookup.py --version 1.0.0-fl.20261116 --type CellStyle --member NumberFormat --member Font
+python3 scripts/api_lookup.py --version 1.0.0 --type CellStyle --member NumberFormat --member Font
 ```
 
 Paths are relative to this skill directory; invoke its script by its actual path.
@@ -121,8 +121,8 @@ return the needed excerpts, counts and errors.
   once and `Workbook.Open(bytes, WorkbookFormat.Xlsx)` per task.
 - `sheet["B2"]` and `sheet["A1:C3"]` return a `CellRange` (even for one cell);
   `sheet[row, column]` returns a `Cell`. Integer indices are zero-based
-  (`sheet[0, 0]` is A1, `wb.Sheets[0]`); A1 text is one-based. `FormulaToR1C1`/
-  `FormulaToA1` anchors alone are one-based. A leading `=` is stripped by the formula
+  (`sheet[0, 0]` is A1, `wb.Sheets[0]`, including `FormulaToR1C1`/`FormulaToA1`
+  anchors); A1 text is one-based. A leading `=` is stripped by the formula
   setters; `Cell.Formula` returns text without it.
 - Resolve defined names with `wb.Names.TryGet(name, out NamedRange? n)`, then
   `n.AsRange()`. `wb.GetRange("LineItems")` and `sheet["LineItems"]` do not resolve
@@ -157,7 +157,8 @@ When the user has no license yet (evaluation), skip this call instead of failing
 and say that the output carries evaluation marks. Without `LicenseMode.Required`, a
 rejected token only prints one stderr line and the process silently runs in
 evaluation mode: notice sheets/banners and one shared limit of 100
-opens/saves/renders/stream creations per process (`ToByteArray`/`ToPdf` count).
+opens/saves/renders/stream creations per process, refused 72 hours after the first
+(`ToByteArray`/`ToPdf` count).
 Never embed/log tokens or remove/hide evaluation marks.
 
 ## Verify, then stop

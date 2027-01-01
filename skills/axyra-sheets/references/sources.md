@@ -6,29 +6,29 @@ Axyra Sheets is consumed as a published dependency. The engine's own source is
 not distributed, so every instruction here must work from the public docs, the
 artifact the project already resolves, and the public examples.
 
-The released artifacts are `io.keikai:axyra-sheets:1.0.0-Beta-Eval` in the
-public evaluation repository and `io.keikai:axyra-sheets:1.0.0-Beta` in the
-authenticated EE repository. Prefer the version already selected by the user's
-project; never replace an EE dependency with Eval merely to avoid configuring
-repository credentials.
+The released artifact is `io.keikai:axyra-sheets:1.0.0` in the public repository
+`https://mavensync.zkoss.org/maven2`. One JAR serves evaluation and licensed use:
+without a license key it runs in evaluation mode, and a key unlocks it. Pre-1.0.0
+`-Eval` and EE builds came from separate repositories that take no new versions.
+Prefer the version already selected by the user's project.
 
 | Source | Public entry | Local checkout, if the user happens to have one |
 |---|---|---|
 | Product docs | https://doc.keikai.io/axyra/sheets/java | a `doc` checkout, under its `axyra/sheets/java/` directory |
 | Runnable examples | https://github.com/keikai/axyra-sheets-examples | an `axyra-sheets-examples` checkout |
-| Javadoc | the `-javadoc` JAR next to the resolved artifact (see below); https://keikai.io/javadoc/axyra-sheets/latest/index.html for the latest public API | none; the JAR is the version-matched copy |
+| Javadoc | the `-javadoc` JAR next to the resolved artifact (see below); https://keikai.io/javadoc/axyra-sheets/1.0.0/ for the 1.0.0 public API | none; the JAR is the version-matched copy |
 
 Use a local checkout only after confirming it exists in the user's workspace and
-matches the selected version; otherwise use the public entry. Never require, clone,
-or ask for access to the engine's implementation repository, and never cite it as
-evidence — a customer session will not have it. Record the version or commit of
-whichever sources were used when diagnosing mismatches.
+matches the selected version; otherwise use the public entry. The engine source is
+not distributed; work from the public docs, the resolved artifact and the examples.
+Record the version or commit of whichever sources were used when diagnosing
+mismatches.
 
 ## Javadoc and API truth
 
-The generated Javadoc covers every public class in `io.keikai.axyra.sheets`, with
-the `internal` package excluded. Page paths follow the package layout, so
-`io/keikai/axyra/sheets/Workbook.html` is the entry point for the workbook API.
+The generated Javadoc covers every public class in `io.keikai.axyra.sheets`. Page
+paths follow the package layout, so `io/keikai/axyra/sheets/Workbook.html` is the
+entry point for the workbook API.
 
 Look for API information in this order, stop at the first source that answers, and
 name the one you used:
@@ -36,22 +36,20 @@ name the one you used:
 1. **The `-javadoc` JAR for the resolved version, already on disk.** Look in the
    local Maven cache (`~/.m2/repository/io/keikai/axyra-sheets/<version>/`) or the
    Gradle cache. It matches the build exactly, so it is the default source.
-2. **The same JAR from the repository.** Evaluation builds carry
-   `axyra-sheets-<version>-javadoc.jar` next to
-   the binary at `https://mavensync.zkoss.org/eval/io/keikai/axyra-sheets/<version>/`.
+2. **The same JAR from the repository.** When published,
+   `axyra-sheets-<version>-javadoc.jar` sits next to the binary at
+   `https://mavensync.zkoss.org/maven2/io/keikai/axyra-sheets/<version>/`.
    Download it into a temporary directory and unzip it. It is documentation, not
-   the runtime dependency. EE builds are served from the authenticated repository
-   at `https://maven.zkoss.org/repo/keikai/ee`; use the user's configured credentials
-   and do not ask them to expose secrets. No `-sources` JAR is published.
+   the runtime dependency. For a pre-1.0.0 build, use the repository the project
+   already configures. No `-sources` JAR is published.
 3. **`javap` on the resolved binary JAR**, for exact signatures when no Javadoc JAR
    exists: `javap -cp <artifact.jar> io.keikai.axyra.sheets.Workbook` (and the other
    public classes). The examples repository also compiles against a real version
    and so demonstrates signatures that exist. Do not describe `javap` output as
    Javadoc.
-4. **The public website, `https://keikai.io/javadoc/axyra-sheets/latest/index.html`**,
-   when the version-matched JARs are unavailable. It documents the **latest** release,
-   so it can describe a class that a pinned or older version lacks, or name it
-   differently. Confirm version-sensitive signatures against the resolved artifact.
+4. **The public website, `https://keikai.io/javadoc/axyra-sheets/1.0.0/`**, when the
+   version-matched JARs are unavailable. It documents **1.0.0**, so it can describe a
+   class that another resolved version lacks, or name it differently. Confirm version-sensitive signatures against the resolved artifact.
 
 The Javadoc is the complete public surface; the documentation site is a curated
 subset that teaches the common paths. Read-back getters, and whole families such as
@@ -88,8 +86,7 @@ Example paths are relative to
 | Deployment/license | `dev-ref/Native_Loader`, `dev-ref/License` | Native loader; `Workbook.setLicense/licenseStatus` | `devref/LicenseAndNativeLoaderExample.java` |
 
 Documentation pages link to their matching example through the **Get code at
-GitHub** button, using `_data/axyra_code_links.yml` in the documentation
-repository. If a file named above is missing, check that mapping and list the
+GitHub** button. If a file named above is missing, follow that link or list the
 examples repository's `java/src/main/java/io/keikai/axyra/examples/` tree rather than
 guessing a name.
 The template entry point is `TemplateMarkers.process(Sheet, Map)`. Check the
@@ -98,11 +95,11 @@ as a claim to verify.
 
 ## Example execution
 
-Read the examples POM and README before using its commands. As reviewed, the
-examples target Java 17, set the `io.keikai:axyra-sheets` dependency version in
-the `axyra.version` property (`1.0.0-Beta-Eval` in the release checkout), and
-declare the evaluation repository at
-`https://mavensync.zkoss.org/eval`; the checkout therefore resolves without an
+Read the examples POM and README before using its commands. The examples target
+Java 17, set the `io.keikai:axyra-sheets` dependency version in the
+`axyra.version` property, and
+declare the public repository at
+`https://mavensync.zkoss.org/maven2`; the checkout therefore resolves without an
 extra repository override. The POM's top-level `0.1.0-SNAPSHOT` is the version of
 the examples application itself, not the Axyra Sheets dependency. The version the
 user already depends on governs, and the documentation site may show a different

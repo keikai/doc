@@ -49,7 +49,7 @@ After creating your first workbook, continue with these short exercises:
 - No license key is required to start. Without one, Axyra Sheets runs in
   Evaluation Mode: saved workbooks and rendered pages carry evaluation notices,
   and a process can perform at most 100 opens, saves, renders, and streaming
-  workbook creations combined. See
+  workbook creations combined, within 72 hours of the first. See
   [Licensing and Evaluation]({{ site.axyra_dotnet_devref }}/License).
 
 # Where to go next

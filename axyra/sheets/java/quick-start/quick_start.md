@@ -29,9 +29,7 @@ with a coding assistant instead, use
 Axyra Sheets is not on Maven Central, so the repository is required.
 
 The published JAR includes native libraries for the supported platforms.
-The loader selects the matching library at runtime. If you build a thin JAR
-from source, you must add the native resource yourself or use the
-`-Daxyra.native.path` development override. See
+The loader selects the matching library at runtime. See
 [Native Library Loading]({{ site.axyra_devref }}/Native_Loader) for details.
 
 No license key is needed for this Quick Start. Axyra runs in Evaluation Mode

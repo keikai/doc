@@ -76,7 +76,8 @@ the tab. Once its own tab is removed, using it throws `InvalidOperationException
 
 Renaming a sheet through `Name` also rewrites the formulas and names that refer
 to it (`Data!A1` becomes `Appendix!A1`), and an invalid name (more than 31
-characters, a `[ ] : * ? / \`, a duplicate) throws `AxyraException`.
+characters, a `[ ] : * ? / \`, a duplicate) throws `ArgumentException`, whether
+the sheet is added or renamed.
 `wb.Sheets.AddCopy(source, "January")` appends a deep copy of a sheet, also from
 another workbook.
 

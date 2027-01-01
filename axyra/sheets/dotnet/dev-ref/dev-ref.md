@@ -26,8 +26,8 @@ New to Axyra Sheets? Start with the [Quick Start]({{ site.axyra_dotnet_tutorial 
 | | |
 |---|---|
 | [Installation]({{ site.axyra_dotnet_devref }}/Installation) | The NuGet package, package sources, bundled native libraries, supported platforms |
-| [Native Library Loading]({{ site.axyra_dotnet_devref }}/Native_Loader) | How the native library is found and loaded, publishing, and the local override |
-| [Architecture]({{ site.axyra_dotnet_devref }}/Architecture) | The Rust engine, the crate layering, and where the native boundary sits |
+| [Native Library Loading]({{ site.axyra_dotnet_devref }}/Native_Loader) | How the native library is found and loaded, and publishing |
+| [Architecture]({{ site.axyra_dotnet_devref }}/Architecture) | The engine layers, the shared native library, and where the native boundary sits |
 | [Licensing and Evaluation]({{ site.axyra_dotnet_devref }}/License) | Evaluation Mode, 30-day evaluation keys, and production licenses |
 
 # AI-assisted development

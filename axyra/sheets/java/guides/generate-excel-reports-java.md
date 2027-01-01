@@ -56,7 +56,7 @@ Open Excel and design `sales-template.xlsx` with whatever fonts, fills, borders,
 
 Row 3 is the template row. All of its markers start with `lines`, and `lines` will be a `List` in the data map, so the engine repeats row 3 once for each record and inserts rows as needed. Row 4 moves down with the inserted rows, so the total always ends up directly below the data.
 
-Format the template row the way you want every data row to look, for example with a number format on column D. Current builds copy the template row's styles to the inserted rows.
+Format the template row the way you want every data row to look, for example with a number format on column D. The template row's styles are copied to the inserted rows.
 
 ## How do you fill the template from Java?
 
@@ -126,8 +126,7 @@ To group records, put a `:group` marker on the template row and a subtotal row d
 
 The engine groups the records by `region` in the order each key first appears, keeps the original record order inside each group, and emits row 4 once per group. The subtotal row is recognized only when it sits directly below a grouped template row.
 
-{: .notice--warning}
-**Check the formatting of every grouped row.** With `:group`, later data rows in a group can lose the template row's date format, and some builds have given detail rows the subtotal row's bold style. Read the saved file back in a test, and re-apply the data-row styles after `process` if you see this.
+Every emitted detail row takes the template row's formats, with or without `:group`, and each subtotal row keeps the subtotal row's formats.
 
 ## How do you generate XLSX and PDF in one run?
 

@@ -25,7 +25,7 @@ to someone.
   (Windows x64, Linux x64/arm64, macOS arm64/x64) are bundled in the package, so
   there is nothing else to install.
 
-The package is served from ZK’s evaluation feed rather than nuget.org. Register
+The package is served from the public Axyra NuGet feed rather than nuget.org. Register
 the feed in a `nuget.config` next to your solution or project file:
 
 
@@ -33,26 +33,25 @@ the feed in a `nuget.config` next to your solution or project file:
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <packageSources>
-    <add key="axyra-eval" value="https://mavensync.zkoss.org/eval/nuget/index.json" />
+    <add key="axyra" value="{{ site.axyra_dotnet_feed_url }}" />
   </packageSources>
 </configuration>
 ```
 
 
-Then add the package. The feed holds prerelease builds only, so pass
-`--prerelease` (or name an exact version with `--version`):
+Then add the package (or name an exact version with `--version {{ site.axyra_dotnet_version }}`):
 
 
 ```sh
 dotnet new console -n CreateExcelFile
 cd CreateExcelFile
-dotnet add package Axyra.Sheets --prerelease
+dotnet add package Axyra.Sheets
 ```
 
 
 nuget.org stays available alongside the feed. See
-[Installation](/axyra/sheets/dotnet/dev-ref/Installation) for licensed (non-evaluation)
-packages installed from a local folder.
+[Installation](/axyra/sheets/dotnet/dev-ref/Installation) for license keys and for installing
+the package from a local folder.
 
 # Step 1 — Create the workbook
 
@@ -77,7 +76,7 @@ busy service. See [Workbook and Sheet](/axyra/sheets/dotnet/dev-ref/Workbook_and
 for the full lifecycle.
 
 **Rows and columns are 0-based; formulas are not.** `sheet[0, 0]` is `A1`, so the
-cell at row index 1 is row **2** in a formula. This trips up everyone once.
+cell at row index 1 is row **2** in a formula.
 
 # Step 2 — Write the header and the data
 
@@ -319,7 +318,7 @@ A runnable copy of this program is in the .NET examples project:
 `src/Axyra.Sheets.Examples/Guides/CreateExcelFileExample.cs`, run with
 `dotnet run --project src/Axyra.Sheets.Examples -- guides/create-excel-file`.
 
-**Evaluation builds add a notice sheet.** Without a license, every saved workbook
+**Evaluation Mode adds a notice sheet.** Without a license, every saved workbook
 gets an extra **Axyra Evaluation Copy** sheet at index 0. Look sheets up by name
 (`wb.Sheets["Q3 Sales"]`) rather than by index when you reopen a saved file. See
 [Licensing and Evaluation](/axyra/sheets/dotnet/dev-ref/License).

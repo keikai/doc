@@ -204,7 +204,7 @@ string? spill = sheet["A1"].SpillRange();
 
 If another value blocks the spill area, the result is `#SPILL!`. Treat the anchor as the authored cell and do not write into its calculated spill cells.
 
-Circular references return an error unless iterative calculation is enabled deliberately:
+With iterative calculation off, a circular reference is not computed, as in Excel: its cells keep the value they had, and a formula newly written into the circle holds 0. It does not produce an error value, so a scan for `CellValue.Error` will not find it. Enable iterative calculation only for models that are circular by design:
 
 ```csharp
 wb.SetIterativeCalculation(true, maxIterations: 100, maxChange: 0.001);

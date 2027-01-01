@@ -33,7 +33,7 @@ Java export to Excel is a common requirement when finance, operations, or custom
 
 ## What do you need before you start?
 
-You need Java 17 or later, a JDBC driver for your database, and the Axyra Sheets dependency. The native engine ships inside the jar, so there is nothing else to install. The artifact is served from ZK's repository rather than Maven Central, so also add the `<repositories>` entry described in the [Axyra Sheets installation guide](https://doc.keikai.io/axyra/sheets/java/dev-ref/Installation).
+You need Java 17 or later, a JDBC driver for your database, and the Axyra Sheets dependency. The native engine ships inside the jar, so there is nothing else to install. The artifact is served from the Axyra Maven repository rather than Maven Central, so also add the `<repositories>` entry described in the [Axyra Sheets installation guide](https://doc.keikai.io/axyra/sheets/java/dev-ref/Installation).
 
 ```xml
 <dependency>
@@ -230,7 +230,7 @@ sheet.freezePanes(1, 0);                                   // keep the header vi
 sheet.setAutoFilter(sheet.range(0, 0, lastRow, cols - 1)); // filter buttons on the header
 ```
 
-Two details in this code are worth explaining. First, the column widths are set explicitly because `autoFitColumn` measures the raw value and ignores the number format, so a formatted amount such as `8,060.00` can end up too narrow and display as `####`. Second, `Range.setStyle` replaces the whole style of each cell, so apply the number format before any other formatting you want to keep, or build one style that contains everything.
+Two details in this code are worth explaining. First, the code gives every column the same fixed width. To size each column to its content instead, call `sheet.autoFitColumn(c)` after the number formats are applied: it measures the formatted text of the cells, so a formatted amount such as `8,060.00` fits. Second, `Range.setStyle` replaces the whole style of each cell, so apply the number format before any other formatting you want to keep, or build one style that contains everything.
 
 ## How do you export several tables into one workbook?
 
@@ -338,7 +338,7 @@ Excel stores dates as serial numbers, so the column needs a date number format s
 
 ### How do I export the result to CSV instead of XLSX?
 
-Save the same workbook with a `.csv` file name, for example `wb.save(Path.of("orders.csv"))`. CSV holds one sheet of plain text, so formatting is lost, and Axyra Sheets neutralizes cells that start with `=`, `+`, `-`, or `@` to protect readers from CSV injection.
+Save the same workbook with a `.csv` file name, for example `wb.save(Path.of("orders.csv"))`. CSV holds one sheet of plain text, so formatting is lost. Cell text is written as is: Axyra Sheets does not neutralize text that starts with `=`, `+`, `-`, or `@`, so if the data comes from untrusted input and the CSV file will be opened in a spreadsheet application, escape such text in your application before saving to prevent CSV injection.
 
 ## Next steps
 

@@ -222,7 +222,7 @@ Not necessarily. The workbook model uses native memory outside the managed heap,
 
 ### Does Axyra parse the file incrementally from a stream?
 
-No. `Workbook.Open(stream, format)` reads the whole stream into memory first and then parses it; there is no incremental streaming parse. For very large *exports*, the forward-only `StreamWorkbook` writer keeps memory flat; see [How to Write Data to Excel in C#]({{ site.axyra_dotnet }}/guides/write-data-to-excel-csharp).
+`Workbook.Open(stream, format)` reads the whole stream into memory and then parses it into the workbook model, so plan memory for the full file. Reading the needed ranges in blocks, as shown above, keeps the managed side small. For very large *exports*, the forward-only `StreamWorkbook` writer keeps memory flat; see [How to Write Data to Excel in C#]({{ site.axyra_dotnet }}/guides/write-data-to-excel-csharp).
 
 ## Next steps
 

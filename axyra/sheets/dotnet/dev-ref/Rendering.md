@@ -26,7 +26,7 @@ wb.SavePdf("sales.pdf", new PdfOptions { SheetNames = new[] { "Sales" }, FitTo =
 
 `FitTo` overrides the selected sheets' scaling for this export. Sheet selection
 is by name here so evaluation notice sheets do not shift an index. Explicitly
-selecting a hidden sheet exports it; an unknown name throws `AxyraException`.
+selecting a hidden sheet exports it; an unknown name throws `ArgumentException`.
 
 `wb.ToPdf()` returns bytes; `sheet.RenderImage(ImageFormat.Png, options)` renders
 an image. See the [rendering tutorial]({{ site.axyra_dotnet_tutorial }}/render)

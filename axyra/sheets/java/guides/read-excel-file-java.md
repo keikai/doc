@@ -153,7 +153,7 @@ Workbook total = 1330.00
 <details markdown="1">
 <summary>Reproduce this run: full context, source, and checks</summary>
 
-The displayed prompt is the exact prompt for this new run. Codex had the installed skill, existing project and earlier examples in context; this was not a blind or timed trial. The project supplied Java 17 and Axyra Sheets `1.0.0-Beta-Eval`.
+The displayed prompt is the exact prompt for this new run. Codex had the installed skill, existing project and earlier examples in context; this was not a blind or timed trial. The project supplied Java 17 and Axyra Sheets `1.0.0-Beta-Eval` at the time of the run; the project now uses `{{ site.axyra_version }}`.
 
 The [recorded run on GitHub](https://github.com/keikai/axyra-sheets-examples/tree/main/java/guide-projects/axyra-read-write/ai-session-simple) contains the [exact prompt](https://github.com/keikai/axyra-sheets-examples/blob/main/java/guide-projects/axyra-read-write/ai-session-simple/read-prompt.txt), project context, complete [generated source](https://github.com/keikai/axyra-sheets-examples/blob/main/java/guide-projects/axyra-read-write/src/main/java/SimpleSkillReader.java), raw stdout/stderr, and a [manifest](https://github.com/keikai/axyra-sheets-examples/blob/main/java/guide-projects/axyra-read-write/ai-session-simple/manifest.json) with commands, exit codes, and file hashes. The reader expects the workbook's Order ID / Product / Amount headers and a `Total` footer; adapt that contract for other layouts.
 

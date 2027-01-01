@@ -38,12 +38,12 @@ The sample's range is `A1:C4`; see [unknown row counts](#adapt) for other layout
 ## Run the complete example
 {: #setup}
 
-Use .NET 8 or later; Microsoft Excel is not required. Create a console project and add the package from the Axyra evaluation feed (register the feed `{{ site.axyra_dotnet_feed_url }}` in a `nuget.config` first, as shown in [How to Create an Excel File in C#]({{ site.axyra_dotnet }}/guides/create-excel-file-csharp#what-you-need)):
+Use .NET 8 or later; Microsoft Excel is not required. Create a console project and add the package from the Axyra NuGet feed (register the feed `{{ site.axyra_dotnet_feed_url }}` in a `nuget.config` first, as shown in [How to Create an Excel File in C#]({{ site.axyra_dotnet }}/guides/create-excel-file-csharp#what-you-need)):
 
 ```shell
 dotnet new console -n ReadExcelFile
 cd ReadExcelFile
-dotnet add package Axyra.Sheets --prerelease
+dotnet add package Axyra.Sheets
 ```
 
 Replace `Program.cs` with [the complete program](#complete-example), put the workbook at `input/sales.xlsx`, and run `dotnet run`. Evaluation needs no key and adds notices; production use requires a commercial license. [Licensing details]({{ site.axyra_dotnet_devref }}/License).
@@ -126,7 +126,7 @@ if (used != null)
 }
 ```
 
-A used range may include totals, formatting, or notes, and in an evaluation build a notice row that is appended below each sheet's data when the file is saved. It is not automatically a list of valid records; identify the end of the table explicitly, for example by a `Total` footer.
+A used range may include totals, formatting, or notes. It is not automatically a list of valid records; identify the end of the table explicitly, for example by a `Total` footer.
 
 **Dates, display text, and formulas.** Use the value your application needs:
 
@@ -173,7 +173,7 @@ No `Recalculate()` call is needed here: calculation is automatic, so writing `C2
 
 **Why did `00042` lose its zeros?** The source cell must contain text. Reading a numeric cell cannot recover leading zeros that were never stored as text; use `cell.FormattedText` when you need a numeric cell's displayed representation.
 
-**Why does `wb.Sheets[0]` return the wrong sheet?** A file saved by an evaluation build starts with an extra **Axyra Evaluation Copy** sheet. Look sheets up by name, as the examples do, or use `wb.Sheets.TryGet("Sales", out Sheet? sheet)` to test without throwing.
+**Why does `wb.Sheets[0]` return the wrong sheet?** A file saved in Evaluation Mode starts with an extra **Axyra Evaluation Copy** sheet. Look sheets up by name, as the examples do, or use `wb.Sheets.TryGet("Sales", out Sheet? sheet)` to test without throwing.
 
 **Why do I get `ObjectDisposedException` after the method returns?** `Sheet`, `CellRange` and `Cell` belong to their open workbook. Return extracted .NET values (records, lists) and dispose the workbook after extraction.
 

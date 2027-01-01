@@ -218,7 +218,7 @@ for (int r = 1; r < values.GetLength(0); r++)
 }
 ```
 
-A file saved by an evaluation build carries a notice row below the table, which this loop would reject with a `FormatException` ("Customer must contain text"). Real imports should define where the table ends, for example at the first blank Order ID, rather than trusting the used range.
+Anything below the table inside the used range, such as a totals row or a note, would reach this loop and be rejected with a `FormatException` ("Customer must contain text"). Real imports should define where the table ends, for example at the first blank Order ID, rather than trusting the used range.
 
 {: .notice--warning}
 **Do not turn identifiers into doubles.** Excel numbers retain about 15 significant digits. Account numbers, tracking codes, and IDs with leading zeros should be `CellValue.Text` and C# `string` values. Use `decimal` for money in your own model, converting from the cell's `double` with your rounding rules.

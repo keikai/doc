@@ -1,4 +1,4 @@
-# Calculation, fill and output — 1.0.0-Beta-Eval
+# Calculation, fill and output
 
 Use for formula fills, calculation mode or ODS/PDF conversion. The calc and io
 types require these imports; a root-package wildcard does not import subpackages.
@@ -22,7 +22,7 @@ final class CalculationPattern {
         finally { book.setCalcMode(previous); }
     }
     static void saveKeepingFormulas(Workbook book, Path output) {
-        book.save(output, SaveOptions.create().formulaPolicy(FormulaPolicy.KEEP));
+        book.save(output, SaveOptions.builder().formulaPolicy(FormulaPolicy.KEEP).build());
     }
     static void pdf(Workbook book, String sheet, Path output) {
         book.renderPdf(output, PdfOptions.builder().sheetNames(sheet).build());
@@ -31,7 +31,7 @@ final class CalculationPattern {
 ```
 
 Fill starts on the source Range; destination includes the complete intended
-extent. A1 coordinates are one-based. KEEP rejects formula loss in this build;
+extent. A1 coordinates are one-based. KEEP rejects formula loss in version 1.0.0;
 supported ODS formulas become OpenFormula. Save alone is not recalculation.
 Code patterns compile but do not establish a task's saved-file fidelity or GUI
 behavior. In noexec mode describe those checks without running them.

@@ -74,9 +74,8 @@ directories when the defaults are not enough:
 var withFonts = new PdfOptions { FontDirectories = new[] { "/usr/share/fonts", "/opt/corp-fonts" } };
 ```
 
-The renderer scans the usual macOS and Linux font directories, but not
-`C:\Windows\Fonts`; on Windows, pass that folder (or your application's font
-folder) in `FontDirectories`. Metric-compatible substitutes are bundled for Calibri
+On Windows, add `C:\Windows\Fonts` (or your application's font folder) to
+`FontDirectories`. Metric-compatible substitutes are bundled for Calibri
 (Carlito), Cambria (Caladea), and Arial (Liberation Sans). Other missing fonts
 fall back to a different font, which changes line breaks, and CJK text needs
 CJK fonts (such as Noto) installed. If output must be pixel-stable across

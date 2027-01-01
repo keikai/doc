@@ -42,7 +42,7 @@ XLSX is the default Excel format since Excel 2007. It is an [Office Open XML](ht
 |---|---|---|---|
 | Excel Workbook | `.xlsx` | The recipient will open or edit the file in Excel | None for most uses |
 | Excel Macro-Enabled Workbook | `.xlsm` | The source workbook contains VBA that must be kept | Macros are preserved but never executed by Axyra |
-| Excel Binary Workbook | `.xlsb` | Large files where size and load speed matter | Less common in tools other than Excel; a workbook with threaded comments cannot be saved as `.xlsb` |
+| Excel Binary Workbook | `.xlsb` | Large files where size and load speed matter | Less common in tools other than Excel; threaded comments are not written to `.xlsb` (the save throws `AxyraIoException`; use `.xlsx`) |
 | Excel 97-2003 | `.xls` | A legacy system accepts only the old format | 65,536 rows, 256 columns, no newer Excel features |
 | OpenDocument Spreadsheet | `.ods` | The recipient uses LibreOffice or requires an open standard | Formulas are written as OpenFormula; a formula with no OpenFormula equivalent, such as `XLOOKUP`, is written as its value |
 | CSV | `.csv` | Another program imports the data | One sheet of plain text, no formulas or formatting |
@@ -137,7 +137,7 @@ The recipient, or your own code, opens it with the same password:
 using Workbook salaries = Workbook.Open("salaries.xlsx", new OpenOptions { Password = password });
 ```
 
-A password cannot yet be combined with the export options above (`FormulaPolicy`, `SkipComments`, `SkipHyperlinks`); that combination throws `NotSupportedException`. An empty password throws `ArgumentException`.
+A password cannot be combined with the export options above (`FormulaPolicy`, `SkipComments`, `SkipHyperlinks`) in one save; that combination throws `NotSupportedException`. To get both, save once with the export options, then open that file and save it again with the password. An empty password throws `ArgumentException`.
 
 This is different from sheet protection, which only sets a flag asking the spreadsheet application not to allow edits. Sheet protection does not keep anyone from reading the data, so use encryption when confidentiality is the goal. Deliver the password through a separate channel from the file.
 
@@ -199,10 +199,10 @@ using Workbook legacy = Workbook.Open("legacy-report.xls");
 legacy.Save("legacy-report.xlsx");
 ```
 
-The reverse direction needs more care. Saving to `.xls` loses anything that does not fit the old format, such as rows beyond 65,536 or features introduced after Excel 2003. Prefer `.xlsx` or `.xlsb` unless the recipient cannot read them.
+The reverse direction needs more care. Saving to `.xls` loses anything that does not fit the old format, such as rows beyond 65,536. Data validation and conditional formats are not written to `.xls`, and cell comments are not imported from `.xls`. Use `.xlsx` or `.xlsb` for full fidelity unless the recipient cannot read them.
 
 {: .notice--warning}
-**Exports made without a license carry evaluation marks.** In Evaluation Mode, Axyra Sheets inserts an "Axyra Evaluation Copy" sheet at the front of every saved workbook, appends a notice row below each sheet's data, adds a notice line to CSV and JSON output, and adds a banner to PDF and image output. Install a license key at startup before you compare exported files with a reference or ship them to users. See [Licensing and Evaluation]({{ site.axyra_dotnet_devref }}/License).
+**Exports made without a license carry evaluation marks.** In Evaluation Mode, Axyra Sheets inserts an "Axyra Evaluation Copy" sheet at the front of every saved workbook, adds a mark to each sheet's page header, adds a notice line to CSV and JSON output, and adds a banner to PDF and image output. Install a license key at startup before you compare exported files with a reference or ship them to users. See [Licensing and Evaluation]({{ site.axyra_dotnet_devref }}/License).
 
 ## What are the common mistakes?
 

@@ -27,32 +27,19 @@ modelled versus preserved, or about why an API is shaped the way it is.
 └─────────────────────────────────────────────────────────────┘
 ```
 
-Each layer depends only on layers below it, with no cycles. The consequence you
-can rely on: the model does not know about file formats, and the formula engine
-does not know about rendering. A bug in XLSX writing cannot change how a formula
-evaluates.
-
-The engine below the FFI layer is the same one every Axyra Sheets SDK uses, so a
-workbook calculates, saves, and renders identically from .NET and from Java.
+Each layer depends only on layers below it. The model does not know about file
+formats, and the formula engine does not know about rendering, so file
+reading and writing, calculation, and rendering are kept independent of one
+another.
 
 # The engine
 
-Rust, organised as a Cargo workspace:
-
-| Crate | Responsibility |
-|---|---|
-| `axyra-sheets-model` | The workbook model — sheets, cells, ranges, styles, charts, pivot tables. Includes both the row-oriented and columnar storage backends. |
-| `axyra-sheets-formula` | Formula parsing and evaluation, the function library, dependency tracking, spill |
-| `axyra-sheets-format` | Number and date format codes, parsing user input |
-| `axyra-sheets-ooxml` | XLSX / XLSM / XLSB reading and writing; ODS; encryption |
-| `axyra-sheets-xls` | Legacy BIFF8 `.xls` |
-| `axyra-sheets-csv` | CSV import with type sniffing, and export |
-| `axyra-sheets-json` | JSON import and export of sheet data as row objects |
-| `axyra-sheets-html` | HTML export |
-| `axyra-sheets-render` | Page layout, PDF, images, SVG, fonts, chart drawing |
-| `axyra-sheets-signature` | OPC package digital signatures |
-| `axyra-sheets-license` | Signed license tokens and enforcement |
-| `axyra-sheets-ffi-c` | The C ABI (`libaxyra`) the .NET assembly binds to |
+Below the FFI layer is a single native library, `libaxyra`, shared by every
+Axyra Sheets SDK. It contains the workbook model (sheets, cells, ranges, styles,
+charts, pivot tables), the formula parser and evaluator with its function library,
+number and date formatting, file reading and writing for every supported format,
+rendering to PDF, images and SVG, and licensing. Because .NET and Java call the
+same library, a workbook calculates, saves, and renders identically from either SDK.
 
 `Book` is the model's hub — the type nearly everything else reaches through, and
 the reason `Workbook` is the root of the .NET API too.
@@ -105,16 +92,16 @@ that it is modelled.
 # Correctness methodology
 
 Behaviour is derived from measurement rather than from specification reading. The
-engine's test suite compares its output against Microsoft Excel's actual
-behaviour on generated cases, and the derived rules are what the implementation
+engine is tested against Microsoft Excel's actual behaviour on generated cases, and the derived rules are what the implementation
 targets. The same language-neutral conformance suite runs against the engine and
 against every SDK, the .NET one included. This is why the documentation prefers
-`BuiltInFunctions.Names` over a printed function list, and why the honest answer
-to "does it handle X exactly like Excel?" is a test against your files.
+`BuiltInFunctions.Names` over a printed function list. To confirm how a
+specific feature behaves with your own workbooks, open them with Axyra Sheets and
+compare the results with Excel.
 
 # Relationship to Keikai Spreadsheet
 
 Keikai Spreadsheet, the browser UI component for Java web applications, uses
-Axyra Sheets as its engine since Keikai 7.0.0-Beta. Its own API is unchanged and
+Axyra Sheets as its engine since Keikai 7. Its own API is unchanged and
 remains supported. See
 [Axyra Sheets vs. Keikai Spreadsheet]({{ site.axyra_dotnet_devref }}/Axyra_vs_Keikai).

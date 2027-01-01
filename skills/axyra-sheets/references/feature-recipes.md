@@ -1,6 +1,6 @@
 # Feature recipes: content, protection and data tools
 
-Measured on `1.0.0-Beta-Eval`. Use these recipes when adjacent
+Applies to 1.0.0. Use these recipes when adjacent
 parameters have the same Java type; the parameter order is part of the example.
 Save and reopen the result for verification.
 
@@ -75,8 +75,8 @@ Use `Validation.list` for an inline list. It already shows the arrow; do not set
 formula for values that contain commas.
 
 ```java
-sheet.range("D2:D100").setValidation(Validation.list("Open", "Closed"));
-sheet.range("E2:E100").setValidation(
+sheet.range("D2:D100").addValidation(Validation.list("Open", "Closed"));
+sheet.range("E2:E100").addValidation(
         Validation.builder().type("list").formula1("Lists!$A$1:$A$20").build());
 
 sheet.range("A2:C100").setStyle(
@@ -120,12 +120,13 @@ summary.consolidate(1, 1, ConsolidateFunction.SUM,
         jan.range("B2:D20"), feb.range("B2:D20"));
 ```
 
-Consolidation combines equally shaped sources by cell position, not by matching
-row or column labels.
+Consolidation combines equally shaped sources by cell position unless a
+`ConsolidateOptions` (`labelsInTopRow()`, `labelsInLeftColumn()`,
+`labelsInTopRowAndLeftColumn()`) passed before the sources asks for label matching.
 
 ```java
 wb.saveCsv(Path.of("sales.csv"),
-        CsvOptions.create().sheet("Data").values(CsvOptions.Values.FORMATTED).utf8Bom(true));
+        CsvOptions.builder().sheet("Data").values(CsvOptions.Values.FORMATTED).utf8Bom(true).build());
 List<Path> files = wb.splitToFiles(Path.of("out"), "{name}-{index}.xlsx");
 ```
 
@@ -134,11 +135,11 @@ The split pattern must contain `{name}` or `{index}`. `{name}` is filesystem-saf
 
 ## Formula conversion, themes and colours
 
-The anchor arguments of `formulaToR1C1` and `formulaToA1` are 1-based, unlike cell
-and range index APIs.
+The anchor arguments of `formulaToR1C1` and `formulaToA1` are zero-based, matching
+all other cell and range index APIs.
 
 ```java
-String r1c1 = wb.formulaToR1C1("A1+$B$2", 3, 3);
+String r1c1 = wb.formulaToR1C1("A1+$B$2", 2, 2);   // "R[-2]C[-2]+R2C2"
 Theme theme = wb.theme();              // null on Workbook.create()
 Color color = sheet.cell(0, 0).style().fontColor();
 String rgb = color != null && color.isRgb() ? color.toHex() : null;
@@ -146,13 +147,3 @@ String rgb = color != null && color.isRgb() ? color.toHex() : null;
 
 Do not force automatic, indexed or theme colours through `toHex()`; preserve their
 kind or resolve them deliberately against a non-null workbook theme.
-
-## Older builds
-
-Builds before `1.0.0-Beta.FL.20261019-Eval` have these defects; on such a build,
-work around them or upgrade:
-- `Workbook.evaluate("SUM(DefinedName)")` returns `#VALUE!` for a multi-cell name.
-- `addRowPageBreak`/`addColumnPageBreak` are not saved and do not paginate.
-- `goalSeek` returns `NaN` in `CalcMode.MANUAL`; switch to `AUTOMATIC` around it.
-- Array formulas read back as `{=...}` and with `_xlfn.` prefixes after reopen.
-- A multi-row `addSparkline` call is saved as one invalid sparkline.

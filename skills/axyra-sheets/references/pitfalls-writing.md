@@ -1,7 +1,7 @@
 # Pitfalls: writing values, formulas and styles
 
-Measured on `1.0.0-Beta-Eval`. Treat each row as a hypothesis for the version
-the project resolves: confirm it by writing, saving, reopening and reading back.
+Applies to 1.0.0. Treat each row as a hypothesis for the version the project
+resolves: confirm it by writing, saving, reopening and reading back.
 
 ## Workbook, sheets and cells
 
@@ -21,8 +21,8 @@ the project resolves: confirm it by writing, saving, reopening and reading back.
   writing through them throws `IllegalStateException` (for example `Range.values()`),
   while plain coordinate getters such as `firstRow()` may still answer; that does
   not make the view usable. Return extracted values or bytes.
-- Java sheet/cell indices are zero-based; A1 references are one-based. Formula
-  conversion anchors (`formulaToR1C1` / `formulaToA1`) are the exception: they are 1-based.
+- Java sheet/cell indices (including `formulaToR1C1` / `formulaToA1` anchors)
+  are zero-based; A1 references are one-based.
 - A `Sheet` follows its tab when other sheets are inserted, moved or deleted
   and exposes its current position through `index()`. It has no `equals`, and every
   `sheet(...)`/`sheets()` call returns a new object, so
@@ -38,7 +38,7 @@ the project resolves: confirm it by writing, saving, reopening and reading back.
 |---|---|---|
 | Value writes (`setValue`, `setValues`, `setNumber`, `setNumbers`) keep the cell's style, comment and hyperlink; `setDate` keeps them and adds a date format | — | Read the style and attached objects back when preservation matters |
 | `Range.setFormula` on a multi-cell range, `Range.autoFill` and `Range.copyTo` shift relative references like Excel (`$` anchors stay) | Relative formulas intentionally differ per destination | Use `setFormulas(String[][])` when every cell needs literal formula text; read `formulas()` back |
-| `Range.setArrayFormula("=A1*3")` keeps the leading `=` inside the expression and evaluates to `Error[code=3]`; `setFormula`/`setFormulas` strip it | Broken formula | Never pass the `=`; `Range.formulas()` also returns text without it |
+| A leading `=` is stripped by `setFormula`, `setFormulas` and `setArrayFormula` | — | Omit it anyway; `Range.formulas()` returns text without it |
 | `Range.setStyle` replaces the whole style; `Range.style()` returns only the top-left cell's style | `range.setStyle(range.style().toBuilder().bold().build())` flattens mixed formatting | Change one attribute per cell: `cell.setStyle(cell.style().toBuilder()...build())` |
 | There is no API to set a quote prefix (`CellStyle.quotePrefix()` only reads one from an opened file) | Nothing marks text that looks like a formula | Write such strings as text values (`CellValue.text("=x")` stays text); `importData` keeps strings starting with `=` as text |
 

@@ -133,8 +133,7 @@ To group records, put a `:group` marker on the template row and a subtotal row d
 
 The engine groups the records by `Region` in the order each key first appears, keeps the original record order inside each group, and emits row 4 once per group. The subtotal row is recognized only when it sits directly below a grouped template row.
 
-{: .notice--warning}
-**Check the formatting of every grouped row.** With `:group`, detail rows after the first one can come out with the subtotal row's style, for example bold, instead of the template row's. Read the saved file back in a test, and re-apply the data-row styles after `Process` if you see this. Without `:group`, every emitted row takes the template row's formats.
+Every emitted detail row takes the template row's formats, with or without `:group`.
 
 ## How do you generate XLSX and PDF in one run?
 

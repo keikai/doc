@@ -1,17 +1,16 @@
 # Pitfalls: license, evaluation mode and runtime
 
-Measured on `1.0.0-Beta-Eval`; recheck against the resolved build. Docs:
+Applies to 1.0.0; recheck against the resolved version. Docs:
 `https://doc.keikai.io/axyra/sheets/java/dev-ref/License` and `dev-ref/Native_Loader`.
 
 ## Installing a license
 
 Axyra is commercially licensed. Install a legitimate token once at startup with
-`Workbook.setLicense(token, LicenseMode.REQUIRED)` (1.0.0-Beta), which throws
+`Workbook.setLicense(token, LicenseMode.REQUIRED)`, which throws
 `AxyraException` naming the reason when the token is not in force. It returns a
 `LicenseInfo`; `info.state()` / `Workbook.licenseStatus().state()` is one of
-`LicenseStatus.LICENSED`, `GRACE`, `UNLICENSED`, `EXPIRED` or `INVALID` (builds
-before 20261013 had `EVALUATION` instead of the last two), and `reason()`
-(1.0.0-Beta) says why a token was not applied. `License.status()` is the equivalent
+`LicenseStatus.LICENSED`, `GRACE`, `UNLICENSED`, `EXPIRED` or `INVALID`, and
+`reason()` says why a token was not applied. `License.status()` is the equivalent
 process-global status accessor; `LicenseInfo` itself has no `status()` method.
 
 | Behavior | Consequence | Workaround |
@@ -28,15 +27,15 @@ application's configuration or an environment variable.
 It applies when no valid license is installed, and released builds enforce it:
 
 - Saved workbooks gain a first tab named **"Axyra Evaluation Copy"** plus a notice
-  row below each sheet's data and in page headers. CSV/TXT/JSON get the notice
-  without the tab.
+  in each sheet's page header. CSV/TXT/JSON get a notice row instead of the tab.
 - PDF and image pages get a banner line.
 - Opens, saves, renders and stream creations share **one counter of 100 per
   process**, and are refused 72 hours after the first. The 101st throws
-  `AxyraException: evaluation limit reached` (its message says "open or save", but
-  renders and streams count too). A batch job that crashes partway through is a
+  `AxyraException: evaluation limit reached`; renders and stream creations also
+  count toward the limit. A batch job that crashes partway through is a
   typical symptom.
-- Reopening an evaluation file shifts sheet indices and used ranges.
+- Reopening an evaluation file shifts sheet indices (the evaluation tab comes
+  first). Look sheets up by name.
 
 Verify `Workbook.licenseStatus()` in the target environment. Do not infer
 production behavior from a development run, and never strip the marks to make a
@@ -57,5 +56,4 @@ comparison pass.
 One `Workbook` belongs to one thread at a time. Using one workbook from two threads
 concurrently throws `AxyraException: workbook is already in use` rather than
 blocking. Separate workbooks run in parallel, so load or open a template once per
-thread (or per task). The Javadoc and docs describe threading inconsistently;
-trust this rule and a test.
+thread (or per task).

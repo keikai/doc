@@ -77,7 +77,7 @@ copies it with one change.
 
 {: .notice--warning}
 **`SheetNames` is case-sensitive, and an unknown name fails the render** (an
-`AxyraException` whose message starts `pdf render: Invalid export options:`)
+`ArgumentException` whose message starts `pdf render: Invalid export options:`)
 rather than being silently skipped. This differs from `wb.Sheets["summary"]`,
 which ignores case as Excel does. Feed it names you read back from `sheet.Name`,
 not names typed by hand.
@@ -134,15 +134,16 @@ Evaluation Mode starts with an extra **Axyra Evaluation Copy** sheet, so index
 
 # Fonts
 
-This is the one that bites in production. The renderer needs the fonts the
+Fonts matter most once you deploy to a server. The renderer needs the fonts the
 workbook asks for. Metric-compatible substitutes are bundled only for Calibri
 (Carlito), Cambria (Caladea), and Arial (Liberation Sans); any other missing font
 falls back to a font with different metrics, which changes line breaks and
 therefore pagination. CJK text needs CJK fonts, such as Noto, installed.
 
-The renderer scans the operating system's font folders. To make output
-independent of what a given machine happens to have installed, ship the fonts
-with your application and pass their folder in `FontDirectories`:
+To make output independent of what a given machine happens to have installed,
+ship the fonts with your application and pass their folder in `FontDirectories`.
+On Windows, add `C:\Windows\Fonts` (or your application's font folder) there as
+well:
 
 ```csharp
 var withFonts = new PdfOptions
@@ -159,8 +160,8 @@ rather than as an error.
 **A slim container image usually ships no fonts at all.** The
 `mcr.microsoft.com/dotnet/aspnet` images are no exception. If output must be
 pixel-stable across machines, install the fonts in the image (or copy them into
-the publish output) and point `FontDirectories` at them. "It looks right on my
-laptop" is not evidence.
+the publish output) and point `FontDirectories` at them. Check the output on the
+deployment image itself, not only on a development machine.
 
 # Watermarks
 
@@ -255,8 +256,8 @@ A runnable copy is in the .NET examples project:
 `dotnet run --project src/Axyra.Sheets.Examples -- guides/convert-excel-to-pdf`.
 
 {: .notice--info}
-**Evaluation builds render a notice too.** Without a license, a workbook that
-was saved by an evaluation build carries the **Axyra Evaluation Copy** sheet, a
+**Evaluation Mode renders a notice too.** Without a license, a workbook that
+was saved in Evaluation Mode carries the **Axyra Evaluation Copy** sheet, a
 visible worksheet, so this program renders it as well, and PDF output carries an
 evaluation banner. See [Licensing and Evaluation]({{ site.axyra_dotnet_devref }}/License).
 
@@ -303,7 +304,7 @@ PDF for paginated output.
 | PDF/A output rejects the password options | PDF/A forbids encryption. Pick one. |
 | Blank or clipped pages | A print area narrower than the data, or a stale one saved in the file. Check `sheet.PageSetup.PrintArea`. |
 | `InvalidOperationException: Synchronous operations are disallowed` | The PDF was written to `HttpResponse.Body` with a synchronous call. Use `Results.File(wb.ToPdf(), ...)` or `await wb.SavePdfAsync(response.Body)`. |
-| Charts render but a map chart is an empty frame | Map charts are read and written but currently render as a placeholder. |
+| A map chart shows a frame instead of the map | Map charts are read and written; rendered output shows a frame in place of the map. |
 
 # Next steps
 

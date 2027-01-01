@@ -1,6 +1,6 @@
 # Pitfalls: output formats, rendering and content objects
 
-Measured on `1.0.0-Beta-Eval`; recheck against the resolved build by saving,
+Applies to 1.0.0; recheck against the resolved version by saving,
 reopening and inspecting the output. Page setup, `PdfOptions` and fonts are in
 [enterprise.md](enterprise.md).
 
@@ -19,7 +19,8 @@ reopening and inspecting the output. Page setup, `PdfOptions` and fonts are in
 `addSparkline(type, dataRef, location)` creates one sparkline per destination cell:
 use one data row for one cell, or matching source/destination row counts
 (`Data!B2:M6` to `N2:N6`). A shape mismatch throws `AxyraException`.
-`consolidate` aligns source ranges by position, not by matching labels.
+`consolidate` aligns source ranges by position unless a `ConsolidateOptions`
+(`labelsInTopRow()` / `labelsInLeftColumn()`) asks for label matching.
 
 Do not promise exact Excel visual equivalence without comparing representative
 output; a nonempty PDF file alone is not a visual-fidelity test. Check PDF text

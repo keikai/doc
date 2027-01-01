@@ -113,7 +113,7 @@ sheet, so index `0` is not necessarily your first sheet.
 
 # Fonts
 
-This is the one that bites in production. The renderer needs the fonts the
+Fonts are the most common cause of differences between environments. The renderer needs the fonts the
 workbook asks for. Metric-compatible substitutes are bundled only for Calibri
 (Carlito), Cambria (Caladea), and Arial (Liberation Sans); any other missing font
 falls back to a font with different metrics, which changes line breaks and
@@ -138,7 +138,8 @@ rather than as an error.
 {: .notice--warning}
 **A slim container image usually ships no fonts at all.** If output must be
 pixel-stable across machines, install the fonts in the image (or mount them) and
-point `fontDirs` at them. "It looks right on my laptop" is not evidence.
+point `fontDirs` at them, and check the output in the environment that produces
+it.
 
 # Watermarks
 
@@ -273,7 +274,7 @@ paginated output, HTML export is usually the better fit; see
 | Render fails with an unknown sheet name | `sheetNames` is case-sensitive and rejects unknown names. Read names from the workbook. |
 | PDF/A output rejects the password options | PDF/A forbids encryption. Pick one. |
 | Blank or clipped pages | A print area narrower than the data, or a stale one saved in the file. Check `sheet.printArea()`. |
-| Charts render but a map chart is an empty frame | Map charts are read and written but currently render as a placeholder. |
+| A map chart shows only a frame | Map charts are read and written; rendered output shows a frame in place of the map. |
 
 # Next steps
 

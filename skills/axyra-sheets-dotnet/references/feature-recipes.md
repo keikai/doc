@@ -1,6 +1,6 @@
 # Feature recipes: content, protection and data tools
 
-Measured on `1.0.0-fl.20261116`. Use these recipes when adjacent parameters have the
+Applies to 1.0.0. Use these recipes when adjacent parameters have the
 same type; the argument order is part of the example. Save and reopen the result for
 verification. Namespaces: `Axyra.Sheets.Pivots`, `.Drawing`, `.Charts`, `.Tables`,
 `.Content`, `.Style`, `.IO`.
@@ -44,7 +44,7 @@ sheet.Sparklines.Add(SparklineType.Line, "Data!B2:M6", "N2:N6");   // five spark
 
 `Sparklines.Add` makes one sparkline per destination cell: a single data row (or
 column) for one cell, or a block whose row count matches a destination column, as
-Excel's Insert > Sparklines does. Any other shape throws `AxyraException`.
+Excel's Insert > Sparklines does. Any other shape throws `ArgumentException`.
 
 ## Tables and conditional formats
 
@@ -134,11 +134,11 @@ The split pattern must contain `{name}` or `{index}` (otherwise `ArgumentExcepti
 
 ## Formula conversion, themes and colours
 
-The anchor arguments of `FormulaToR1C1` and `FormulaToA1` are one-based, unlike cell
-and range indices.
+The anchor arguments of `FormulaToR1C1` and `FormulaToA1` are zero-based, matching
+cell and range indices.
 
 ```csharp
-string r1c1 = wb.FormulaToR1C1("A1+$B$2", 3, 3);   // "R[-2]C[-2]+R2C2"
+string r1c1 = wb.FormulaToR1C1("A1+$B$2", 2, 2);   // "R[-2]C[-2]+R2C2"
 Theme? theme = wb.Theme;                           // null on new Workbook()
 Color? color = sheet[0, 0].Style.Font.Color;
 string? rgb = color != null && color.IsRgb ? color.ToHex() : null;

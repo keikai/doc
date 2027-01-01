@@ -52,6 +52,10 @@ catch (AxyraIoException ex)
 malformed workbook, a wrong or missing password. It derives from
 `AxyraException`, the base of every engine failure.
 
+Invalid arguments (a sheet or table name Excel refuses, options naming sheets or
+pages that do not exist, an encrypted save to a format that cannot be encrypted)
+throw `ArgumentException` instead, which does not derive from `AxyraException`.
+
 ## Import options
 
 `ImportOptions` (in `Axyra.Sheets`) drives `Sheet.ImportData`, which writes .NET
@@ -114,12 +118,13 @@ secret.Save("secret-2.xlsx", new SaveOptions { Password = "new-pa55w0rd" });
 
 This is real ECMA-376 agile encryption — the whole package is encrypted, unlike
 sheet or workbook protection, which only sets a flag a consumer may honour. A
-`.xls` is written with RC4 CryptoAPI encryption. The evaluated package
-`1.0.0-fl.20261116` refuses encrypted ODS output with `AxyraException`;
-verify support again when upgrading. A wrong password throws `AxyraIoException` (its message starts with
-`wrong password`). In this release a password cannot be combined with
-`FormulaPolicy`, `SkipComments`, or `SkipHyperlinks`: that save throws
-`NotSupportedException`.
+`.xls` is written with RC4 CryptoAPI encryption. An encrypted save writes
+`.xlsx`, `.xlsm`, `.xltx`, `.xltm`, or `.xls`; any other format with a password
+throws `ArgumentException`. A wrong password throws `AxyraIoException` (its message starts with
+`wrong password`). A password cannot be combined with `FormulaPolicy`,
+`SkipComments`, or `SkipHyperlinks` in one save: that save throws
+`NotSupportedException`. To get both, save once with the export options, then open
+that file and save it again with the password.
 
 # Digital signatures
 
@@ -171,7 +176,7 @@ that a round trip does not silently drop features:
 This is why `.xlsm` survives a round trip with its macros, and why a workbook
 using an Excel feature newer than your Axyra Sheets build does not lose it.
 
-Two honest caveats:
+Two points to keep in mind:
 
 1. **A round trip is not byte-identical.** The parts the engine understands are
    rewritten. Do not build a workflow that depends on checksums matching.

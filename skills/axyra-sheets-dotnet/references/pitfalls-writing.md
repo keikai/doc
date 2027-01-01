@@ -1,7 +1,7 @@
 # Pitfalls: writing values, formulas and styles
 
-Measured on `1.0.0-fl.20261116`. Treat each row as a hypothesis for the version
-the project resolves: confirm it by writing, saving, reopening and reading back.
+Applies to 1.0.0. Treat each row as a hypothesis for the version the project
+resolves: confirm it by writing, saving, reopening and reading back.
 
 ## Workbook, sheets and cells
 
@@ -28,9 +28,8 @@ the project resolves: confirm it by writing, saving, reopening and reading back.
   or writing through them throws `ObjectDisposedException` ("workbook is closed"),
   while coordinate properties such as `FirstRow` or `Row` still answer; that does
   not make the view usable. Return extracted values or bytes.
-- Integer indices are zero-based; A1 strings are one-based. `wb.FormulaToR1C1` /
-  `FormulaToA1` anchors are the exception: one-based (`FormulaToR1C1("A1", 1, 1)` is
-  `RC`), and an anchor of 0 is silently accepted with a shifted result.
+- Integer indices (including `wb.FormulaToR1C1` / `FormulaToA1` anchors) are
+  zero-based (`FormulaToR1C1("A1", 0, 0)` is `RC`); A1 strings are one-based.
 - A `Sheet` follows its tab when other tabs are inserted, moved or deleted
   (`sheet.Index` is its current position); it throws `InvalidOperationException` once
   its own tab is deleted. Each `wb.Sheets[...]` call returns a new object without
@@ -83,7 +82,7 @@ total.Style = total.Style with { Font = total.Style.Font with { Bold = true } };
 - **Dictionaries:** each element is a row; keys become columns in first-met order
   across rows, and a missing key leaves a blank cell. Use `Columns` for a fixed order.
 - **Elements:** every element must be the first element's type (dictionaries
-  excepted); a `null` element or mixed types throw `AxyraException`.
+  excepted); a `null` element or mixed types throw `ArgumentException`.
 - **Conversion:**
   - numbers (including `decimal`) become doubles, so check precision;
   - `null` (and a null `int?`) becomes a blank cell;

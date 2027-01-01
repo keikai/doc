@@ -23,11 +23,14 @@ When you save a workbook in Evaluation Mode, Axyra adds evaluation marks so the 
 - An **Axyra Evaluation Copy** notice tab is inserted as the first sheet and
   made active, so sheet indices in the saved file shift by one. Look sheets up by
   name (`wb.Sheets["Summary"]`) rather than by position.
-- A watermark cell is placed below the used range of every sheet.
-- The same evaluation mark is appended to each sheet's page header.
+- The evaluation mark is appended to each sheet's page header (`.xlsx`, `.xlsm`,
+  `.xlsb`, `.xls`), or to the page footer when the header has no room. No cell is
+  added to the sheet data, so the used range is unchanged.
 
-CSV, TXT, and JSON output carries the notice text without the extra tab. PDF and
-image output carries a one-line evaluation banner at the top of every page.
+Formats without a page header (ODS, SpreadsheetML 2003, HTML, MHTML) carry the
+notice tab only. CSV, TSV, TXT, and JSON output has neither a tab nor a header, so
+it carries a notice line instead. PDF and image output carries a one-line
+evaluation banner at the top of every page.
 
 Evaluation Mode never caps rows or drops data. The saved file is complete apart
 from the marks, and the in-memory workbook is not modified. Reading and
@@ -42,7 +45,10 @@ Evaluation Mode does limit how long and how much one process may work:
   starting `evaluation limit reached`. A batch job that fails partway through is
   the typical symptom. A test suite run in one process can reach it too; run large
   suites in several processes.
-- A process also has a maximum running time in Evaluation Mode.
+- The same operations are refused **72 hours** after the first one in the process.
+- Digital signing needs a license key that grants the `signatures` feature: in
+  Evaluation Mode `Sign` throws `AxyraException` naming the missing feature. Reading and
+  validating existing signatures works in every mode.
 
 Restart the process to continue evaluating, or install a license key. The first
 open, save, or render of a process also prints a one-line evaluation notice to

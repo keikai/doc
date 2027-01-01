@@ -7,8 +7,7 @@ styles, templates, charts, pivots, file formats, encryption, and rendering.
 
 Build a short operation mapping with the source behavior, verified Axyra operation,
 and gap or test needed. Read official version-matched competitor documentation when
-its semantics cannot be established from the supplied code/tests. Internal parity
-matrices are discovery aids, not proof of compatibility or performance.
+its semantics cannot be established from the supplied code/tests.
 
 ## Indexing and object model by library
 

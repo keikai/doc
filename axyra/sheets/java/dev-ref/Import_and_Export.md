@@ -47,10 +47,11 @@ wb.saveHtml(Path.of("out.html"), htmlOptions);
 import io.keikai.axyra.sheets.io.SaveOptions;
 import io.keikai.axyra.sheets.io.FormulaPolicy;
 
-SaveOptions options = SaveOptions.create()
+SaveOptions options = SaveOptions.builder()
         .formulaPolicy(FormulaPolicy.VALUES_ONLY)
         .skipComments(true)
-        .skipHyperlinks(true);
+        .skipHyperlinks(true)
+        .build();
 ```
 
 `FormulaPolicy` decides what happens to formulas on the way out:
@@ -80,8 +81,9 @@ wb.saveEncrypted(Path.of("secret-2.xlsx"), "new-pa55w0rd");
 ```
 
 This is real ECMA-376 agile encryption — the whole package is encrypted, unlike
-sheet or workbook protection, which only sets a flag a consumer may honour. ODS
-encryption is supported as well.
+sheet or workbook protection, which only sets a flag a consumer may honour. An
+encrypted save writes `.xlsx`, `.xlsm`, `.xltx`, `.xltm`, or `.xls`; saving any
+other format with a password throws `AxyraException`.
 
 # Digital signatures
 
@@ -100,6 +102,10 @@ try (Workbook check = Workbook.open(Path.of("signed.xlsx"))) {
     }
 }
 ```
+
+Signing requires a license key that includes the `signatures` feature; in
+Evaluation Mode `sign` throws `AxyraException` naming the missing feature.
+Validating signatures (`signatures()`) works in every mode.
 
 The key may also be an RSA PKCS#1 key. `signatures()` reports on the file as it
 was opened, so it is empty for a workbook created in code; reopen the signed file
@@ -125,7 +131,7 @@ that a round trip does not silently drop features:
 This is why `.xlsm` survives a round trip with its macros, and why a workbook
 using an Excel feature newer than your Axyra Sheets build does not lose it.
 
-Two honest caveats:
+Two caveats:
 
 1. **A round trip is not byte-identical.** The parts the engine understands are
    rewritten. Do not build a workflow that depends on checksums matching.
@@ -150,14 +156,14 @@ text is written as is: the export does **not** neutralise text that begins with
 `=`, `+`, `-`, or `@`. If a CSV file built from untrusted input will be opened in
 a spreadsheet application, escape such text yourself (CSV injection).
 
-`saveCsv(Path, CsvOptions)` (`io.keikai.axyra.sheets.io.CsvOptions`, new in
-1.0.0-Beta) picks the sheet, the delimiter, raw or formatted
+`saveCsv(Path, CsvOptions)` (`io.keikai.axyra.sheets.io.CsvOptions`) picks the sheet, the delimiter, raw or formatted
 numbers, and a UTF-8 byte-order mark:
 
 ```java
-wb.saveCsv(Path.of("payments.csv"), CsvOptions.create()
+wb.saveCsv(Path.of("payments.csv"), CsvOptions.builder()
         .sheet("Payments")
-        .values(CsvOptions.Values.RAW));
+        .values(CsvOptions.Values.RAW)
+        .build());
 ```
 
 # JSON

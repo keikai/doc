@@ -27,19 +27,17 @@ resolves correctly. Every other architecture is mapped to `x86_64`, so an
 unsupported platform such as Windows on ARM finds the x86-64 library and fails
 to load it.
 
-# The development override
+# Loading from a fixed path
 
 ```
 java -Daxyra.native.path=/abs/path/to/libaxyra_jni.dylib -jar app.jar
 ```
 
-This bypasses the classpath lookup and the extraction entirely, and is how you
-run against a library you just built yourself. The engine's own test suite uses
-it, and it is the fastest edit-build-run loop when you are working on the Rust
-side.
-
-Do not use it in production: it hard-codes an absolute path and bypasses the
-per-platform lookup, so an architecture mismatch surfaces only as a load error.
+`axyra.native.path` loads the native library from a fixed path, such as a
+pre-extracted copy or a file in a read-only container, for diagnostics or
+locked-down deployments. It bypasses the classpath lookup and the per-platform
+selection, so the file must match the platform the JVM runs on; a mismatch
+surfaces only as a load error.
 
 # Failure modes
 
@@ -48,7 +46,7 @@ per-platform lookup, so an architecture mismatch surfaces only as a load error.
 | `UnsatisfiedLinkError: axyra native lib: native lib not found on classpath: /native/osx-aarch64/libaxyra_jni.dylib` | The Axyra Sheets JAR does not contain a native library for this platform, or a repackaging step dropped it. |
 | `UnsatisfiedLinkError` *without* the `native lib not found` text | A library was found but the OS refused to load it — usually the wrong architecture, or a missing system dependency such as an old glibc. |
 | `NoClassDefFoundError: Could not initialize class io.keikai.axyra.sheets.Workbook` | A later symptom of a failed load. The first error in the log is the `UnsatisfiedLinkError` that explains it. |
-| Works locally, fails in the container | The classic one. Your machine's platform is bundled; the container's is not. |
+| Works locally, fails in the container | Your machine's platform is bundled; the container's is not. |
 | Works in tests, fails in the shaded jar | The shading step dropped one or more `native/**` resources. |
 
 ## Shading and fat jars

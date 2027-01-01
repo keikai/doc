@@ -1,16 +1,16 @@
 # Performance decisions
 
-Use only for performance work or large data. Measurements below were historical
-samples on 1.0.0; remeasure the required workload on its resolved build, not every
-ordinary task. State the data shape, scales and memory/time constraints.
+Use only for performance work or large data. The ratios below are one sample on
+1.0.0, not guarantees; remeasure the required workload on its resolved version, not
+every ordinary task. State the data shape, scales and memory/time constraints.
 
 - Every normal write already updates its dependent formulas. Whole-workbook
   `recalculate()` inside a row loop repeats that work. Move it to the point where
   results are needed or before saving manual/stale workbooks. Multiple calculation
   phases can be necessary when later writes consume earlier formula results.
-- Bulk `Range.values()` / `setValues()` reduce native calls. A historical sample
-  measured reads about 8x and writes about 3x faster than per-cell calls; these are
-  not universal guarantees. Bulk `setFormulas` was not faster than per-cell parsing.
+- Bulk `Range.values()` / `setValues()` reduce native calls. In a 100k-cell sample,
+  bulk reads were more than 10x and bulk writes about 3x faster than per-cell calls.
+  Bulk `setFormulas` was not faster than per-cell `setFormula`.
 - Find the data extent once with `usedRange()` or bounded column reads instead of
   repeated cell probes. Preserve blank-row stopping rules and existing formatting.
 - Prefer bounded primitive/batch buffers over collecting all intermediate records.

@@ -1,6 +1,6 @@
 # Pitfalls: output formats, rendering and content objects
 
-Measured on `1.0.0-fl.20261116`; recheck against the resolved build by saving,
+Applies to 1.0.0; recheck against the resolved version by saving,
 reopening and inspecting the output. Page setup, `PdfOptions`, charts and fonts are in
 [enterprise.md](enterprise.md).
 
@@ -10,7 +10,7 @@ reopening and inspecting the output. Page setup, `PdfOptions`, charts and fonts 
 | `sheet.PivotTables.Add` and its field collections write no cells in memory. A pivot created or changed through the API is built (labels, values, grand totals) when the workbook is saved or rendered; a pivot in an opened file that you do not change is rebuilt only by `pivot.Refresh()` | Reading the pivot area before saving gives blanks (`UsedRange` null) | Call `Refresh()` before reading pivot cells, and for an opened pivot whose cells must be current |
 | `Validation.List(...)` writes a quoted list and shows the in-cell arrow; a value containing a comma throws `ArgumentException`. `ShowDropdown` defaults to `true`; setting it to `false` *hides* the arrow (OOXML `showDropDown="1"`) | Arrow missing when `ShowDropdown = false` | Use `Validation.List`, or `new Validation(ValidationType.List) { Formula1 = "$X$1:$X$9" }` without touching `ShowDropdown` for values with commas. Check the saved `dataValidation` |
 | A conditional format's `ConditionalStyle.FillColor` writes a solid pattern with the colour as foreground (`fgColor`); Excel's own files use the background colour | Usually renders the same, but differs from files saved by Excel | Accept, or compare in the target viewer when fidelity matters |
-| `wb.Theme` is `null` for a newly created workbook (also after save/reopen); a loaded style colour can be automatic, indexed, themed or RGB. `Color.ToHex()` throws `InvalidOperationException` on a non-RGB colour (the default font colour is automatic) | Calling a theme member or `ToHex()` unconditionally throws | Null-check the theme and test `color.IsRgb` before `ToHex()`; preserve non-RGB colours by kind (`IsAuto`, `IsIndexed`, `IsTheme`) |
+| `wb.Theme` is `null` for a newly created workbook (also after save/reopen); a loaded style colour can be automatic, indexed, themed or RGB. `Color.ToHex()` throws `InvalidOperationException` on a non-RGB colour (a new workbook's default font colour is `null`; colours from opened files are often automatic) | Calling a theme member or `ToHex()` unconditionally throws | Null-check the theme and test `color.IsRgb` before `ToHex()`; preserve non-RGB colours by kind (`IsAuto`, `IsIndexed`, `IsTheme`) |
 | `sheet.RenderImage()` / `range.RenderImage()` produce one full print page (A4 portrait = 794 × 1123 px at `Scale` 1.0). The range variant only limits the content to that range; it does not crop the image | Small data sits in the corner of a large image | Set `ImageOptions.WidthInPixels`/`Scale`, or crop the image afterwards |
 | A streaming writer (`StreamWorkbook`) is write-only | It cannot open files and has no recalculation, charts, pivots, images, merges, validation or rendering | Use a full `Workbook` for those; see [enterprise.md](enterprise.md) |
 
@@ -18,8 +18,8 @@ reopening and inspecting the output. Page setup, `PdfOptions`, charts and fonts 
 
 `sheet.Sparklines.Add(SparklineType.Line, "Data!B2:M6", "N2:N6")` creates one sparkline
 per destination cell: one data row for one cell, or matching source/destination row
-counts. A shape mismatch throws `AxyraException`. An unqualified data reference is
-qualified with the owning sheet's name.
+counts. A shape mismatch throws `ArgumentException`. An unqualified data
+reference is qualified with the owning sheet's name.
 `sheet.Consolidate(...)` aligns source ranges by position unless
 `ConsolidateOptions { TopRow = true / LeftColumn = true }` asks for label matching.
 

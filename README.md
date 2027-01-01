@@ -87,7 +87,7 @@ Java sources are under `axyra-sheets-examples/java/` and C# sources under
 
 The implementation repository's .NET API guides are in
 `../axyra-sheets/docs/dotnet-api/`. Website pages should use the matching released
-package behavior; the current evaluation package has known differences from newer SDK source.
+package behavior (currently 1.0.0), not newer SDK source.
 
 Build the skill downloads from their canonical source directories:
 

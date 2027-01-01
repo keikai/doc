@@ -30,8 +30,7 @@ int index = sheet.addChart(chart);
 
 `showDataLabels(true)` is saved with the chart and drawn in rendered output; for
 per-series label settings, add `.dataLabels(DataLabels.value())` (or another
-`DataLabels` configuration) after a `.series(...)`. (0.1.0 builds did not save
-`showDataLabels`; use `.dataLabels(...)` there.)
+`DataLabels` configuration) after a `.series(...)`.
 
 Series references are ordinary A1 strings and should be **absolute and
 sheet-qualified** — a chart is not anchored to the cell its references are
@@ -51,8 +50,8 @@ relative to, so a relative reference has no useful base.
 
 The first twelve are the classic Excel types; the rest are the modern ones
 introduced in Excel 2016 and later. All are read and written. Map charts are
-preserved but currently render as a placeholder frame; the other listed types
-have dedicated renderers.
+read and written; rendered output shows a frame in place of the map. The other
+listed types have dedicated renderers.
 
 # Common options
 

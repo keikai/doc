@@ -1,6 +1,6 @@
 # Pitfalls: license, evaluation mode and runtime
 
-Measured on `1.0.0-fl.20261116`; recheck against the resolved build. The package
+Applies to 1.0.0; recheck against the resolved version. The package
 README (`~/.nuget/packages/axyra.sheets/<version>/README.md`) and
 `https://doc.keikai.io/axyra/sheets/java/dev-ref/License` describe licensing.
 
@@ -31,19 +31,19 @@ file in the startup snippet) or an embedded resource.
 It applies when no valid license is installed, and the released package enforces it:
 
 - Saved workbooks gain a first tab named **"Axyra Evaluation Copy"** (made active) plus
-  a notice row below each sheet's data (`Created with an evaluation copy of Axyra.
-  Not for production use.`) and in page headers. CSV gets the notice row without the
-  tab. The in-memory workbook is not changed.
+  a notice in each sheet's page header (`Created with an evaluation copy of Axyra.
+  Not for production use.`). CSV gets that notice as a row instead of the tab. The
+  in-memory workbook is not changed.
 - PDF and image pages get a banner line.
 - Opens, saves, renders and stream creations share **one counter of 100 per
   process** (`Workbook.Open`, `Save`, `SaveCsv`, `SavePdf`, `ToByteArray`, `ToPdf`,
   `RenderImage`, `Chart.RenderPng`, `new StreamWorkbook` all count; `new Workbook()`
   and edits do not), and are refused 72 hours after the first. The 101st throws
-  `AxyraException: evaluation limit reached` (its message says "open or save", but
-  renders and streams count too). A batch job or test run that crashes partway
+  `AxyraException: evaluation limit reached`; renders and stream creations also
+  count toward the limit. A batch job or test run that crashes partway
   through is a typical symptom: run test classes in separate processes.
-- Reopening an evaluation file shifts sheet indices (`Data` becomes `Sheets[1]`) and
-  used ranges (one more row). Look sheets up by name.
+- Reopening an evaluation file shifts sheet indices (`Data` becomes `Sheets[1]`).
+  Look sheets up by name.
 
 Verify `License.Status` in the target environment. Do not infer production behavior
 from a development run, and never strip the marks to make a comparison pass.
@@ -69,4 +69,4 @@ One `Workbook` belongs to one thread at a time. Using one workbook from two thre
 concurrently throws `AxyraException: workbook is already in use` rather than
 blocking (either thread may get it). `async` methods do not change this. Separate
 workbooks run in parallel, so open a template once per task from shared bytes
-(`Workbook.Open(bytes, WorkbookFormat.Xlsx)`). Trust this rule and a test.
+(`Workbook.Open(bytes, WorkbookFormat.Xlsx)`).

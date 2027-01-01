@@ -40,14 +40,14 @@ browser. Axyra Sheets is a headless spreadsheet **engine** for the server.
 | Evaluate formulas in a batch job | **Axyra Sheets** |
 | Read an uploaded workbook and validate its contents | **Axyra Sheets** |
 | Render a sheet as a PNG thumbnail | **Axyra Sheets** |
-| An interactive editor *and* server-side file processing | **Keikai Spreadsheet** for the UI — since 7.0.0-Beta, Axyra Sheets is already the engine underneath it |
+| An interactive editor *and* server-side file processing | **Keikai Spreadsheet** for the UI — since Keikai 7, Axyra Sheets is already the engine underneath it |
 
 The dividing question is simply whether a human interacts with a grid in a
 browser. If yes, you need the UI component. If no, you need the engine.
 
 # How the technology relates
 
-Since Keikai 7.0.0-Beta, Keikai Spreadsheet uses Axyra Sheets internally as its
+Since Keikai 7, Keikai Spreadsheet uses Axyra Sheets internally as its
 engine. This is an implementation change, not an API change:
 
 - `io.keikai.api.*` is **unchanged and still supported**. Existing Keikai

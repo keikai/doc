@@ -11,24 +11,23 @@ with a coding assistant instead, use
 
 # 1. Add the package
 
-Create a console project, then register the Axyra evaluation feed in a
+Create a console project, then register the Axyra NuGet feed in a
 `nuget.config` file next to the project (or solution) file:
 
 {% capture nuget_config %}<?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <packageSources>
-    <add key="axyra-eval" value="{{ site.axyra_dotnet_feed_url }}" />
+    <add key="axyra" value="{{ site.axyra_dotnet_feed_url }}" />
   </packageSources>
 </configuration>
 {% endcapture %}
 {% include copy_code.html code=nuget_config language="xml" event="copy_nuget_config" %}
 
-Then add the package. The evaluation feed carries prerelease versions only, so pass
-`--prerelease`:
+Then add the package:
 
 {% capture nuget_add %}dotnet new console -o HelloAxyra
 cd HelloAxyra
-dotnet add package Axyra.Sheets --prerelease
+dotnet add package Axyra.Sheets
 {% endcapture %}
 {% include copy_code.html code=nuget_add language="shell" event="copy_nuget_code" %}
 
@@ -38,7 +37,7 @@ other package sources; nuget.org stays available.
 The package includes the native engine for every supported platform, and .NET
 loads the matching one at runtime. Nothing needs configuring. See
 [Native Library Loading]({{ site.axyra_dotnet_devref }}/Native_Loader) for
-details, including publishing for one platform and running against a local build.
+details, including publishing for one platform.
 
 No license key is needed for this Quick Start. Axyra runs in Evaluation Mode
 and adds evaluation marks to saved and rendered output. For evaluation limits

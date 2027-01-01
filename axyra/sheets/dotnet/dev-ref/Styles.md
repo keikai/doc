@@ -91,10 +91,15 @@ that was never registered does nothing.
 ## Keeping styles outside the workbook
 
 A `CellStyle` is an ordinary immutable .NET object, so you can cache it in a
-static field or a dictionary and apply it to any number of workbooks. The .NET
-API has no counterpart of the Java `CellStyle.toJson()` / `fromJson()` pair; to
-ship a style definition through your own configuration, store its few properties
-(font, colours as `"#RRGGBB"`, number format) and build the record from them.
+static field or a dictionary and apply it to any number of workbooks. A style
+read from one workbook (`cell.Style`) can be assigned to cells in another.
+
+To keep style definitions in your own configuration, store the properties you use
+in a settings type of your own — font, colours as hex strings from
+`Color.ToHex()`, number format — and build the `CellStyle` from them, turning the
+strings back into colours with `Color.Parse`. Alternatively, keep the styles in a
+small `.xlsx` file and read them from its cells at startup; designers can then
+change them in Excel.
 
 # Colors
 
@@ -114,8 +119,9 @@ Color automatic = Color.Automatic;                        // "automatic" — res
 Prefer `Color.FromTheme(...)` for anything that should follow the workbook's
 theme. An RGB literal is frozen; a theme colour changes when the theme does,
 which is what a user expects when they switch a workbook's theme. A colour read
-back from a cell keeps its kind: inspect it with `IsRgb`, `IsTheme`, `IsIndexed`,
-and `IsAuto`.
+back from a cell keeps its kind: inspect it with `IsRgb`, `IsTheme`, and
+`IsIndexed`. An automatic colour reads back as `null`, so `IsAuto` is not seen on
+a read-back colour.
 
 `Color.FromIndex(...)` exists for legacy `.xls` fidelity. Do not use it in new
 workbooks. `Color.Black`, `White`, `Red`, `Green`, `Blue`, `Yellow`, and `Gray`
@@ -195,8 +201,8 @@ var date = new CellStyle { NumberFormat = "yyyy-mm-dd" };
 `Cell.FormattedText` returns the formatted string. Read the raw value through the
 matching `CellValue` variant, such as `CellValue.Number.Value`, or with
 `cell.GetValue<double>()`. For dates, currencies, percentages, and anything with a
-conditional section, these differ — which is the usual cause of "the number is
-wrong" reports that turn out to be a format question.
+conditional section, these differ, so compare the raw value before concluding
+that a number is wrong.
 
 ## Formatting outside a workbook
 

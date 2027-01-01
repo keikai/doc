@@ -68,9 +68,9 @@ PARAMETER_NAMES = {
     "Workbook.splitToFiles(Path, String)":
         "Path directory, String namePattern",
     "Workbook.formulaToR1C1(String, int, int)":
-        "String formula, int oneBasedAnchorRow, int oneBasedAnchorColumn",
+        "String formula, int zeroBasedAnchorRow, int zeroBasedAnchorColumn",
     "Workbook.formulaToA1(String, int, int)":
-        "String formula, int oneBasedAnchorRow, int oneBasedAnchorColumn",
+        "String formula, int zeroBasedAnchorRow, int zeroBasedAnchorColumn",
 }
 
 

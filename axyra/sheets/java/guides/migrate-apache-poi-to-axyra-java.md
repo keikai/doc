@@ -102,7 +102,7 @@ This table covers the operations used in the sample report. For other features i
 
 [Axyra developer reference](https://doc.keikai.io/axyra/sheets/java/dev-ref/)
 
-[Java API documentation](https://keikai.io/javadoc/axyra-sheets/latest/index.html)
+[Java API documentation]({{ site.axyra_javadoc }})
 
 ## 2. Translate values, dates, and formulas
 {: #step-2-translate-values-dates-and-formulas }

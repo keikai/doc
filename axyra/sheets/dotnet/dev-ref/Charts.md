@@ -53,8 +53,8 @@ its data in Excel and in other viewers without a recalculation first.
 
 The first twelve are the classic Excel types; the rest are the modern ones
 introduced in Excel 2016 and later. All are read and written. Map charts are
-preserved but currently render as a placeholder frame; the other listed types
-have dedicated renderers. `chart.Type` can be changed later.
+read and written; rendered output shows a frame in place of the map. The other
+listed types have dedicated renderers. `chart.Type` can be changed later.
 
 In a `Combo` chart each series picks its own plot type, and may use a secondary
 value axis:

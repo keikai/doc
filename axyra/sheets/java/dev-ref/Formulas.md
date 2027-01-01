@@ -64,8 +64,6 @@ automatic update of its dependents stops. The mode is a property of the workbook
 and is written to the file (`<calcPr calcMode="manual">`), so it round-trips and
 also tells Excel how to treat the file.
 
-0.1.0 builds: `setCalcMode(MANUAL)` neither pauses recalculation nor is saved.
-
 ## Iterative calculation
 
 For deliberately circular models:
@@ -74,7 +72,9 @@ For deliberately circular models:
 wb.setIterativeCalc(true, 100, 0.001);   // enabled, max iterations, max change
 ```
 
-Without it, a circular reference is an error. With it, the engine iterates until
+Without it, a circular reference is not computed, as in Excel: the cells in the
+circle keep the value they had, and a formula newly written into the circle holds
+0. No error value is produced, so do not test for an error to detect one. With it, the engine iterates until
 either the change falls below the threshold or the iteration cap is reached.
 
 # Arrays and spill
@@ -83,14 +83,16 @@ Modern dynamic-array formulas return a region and *spill* into the cells below
 and to the right:
 
 ```java
-sheet.cell(0, 0).setFormula("SORT(UNIQUE(A2:A100))");
+sheet.cell(0, 2).setFormula("SORT(UNIQUE(A2:A100))");
 
-String spilled = sheet.range("A1:A1").spillRange();   // e.g. "A1:A37"
+String spilled = sheet.range("C1").spillRange();   // e.g. "C1:C37"
 ```
 
 The formula lives in one cell — the *anchor* — and the spilled cells are
 computed, not authored. Writing into a cell a formula wants to spill into
-produces `#SPILL!`.
+produces `#SPILL!`, and so does a spill area that overlaps the formula's own
+source data (`SORT(UNIQUE(A2:A100))` entered in `A1`), so anchor the formula
+outside the range it reads.
 
 Legacy CSE array formulas, entered with Ctrl+Shift+Enter in Excel, occupy their
 range instead of spilling:

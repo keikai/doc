@@ -1,4 +1,4 @@
-# Typed values, styles and validation — 1.0.0-Beta-Eval
+# Typed values, styles and validation
 
 Use this pattern when the task needs cell writes/styles or validation. Adapt the
 parameters to the supplied workbook; do not replace a template's existing styles.
@@ -31,7 +31,7 @@ final class WritingPattern {
     }
     static void rules(Sheet sheet, String choicesRange, String amountRange,
                       String[] choices, double threshold) {
-        sheet.range(choicesRange).setValidation(Validation.list(choices).toBuilder()
+        sheet.range(choicesRange).addValidation(Validation.list(choices).toBuilder()
             .showDropdown(true).showErrorMessage(true).errorStyle("stop").build());
         sheet.range(amountRange).addConditionalFormat(ConditionalFormat.builder()
             .cellIs("greaterThan", Double.toString(threshold)).fillColor(Color.RED).build());
@@ -39,7 +39,7 @@ final class WritingPattern {
 }
 ```
 
-`Cell.set` is not the typed-value method. Value-only writes preserve existing
-styles; `Sheet.setNumber` resets style. For created workbooks, reusable styles may
+`Cell.set` is not the typed-value method. Value-only writes (including
+`Sheet.setNumber`) preserve existing styles. For created workbooks, reusable styles may
 be built from `book.defaultStyle().toBuilder()`; migration defaults use the
 separate migration recipe. Formula text and numeric caches must still be checked.

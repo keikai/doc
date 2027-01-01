@@ -7,8 +7,7 @@ styles, templates, charts, pivots, file formats, encryption, and rendering.
 
 Build a short operation mapping with the source behavior, verified Axyra operation,
 and gap or test needed. Read official version-matched competitor documentation when
-its semantics cannot be established from the supplied code/tests. Internal parity
-matrices are discovery aids, not proof of compatibility or performance.
+its semantics cannot be established from the supplied code/tests.
 
 ## Common migration boundaries
 
@@ -115,8 +114,8 @@ columns, not offsets into the block. It returns the number of rows inserted, and
 block has no data, in which case Excel writes nothing either. Use it rather than building
 subtotal rows by hand, and never add rows it did not insert.
 
-**Text files.** For CSV, use `Workbook.saveCsv(path, CsvOptions.create().sheet(i))` (since
-1.0.0-Beta): `sheet(int)` or `sheet(String)` picks the sheet without changing the active
+**Text files.** For CSV, use `Workbook.saveCsv(path, CsvOptions.builder().sheet(i).build())`:
+`sheet(int)` or `sheet(String)` picks the sheet without changing the active
 sheet, and `delimiter(char)`, `values(CsvOptions.Values.RAW | FORMATTED)` and
 `utf8Bom(boolean)` set the rest; values default to the formatted text (`"1,234.50"`),
 `RAW` writes stored values. `Workbook.save(Path)` chooses the format from the extension

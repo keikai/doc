@@ -42,7 +42,7 @@ XLSX is the default Excel format since Excel 2007. It is an [Office Open XML](ht
 | Excel Macro-Enabled Workbook | `.xlsm` | The source workbook contains VBA that must be kept | Macros are preserved but never executed by Axyra |
 | Excel Binary Workbook | `.xlsb` | Large files where size and load speed matter | Less common in tools other than Excel |
 | Excel 97-2003 | `.xls` | A legacy system accepts only the old format | 65,536 rows, 256 columns, no newer Excel features |
-| OpenDocument Spreadsheet | `.ods` | The recipient uses LibreOffice or requires an open standard | Cached values only, formulas are not written |
+| OpenDocument Spreadsheet | `.ods` | The recipient uses LibreOffice or requires an open standard | Values and formulas only; styles and other content are lost |
 | CSV | `.csv` | Another program imports the data | One sheet of plain text, no formulas or formatting |
 | JSON | `.json` | You store or diff the workbook structure in your own system | Readable by Axyra, not by Excel |
 | PDF | `.pdf` | The recipient only needs to read or print | Not editable |
@@ -71,7 +71,7 @@ try (Workbook wb = Workbook.open(Path.of("budget.xlsx"))) {
 You can save the same open workbook in several formats one after another, as the example does.
 
 {: .notice--info}
-**When does a workbook need `recalculate()`?** Every cell write already updates the formulas that depend on it. Results can still be stale for volatile functions such as `NOW()` and `RAND()`, for formulas created with `autoFill`, and for untouched formulas in a file you opened from another tool. Calling `recalculate()` once before saving covers all three cases.
+**When does a workbook need `recalculate()`?** Every cell write already updates the formulas that depend on it. Results can still be stale for volatile functions such as `NOW()` and `RAND()`, and for untouched formulas in a file you opened from another tool. Calling `recalculate()` once before saving covers both cases.
 
 ## How do you export to a stream or a byte array?
 
@@ -105,13 +105,14 @@ import io.keikai.axyra.sheets.io.SaveOptions;
 
 wb.recalculate();   // VALUES_ONLY writes the cached result, so make sure it is current
 
-wb.save(Path.of("quote-for-customer.xlsx"), SaveOptions.create()
+wb.save(Path.of("quote-for-customer.xlsx"), SaveOptions.builder()
         .formulaPolicy(FormulaPolicy.VALUES_ONLY)
         .skipComments(true)
-        .skipHyperlinks(true));
+        .skipHyperlinks(true)
+        .build());
 ```
 
-The `skipComments` and `skipHyperlinks` options remove two kinds of content that often carry internal information, such as review notes and intranet links. The `FormulaPolicy` setting applies to XLSX output. ODS output always contains cached values only.
+The `skipComments` and `skipHyperlinks` options remove two kinds of content that often carry internal information, such as review notes and intranet links. The `FormulaPolicy` setting applies to XLSX output.
 
 ## How do you export a password-protected Excel file?
 
@@ -131,7 +132,7 @@ CSV is the most widely accepted import format, but it holds a single sheet of pl
 wb.save(Path.of("orders.csv"));
 ```
 
-When a CSV file is opened in a spreadsheet application, a cell that starts with `=`, `+`, `-`, or `@` can be interpreted as a formula. Attackers use this to run commands or leak data through a crafted value, an attack known as [CSV injection](https://owasp.org/www-community/attacks/CSV_Injection). Axyra Sheets neutralizes such cells on CSV export by default, so a customer name such as `=HYPERLINK(...)` is written as harmless text. Keep this in mind if you expected a formula to survive a CSV export; it will not, by design.
+When a CSV file is opened in a spreadsheet application, a cell that starts with `=`, `+`, `-`, or `@` can be interpreted as a formula. Attackers use this to run commands or leak data through a crafted value, an attack known as [CSV injection](https://owasp.org/www-community/attacks/CSV_Injection). Axyra Sheets writes cell text to CSV as is: it does not neutralize text that begins with these characters. If the CSV file contains untrusted input and will be opened in a spreadsheet application, escape such text in your application before saving. A formula cell is exported as its value, so no formula survives a CSV export. See [Import and Export](https://doc.keikai.io/axyra/sheets/java/dev-ref/Import_and_Export#csv) for the CSV options.
 
 ## How do you export a read-only PDF or HTML version?
 
@@ -151,7 +152,7 @@ wb.renderPdf(Path.of("summary.pdf"), PdfOptions.builder()
 
 byte[] pdf = wb.renderPdf(PdfOptions.builder().sheetNames("Summary").build());   // in memory
 
-wb.saveHtml(Path.of("summary.html"), HtmlOptions.create().singleFile(true));     // styled table
+wb.saveHtml(Path.of("summary.html"), HtmlOptions.builder().singleFile(true).build()); // styled table
 
 byte[] png = wb.renderSheetPng(0, ImageOptions.builder().build());               // preview image
 ```
@@ -179,8 +180,8 @@ The reverse direction needs more care. Saving to `.xls` loses anything that does
 |---|---|---|
 | Totals in the exported file are stale | `save` writes cached results without recalculating | Call `wb.recalculate()` before saving |
 | `VALUES_ONLY` export contains old numbers | The cached values were not refreshed | Recalculate first, then save |
-| Formulas are missing in the `.ods` file | ODS output writes cached values only | Export `.xlsx` when formulas must stay live |
-| A formula in a CSV export became text | CSV injection protection is on by default | This is intended; export XLSX if formulas are required |
+| A formula in a CSV export became its value | CSV holds plain values only | Export XLSX if formulas are required |
+| A CSV value starting with `=` runs as a formula in a spreadsheet application | CSV export writes cell text as is | Escape untrusted text that begins with `=`, `+`, `-`, or `@` before saving |
 | Rows are missing from the `.xls` file | XLS is limited to 65,536 rows | Export `.xlsx` or `.xlsb` |
 | The exported file has an extra first sheet | The application runs in Evaluation Mode | Install a license key at startup |
 | The PDF looks different from Excel | Fonts used by the workbook are missing on the server | Install the fonts or pass `fontDirs` |
@@ -194,7 +195,7 @@ Create or open a workbook with Axyra Sheets, then call `wb.save(Path.of("output.
 
 ### How do I export an Excel file without formulas in Java?
 
-Save with `SaveOptions.create().formulaPolicy(FormulaPolicy.VALUES_ONLY)`. The exported file contains the cached results of every formula but not the formulas themselves. Call `recalculate()` first so that those cached results are current.
+Save with `SaveOptions.builder().formulaPolicy(FormulaPolicy.VALUES_ONLY).build()`. The exported file contains the cached results of every formula but not the formulas themselves. Call `recalculate()` first so that those cached results are current.
 
 ### How do I export an Excel file with a password in Java?
 
@@ -212,5 +213,5 @@ For PDF, pass the sheet name with `PdfOptions.builder().sheetNames("Summary")`. 
 
 - [Import and Export](https://doc.keikai.io/axyra/sheets/java/dev-ref/Import_and_Export) is the reference for every open and save option.
 - [How to Create an Excel File in Java](https://doc.keikai.io/axyra/sheets/java/guides/create-excel-file-java) shows how to build the workbook you are exporting.
-- How to Export Database Data to Excel in Java (PLACEHOLDER-URL) <!-- TODO: author to insert the real link once the database export guide is published --> covers exports that start from SQL.
+- [How to Export Database Data to Excel in Java](https://doc.keikai.io/axyra/sheets/java/guides/export-database-to-excel-java) covers exports that start from SQL.
 - **Explore Axyra Sheets** — See [live demos]({{ site.axyra_site_link }}/demo/), [pricing]({{ site.axyra_site_link }}/java#pricing), and [product details]({{ site.axyra_site_link }}).

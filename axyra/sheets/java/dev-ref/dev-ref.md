@@ -26,7 +26,7 @@ New to Axyra Sheets? Start with the [Quick Start]({{ site.axyra_tutorial }}/quic
 |---|---|
 | [Installation]({{ site.axyra_devref }}/Installation) | Maven coordinates, bundled native libraries, supported platforms |
 | [Native Library Loading]({{ site.axyra_devref }}/Native_Loader) | How the native library is found, extracted, and overridden |
-| [Architecture]({{ site.axyra_devref }}/Architecture) | The Rust engine, the crate layering, and where the JNI boundary sits |
+| [Architecture]({{ site.axyra_devref }}/Architecture) | The engine's layers, and where the JNI boundary sits |
 | [Licensing and Evaluation]({{ site.axyra_devref }}/License) | Evaluation Mode, 30-day evaluation keys, and production licenses |
 
 # AI-assisted development

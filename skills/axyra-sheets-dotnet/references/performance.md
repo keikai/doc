@@ -1,20 +1,21 @@
 # Performance decisions
 
-Use only for performance work or large data. The numbers below are one sample on
-`1.0.0-fl.20261116` (macOS arm64, Debug build); remeasure the required workload on its
-resolved build, not every ordinary task. State the data shape, scales and
-memory/time constraints.
+Use only for performance work or large data. The ratios below are one Release-build
+sample on 1.0.0, not guarantees; remeasure the required workload on its resolved
+version, not every ordinary task. State the data shape, scales and memory/time
+constraints.
 
 - Every normal write already updates its dependent formulas. Whole-workbook
-  `wb.Recalculate()` inside a row loop repeats that work (2,000 writes with a
-  `Recalculate()` each took ~2.7 s against a 100k-cell sheet). Move it to the point
+  `wb.Recalculate()` inside a row loop repeats that work for every row; on a
+  sheet with thousands of formulas each call costs far more than the write itself.
+  Move it to the point
   where results are needed or before saving manual/stale workbooks. Multiple
   calculation phases can be necessary when later writes consume earlier formula results.
 - Bulk `CellRange` transfers cross into the engine once per rectangle:
   `SetNumbers(double[,])` (or a row-major `ReadOnlySpan<double>`), `SetValues(object?[,])`
   / `SetValues(CellValue[,])`, `GetNumbers()`, `GetValues()`, `SetFormulas(string[,])`.
-  A sample of 100k cells: per-cell writes ~49 ms vs `SetNumbers` ~5 ms; per-cell reads
-  ~76 ms vs `GetNumbers`+`GetValues` ~30 ms. Not universal guarantees.
+  In a 100k-cell sample, `SetNumbers` was about 4x faster than per-cell writes and
+  `GetNumbers`+`GetValues` about 3x faster than per-cell reads.
 - Find the data extent once with `UsedRange` (null-check it) or bounded column reads
   instead of repeated cell probes. Preserve blank-row stopping rules and existing
   formatting.

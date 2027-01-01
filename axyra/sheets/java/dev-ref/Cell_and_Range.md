@@ -157,10 +157,6 @@ for loading a matrix out of a database. `numbers()` returns `NaN` for every cell
 that is not a number (blank, text, boolean, error). Like `setValues`, they keep
 each cell's style, comment, and hyperlink.
 
-0.1.0 builds: `setNumbers` (and `Sheet.setNumber`) replaced the cells completely,
-dropping style, comment, and hyperlink; update formatted cells with `setValues`
-on those builds.
-
 ## Formulas over a range
 
 ```java
@@ -173,9 +169,7 @@ The distinction matters: `setFormula` writes the same formula text to every
 cell. To shift relative references as Excel's fill handle does, use
 `autoFill(destination)` from a source range, copy the source with
 `copyTo(sheet, row, column)`, or write each cell's own formula with
-`setFormulas`; all three keep `$`-anchored references fixed. (0.1.0 builds:
-`autoFill` copied formula text without shifting it — use `copyTo` or
-`setFormulas` there.) `setArrayFormula` writes a
+`setFormulas`; all three keep `$`-anchored references fixed. `setArrayFormula` writes a
 single formula occupying the whole range. Modern dynamic arrays spill on their
 own — see
 [Formulas]({{ site.axyra_devref }}/Formulas).
@@ -201,7 +195,11 @@ r.autoMerge(true);
 
 `autoFill` follows Excel's fill handle: the destination must be on the same
 sheet, contain the source range, and extend it along one axis. It continues
-numeric series, repeats text, and shifts relative references in formulas.
+numeric series, continues a number in text ("Item 1" fills Item 2, Item 3),
+repeats other text, and shifts relative references in formulas.
+
+To fill a date series, seed two dates (for example 2026-01-01 and 2026-01-02);
+a single date cell is copied.
 
 `copyTo` with a paste type covers paste-special: values only, formats only,
 formulas, and so on. Without it, everything is copied.
@@ -211,7 +209,7 @@ formulas, and so on. Without it, everything is copied.
 ```java
 r.setStyle(style);
 r.applyNamedStyle("Currency");
-r.setValidation(validation);
+r.addValidation(validation);
 r.addConditionalFormat(format);
 r.createTable("Sales", "Region", "Q1", "Q2");
 ```

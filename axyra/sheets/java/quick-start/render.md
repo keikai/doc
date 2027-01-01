@@ -124,10 +124,10 @@ import io.keikai.axyra.sheets.io.HtmlOptions;
 
 // The package shape Excel's "Save as Web Page" writes — report.html plus a
 // report_files/ sidecar holding each sheet, the stylesheet and the images.
-wb.saveHtml(Path.of("report.html"), HtmlOptions.create());
+wb.saveHtml(Path.of("report.html"), HtmlOptions.builder().build());
 
 // Or one self-contained file: every sheet in it, every image inlined.
-wb.saveHtml(Path.of("report.html"), HtmlOptions.create().singleFile(true));
+wb.saveHtml(Path.of("report.html"), HtmlOptions.builder().singleFile(true).build());
 ```
 
 The package is the default for a path, and the shape a multi-sheet workbook needs

@@ -45,8 +45,7 @@ blank cell, so a partially-populated object does not break the report.
 A cell that is **exactly** one marker keeps the value's type — a number stays a
 number, a boolean stays a boolean, and a `LocalDate` becomes a date serial
 formatted `yyyy-mm-dd` unless the template cell already has a number format.
-(0.1.0 builds wrote a `LocalDate` as text; set dates with `Cell.setDate` after
-`process` there.) A marker embedded in surrounding text
+A marker embedded in surrounding text
 (`Dear ${customer.name},`) yields text. This distinction matters if you intend
 to sum the column afterwards.
 
@@ -77,8 +76,8 @@ list and may sit in any cell that is *not* a template row — a totals row below
 the table, or a summary block elsewhere on the sheet.
 
 `:count` counts non-null values of any type. The numeric aggregates render blank
-when the field has no numeric values at all, rather than zero — blank is honest
-about "nothing to average"; zero is not.
+when the field has no numeric values at all, rather than zero, so "nothing to
+average" is not mistaken for an actual zero.
 
 ## Grouping and subtotals
 

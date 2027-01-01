@@ -132,23 +132,22 @@ axyra_tutorial: "/axyra/sheets/java/quick-start"
 axyra_guides: "/axyra/sheets/java/guides"
 axyra_devref: "/axyra/sheets/java/dev-ref"
 axyra_image_folder: "/assets/images/axyra"
-axyra_javadoc: "https://keikai.io/javadoc/axyra-sheets/latest/index.html"
-axyra_version: "1.0.0-Beta-Eval"
+# Javadoc of axyra_version; _data/navigation.yml repeats this URL.
+axyra_javadoc: "https://keikai.io/javadoc/axyra-sheets/1.0.0/index.html"
+axyra_version: "1.0.0"
 # .NET uses the same examples repository, with an independent package version.
 axyra_dotnet: "/axyra/sheets/dotnet"
 axyra_dotnet_tutorial: "/axyra/sheets/dotnet/quick-start"
 axyra_dotnet_guides: "/axyra/sheets/dotnet/guides"
 axyra_dotnet_devref: "/axyra/sheets/dotnet/dev-ref"
-axyra_dotnet_version: "1.0.0-fl.20261116"
-axyra_dotnet_feed_url: "https://mavensync.zkoss.org/eval/nuget/index.json"
+axyra_dotnet_version: "1.0.0"
+axyra_dotnet_feed_url: "https://mavensync.zkoss.org/maven2/nuget/index.json"
 axyra_dotnet_examples: "https://github.com/keikai/axyra-sheets-examples/blob/main/dotnet"
-# Axyra Sheets is not on Maven Central. Public examples use the evaluation
-# build; authenticated EE customers can use the commercial repository below.
-axyra_repo_url: "https://mavensync.zkoss.org/eval"
-axyra_repo_id: "keikai-eval"
-axyra_ee_version: "1.0.0-Beta"
-axyra_ee_repo_url: "https://maven.zkoss.org/repo/keikai/ee"
-axyra_ee_repo_id: "keikai-ee"
+# Axyra Sheets is not on Maven Central. From 1.0.0 there is one jar per version in
+# one public repository: it runs as an evaluation copy until a license key is set.
+# The -Eval versions and the eval/EE repositories take no new versions.
+axyra_repo_url: "https://mavensync.zkoss.org/maven2"
+axyra_repo_id: "axyra"
 # Leave updates_endpoint empty to complete sign-up on the contact page.
 # Direct POST requires a single Access-Control-Allow-Origin for doc.keikai.io.
 axyra_leads:

@@ -95,7 +95,7 @@ exports. Use a full workbook for editing, calculation, or rendering.
 ## Migrate a C# report
 
 > Replace the ClosedXML export in this project with Axyra.Sheets. Run both
-> implementations on the same fixture. Compare sheet names, cell types,
+> implementations on the same sample workbook. Compare sheet names, cell types,
 > formulas, number formats, and frozen panes. List any differences and keep
 > the original output as a baseline.
 

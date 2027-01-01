@@ -112,8 +112,8 @@ columnar workbook saves to an ordinary `.xlsx`.
 
 # Reading large files
 
-There is no streaming reader. Opening a workbook parses it into the model, so
-peak memory scales with the file.
+Reading is not streamed: opening a workbook parses it into the model, so peak
+memory scales with the file.
 
 What actually helps, in order of effect:
 

@@ -101,12 +101,12 @@ appear correctly in PDF and image output — not only in Excel.
 ```java
 import io.keikai.axyra.sheets.content.Validation;
 
-range.setValidation(Validation.list("APAC", "EMEA", "Americas"));
-range.setValidation(Validation.wholeNumber("between", "1", "100"));
-range.setValidation(Validation.decimal("greaterThan", "0", null));
-range.setValidation(Validation.date("between", "DATE(2026,1,1)", "DATE(2026,12,31)"));
-range.setValidation(Validation.textLength("lessThanOrEqual", "40", null));
-range.setValidation(Validation.custom("AND(A1>0, A1<B1)"));
+range.addValidation(Validation.list("APAC", "EMEA", "Americas"));
+range.addValidation(Validation.wholeNumber("between", "1", "100"));
+range.addValidation(Validation.decimal("greaterThan", "0", null));
+range.addValidation(Validation.date("between", "DATE(2026,1,1)", "DATE(2026,12,31)"));
+range.addValidation(Validation.textLength("lessThanOrEqual", "40", null));
+range.addValidation(Validation.custom("AND(A1>0, A1<B1)"));
 ```
 
 The builder adds the input message, the error alert, and the dropdown behaviour:
@@ -126,10 +126,6 @@ A list rule shows its in-cell dropdown arrow unless you call
 `showDropdown(false)`, which hides it (written as OOXML `showDropDown="1"`, whose
 name reads the other way round). `Validation.list(...)` writes a quoted list and
 shows the arrow.
-
-0.1.0 builds: `Validation.list(...)` wrote the items unquoted, and both it and
-`showDropdown(true)` hid the arrow. On those builds, use the builder and omit
-`showDropdown`, which shows the arrow on every build.
 
 Validation is metadata: Axyra Sheets stores and preserves it, and a consuming
 application enforces it. Writing a value that violates a rule is not rejected —
@@ -177,11 +173,12 @@ cell.setHyperlink("https://keikai.io");
 cell.setHyperlink(Hyperlink.url("https://keikai.io", "Keikai"));
 cell.setHyperlink(Hyperlink.internal("Summary!A1", "Back to summary"));
 cell.setHyperlink(Hyperlink.email("sales@example.com", "Quote request", "Email sales"));
-cell.removeHyperlink();
 
-Hyperlink link = cell.hyperlink();
+Hyperlink link = cell.hyperlink();   // null when the cell has no hyperlink
 link.isInternal();
 link.isEmail();
+
+cell.removeHyperlink();              // afterwards cell.hyperlink() is null
 ```
 
 # Form controls

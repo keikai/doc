@@ -2,7 +2,7 @@
 
 Select a workflow from the user's input, output, scale, and deployment constraints.
 Reuse source routing in [sources.md](sources.md) instead of inventing API names. Facts below
-were verified on `1.0.0-Beta-Eval`; recheck them for the resolved build.
+apply to 1.0.0; recheck them against the resolved version.
 
 ## Database or JSON to Excel
 
@@ -41,9 +41,8 @@ Use a full workbook for formulas, charts, layout, and rendering.
 sheet name, or a page range that selects nothing, throws.
 
 **Fonts:**
-- Rendering scans the usual macOS and Linux font directories, **but not
-  `C:\Windows\Fonts`**. On Windows, pass it (or an application font folder) in
-  `fontDirs`/`addFontDir`.
+- Rendering scans the usual macOS and Linux font directories. On Windows, add
+  `C:\Windows\Fonts` (or an application font folder) through `fontDirs`/`addFontDir`.
 - Metric-compatible fallbacks are bundled: Calibri→Carlito, Cambria→Caladea,
   Arial→Liberation Sans.
 - CJK text needs installed CJK fonts, such as Noto.

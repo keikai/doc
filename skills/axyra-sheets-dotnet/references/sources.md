@@ -7,23 +7,23 @@ Axyra Sheets for .NET is consumed as the NuGet package `Axyra.Sheets` (targets
 instruction here must work from the package the project already resolves, the public
 docs, and this skill.
 
-Evaluation builds are prerelease versions (`1.0.0-fl.<date>`) on the feed
-`https://mavensync.zkoss.org/eval/nuget/index.json`; licensed customers receive a
-release `.nupkg` and install it from a local folder source. Prefer the version already
-selected by the user's project; never replace a licensed package with an evaluation
-build merely to avoid configuring a package source.
+The release is the stable version `1.0.0` on the feed
+`https://mavensync.zkoss.org/maven2/nuget/index.json`. One package serves evaluation and
+licensed use: without a license key it runs in evaluation mode, and a key unlocks it. Pre-1.0.0
+prerelease builds came from a separate feed that takes no new versions. Prefer the
+version already selected by the user's project.
 
 ```xml
 <!-- nuget.config beside the solution; nuget.org stays available -->
 <configuration>
   <packageSources>
-    <add key="axyra-eval" value="https://mavensync.zkoss.org/eval/nuget/index.json" />
+    <add key="axyra" value="https://mavensync.zkoss.org/maven2/nuget/index.json" />
   </packageSources>
 </configuration>
 ```
 
-`dotnet add package Axyra.Sheets --prerelease` (or `--version <exact>`) adds the
-reference; without either, prerelease versions are ignored.
+`dotnet add package Axyra.Sheets` adds the reference to the latest stable version;
+`--version <exact>` pins one.
 
 | Source | Where | Notes |
 |---|---|---|
@@ -33,9 +33,9 @@ reference; without either, prerelease versions are ignored.
 | Product docs | https://doc.keikai.io/axyra/sheets/dotnet/ | .NET tutorial, developer reference and C# task guides |
 | Runnable examples | https://github.com/keikai/axyra-sheets-examples/tree/main/dotnet | C# examples; Java counterparts live under `java/` |
 
-Never require, clone, or ask for access to the engine's implementation repository,
-and never cite it as evidence — a customer session will not have it. Record the
-package version of whichever sources were used when diagnosing mismatches.
+The engine source is not distributed; work from the public docs, the resolved
+package and the examples. Record the package version of whichever sources were used
+when diagnosing mismatches.
 
 ## API truth
 
@@ -110,7 +110,7 @@ Write a throwaway console project for experiments:
 ```sh
 dotnet new console -o axyra-try && cd axyra-try   # .NET 10 SDK templates offer only net10.0:
                                                   # edit <TargetFramework> for net8.0
-dotnet add package Axyra.Sheets --version 1.0.0-fl.20261116   # needs the feed in nuget.config
+dotnet add package Axyra.Sheets --version 1.0.0   # needs the feed in nuget.config
 dotnet run
 ```
 

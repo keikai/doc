@@ -35,24 +35,12 @@ The package carries `osx-arm64`, `osx-x64`, `linux-x64`, `linux-arm64`, and
 (Alpine), 32-bit platforms — has no library, and the first use fails with
 `DllNotFoundException`.
 
-# The development override
+# Loading from a fixed path
 
-```shell
-AXYRA_NATIVE_PATH=/abs/path/to/libaxyra.dylib dotnet run
-```
-
-This bypasses the packaged libraries and loads that file, and is how you run
-against a library you just built yourself. The engine's own test suite uses it,
-and it is the fastest edit-build-run loop when you are working on the native
-side.
-
-Set it in the environment before the process starts (in your shell, a
-`launchSettings.json` profile, or the container's environment). The library
-loads once per process, so setting the variable from code after the first use
-of the API has no effect.
-
-Do not use it in production: it hard-codes an absolute path and bypasses the
-per-platform lookup, so an architecture mismatch surfaces only as a load error.
+Setting the `AXYRA_NATIVE_PATH` environment variable to a library file loads the
+native library from that exact path instead of the packaged location, which can
+help with diagnostics or locked-down deployments. Set it before the process
+starts; the library loads once per process.
 
 # Failure modes
 
@@ -73,7 +61,7 @@ Typical situations:
 
 | Symptom | Cause |
 |---|---|
-| Works locally, fails in the container | The classic one. The container's platform differs from your machine's — for example an Alpine (musl) base image, which is not supported. |
+| Works locally, fails in the container | The container's platform differs from your machine's — for example an Alpine (musl) base image, which is not supported. |
 | Works with `dotnet run`, fails after `dotnet publish -r <rid>` on another machine | The publish was for a different runtime identifier than the machine it runs on. |
 | Works in the build output, fails after copying files by hand | The `runtimes/` folder, or the application's `.deps.json`, was not copied. Deploy the whole publish folder. |
 

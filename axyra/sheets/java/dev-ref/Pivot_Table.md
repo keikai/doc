@@ -43,8 +43,7 @@ pivot.refresh();
 the cache and writes the grid; it returns the number of cells written. Batch your
 layout changes and refresh once. Saving and rendering refresh the pivot for you,
 but until then its cells are empty, so call `refresh()` before reading them in
-code. (0.1.0 builds did not refresh on save or render: call `refresh()` before
-either there.)
+code.
 
 `addPageField` is an alias of `addFilterField` (the OOXML name for a report
 filter).

@@ -1,4 +1,4 @@
-# Workbook template copies and defined names — 1.0.0-Beta-Eval
+# Workbook template copies and defined names
 
 Use for copying an existing workbook and filling named ranges, including separate
 workbooks in worker tasks. This is not TemplateMarkers expansion. This card is

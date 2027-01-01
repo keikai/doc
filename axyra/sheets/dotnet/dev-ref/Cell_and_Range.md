@@ -223,8 +223,11 @@ r.AutoMerge(true);
 Column numbers inside a range operation (sort keys, duplicate keys) count from the
 range's first column, not the sheet's. `AutoFill` follows Excel's fill handle: the
 destination must be on the same sheet and extend the source along one axis. It
-continues numeric series, repeats text, and shifts relative references in
-formulas.
+continues numeric series, continues a number in text ("Item 1" fills Item 2,
+Item 3), repeats other text, and shifts relative references in formulas.
+
+To fill a date series, seed two dates (for example 2026-01-01 and 2026-01-02); a
+single date is copied.
 
 `CopyTo` with a `PasteType` covers paste-special: `Values`, `Formulas`, `Formats`,
 or `Comments`. Without it, everything is copied.

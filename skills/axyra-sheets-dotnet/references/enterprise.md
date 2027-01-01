@@ -2,7 +2,7 @@
 
 Select a workflow from the user's input, output, scale, and deployment constraints.
 Reuse source routing in [sources.md](sources.md) instead of inventing API names. Facts below
-were verified on `1.0.0-fl.20261116`; recheck them for the resolved build.
+apply to 1.0.0; recheck them against the resolved version.
 
 ## Database or JSON to Excel
 
@@ -74,14 +74,13 @@ byte[] pdf = wb.ToPdf();                               // same document as bytes
 
 **Selection rules:** by default all visible sheets are exported; hidden sheets are
 exported when selected explicitly. An unknown sheet name, or a page range that selects
-nothing, throws `AxyraException` ("pdf render: Invalid export options: ...").
+nothing, throws `ArgumentException` ("pdf render: Invalid export options: ...").
 
 **Fonts:**
-- Rendering scans the system font directories. The Java SDK measured that
-  `C:\Windows\Fonts` is not scanned; not re-verified for .NET on Windows, so on
-  Windows pass it (or an application font folder) in `FontDirectories`.
-- Metric-compatible fallbacks are bundled: Calibri→Carlito (verified in PDF output on
-  macOS), Cambria→Caladea, Arial→Liberation Sans.
+- Rendering scans the usual macOS and Linux font directories. On Windows, add
+  `C:\Windows\Fonts` (or an application font folder) through `FontDirectories`.
+- Metric-compatible fallbacks are bundled: Calibri→Carlito, Cambria→Caladea,
+  Arial→Liberation Sans.
 - CJK text needs installed CJK fonts, such as Noto.
 
 Recalculate after edits when results are needed. Do not promise exact Excel visual

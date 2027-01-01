@@ -1,6 +1,15 @@
-# Axyra Sheets API index — 1.0.0-Beta-Eval
+# Axyra Sheets API index — 1.0.0
 
-Public type declarations give imports; member lines give signatures.
+Generated with `javap -public` from `axyra-sheets-1.0.0.jar` (every public
+type except `internal`). One member per line: `Type.method(params) → return`. The
+`io.keikai.axyra.sheets.` and `java.*` package prefixes are dropped, nested types are
+written `Outer.Inner`, and each type line (`Type :: kind in package`) gives the import.
+Signatures only: behavior is in SKILL.md and the pitfalls files.
+
+**Do not read this file whole — grep it**, for example:
+`grep -E '^Sheet\.(set|cell)' api-index.md`, `grep -i '^pdfoptions' api-index.md`,
+`grep ' :: ' api-index.md` (all types with their packages). If the project resolves
+another version, confirm with `javap` on that JAR.
 
 AggregateFunction :: class in io.keikai.axyra.sheets (extends Enum<AggregateFunction>)
 AggregateFunction.SUM (field AggregateFunction)
@@ -16,8 +25,6 @@ AggregateFunction.VAR (field AggregateFunction)
 AggregateFunction.VARP (field AggregateFunction)
 AggregateFunction.values() → static AggregateFunction[]
 AggregateFunction.valueOf(String) → static AggregateFunction
-AggregateFunction.ooxml() → String
-AggregateFunction.fromOoxml(String) → static AggregateFunction
 AxyraException :: class in io.keikai.axyra.sheets (extends RuntimeException)
 new AxyraException(String)
 new AxyraException(String, Throwable)
@@ -50,7 +57,6 @@ BorderStyle.SLANT_DASH_DOT (field BorderStyle)
 BorderStyle.values() → static BorderStyle[]
 BorderStyle.valueOf(String) → static BorderStyle
 BorderStyle.token() → String
-BorderStyle.from(String) → static BorderStyle
 CalcMode :: class in io.keikai.axyra.sheets.calc (extends Enum<CalcMode>)
 CalcMode.AUTOMATIC (field CalcMode)
 CalcMode.MANUAL (field CalcMode)
@@ -407,8 +413,6 @@ Color.theme(int) → static Color
 Color.theme(int, double) → static Color
 Color.auto() → static Color
 Color.parse(String) → static Color
-Color.fromJson(Object) → static Color
-Color.toJsonValue() → Object
 Color.isRgb() → boolean
 Color.isIndexed() → boolean
 Color.isTheme() → boolean
@@ -469,6 +473,7 @@ ConditionalFormat.barBorderColor() → String
 ConditionalFormat.negativeFillColor() → String
 ConditionalFormat.negativeBorderColor() → String
 ConditionalFormat.axisColor() → String
+ConditionalFormat.ranges() → List<String>
 ConditionalFormat.firstRow() → int
 ConditionalFormat.firstColumn() → int
 ConditionalFormat.lastRow() → int
@@ -477,6 +482,7 @@ ConditionalFormat.Builder :: class in io.keikai.axyra.sheets.content
 new ConditionalFormat.Builder()
 ConditionalFormat.Builder.cellIs(String, String) → ConditionalFormat.Builder
 ConditionalFormat.Builder.between(String, String) → ConditionalFormat.Builder
+ConditionalFormat.Builder.notBetween(String, String) → ConditionalFormat.Builder
 ConditionalFormat.Builder.containsText(String) → ConditionalFormat.Builder
 ConditionalFormat.Builder.beginsWith(String) → ConditionalFormat.Builder
 ConditionalFormat.Builder.endsWith(String) → ConditionalFormat.Builder
@@ -529,30 +535,40 @@ ConditionalFormat.ValueObject.gte() → boolean
 ConsolidateFunction :: class in io.keikai.axyra.sheets (extends Enum<ConsolidateFunction>)
 ConsolidateFunction.AVERAGE (field ConsolidateFunction)
 ConsolidateFunction.COUNT (field ConsolidateFunction)
-ConsolidateFunction.COUNT_A (field ConsolidateFunction)
+ConsolidateFunction.COUNTA (field ConsolidateFunction)
 ConsolidateFunction.MAX (field ConsolidateFunction)
 ConsolidateFunction.MIN (field ConsolidateFunction)
 ConsolidateFunction.PRODUCT (field ConsolidateFunction)
 ConsolidateFunction.STDEV (field ConsolidateFunction)
-ConsolidateFunction.STDEV_P (field ConsolidateFunction)
+ConsolidateFunction.STDEVP (field ConsolidateFunction)
 ConsolidateFunction.SUM (field ConsolidateFunction)
 ConsolidateFunction.VAR (field ConsolidateFunction)
-ConsolidateFunction.VAR_P (field ConsolidateFunction)
+ConsolidateFunction.VARP (field ConsolidateFunction)
 ConsolidateFunction.values() → static ConsolidateFunction[]
 ConsolidateFunction.valueOf(String) → static ConsolidateFunction
+ConsolidateOptions :: class in io.keikai.axyra.sheets (extends Record)
+ConsolidateOptions.BY_POSITION (field ConsolidateOptions)
+new ConsolidateOptions(boolean, boolean)
+ConsolidateOptions.labelsInLeftColumn() → static ConsolidateOptions
+ConsolidateOptions.labelsInTopRow() → static ConsolidateOptions
+ConsolidateOptions.labelsInTopRowAndLeftColumn() → static ConsolidateOptions
+ConsolidateOptions.topRow() → boolean
+ConsolidateOptions.leftColumn() → boolean
 CsvOptions :: class in io.keikai.axyra.sheets.io
-new CsvOptions()
-CsvOptions.create() → static CsvOptions
-CsvOptions.sheet(int) → CsvOptions
-CsvOptions.sheet(String) → CsvOptions
-CsvOptions.delimiter(char) → CsvOptions
-CsvOptions.values(CsvOptions.Values) → CsvOptions
-CsvOptions.utf8Bom(boolean) → CsvOptions
+CsvOptions.builder() → static CsvOptions.Builder
+CsvOptions.toBuilder() → CsvOptions.Builder
 CsvOptions.sheetIndex() → int
 CsvOptions.sheetName() → String
 CsvOptions.delimiter() → char
 CsvOptions.values() → CsvOptions.Values
 CsvOptions.utf8Bom() → boolean
+CsvOptions.Builder :: class in io.keikai.axyra.sheets.io
+CsvOptions.Builder.sheet(int) → CsvOptions.Builder
+CsvOptions.Builder.sheet(String) → CsvOptions.Builder
+CsvOptions.Builder.delimiter(char) → CsvOptions.Builder
+CsvOptions.Builder.values(CsvOptions.Values) → CsvOptions.Builder
+CsvOptions.Builder.utf8Bom(boolean) → CsvOptions.Builder
+CsvOptions.Builder.build() → CsvOptions
 CsvOptions.Values :: class in io.keikai.axyra.sheets.io (extends Enum<CsvOptions.Values>)
 CsvOptions.Values.FORMATTED (field CsvOptions.Values)
 CsvOptions.Values.RAW (field CsvOptions.Values)
@@ -654,7 +670,6 @@ DynamicFilterType.ABOVE_AVERAGE (field DynamicFilterType)
 DynamicFilterType.BELOW_AVERAGE (field DynamicFilterType)
 DynamicFilterType.values() → static DynamicFilterType[]
 DynamicFilterType.valueOf(String) → static DynamicFilterType
-DynamicFilterType.code() → String
 ErrorBars :: class in io.keikai.axyra.sheets.content (extends Record)
 new ErrorBars(String, String, String, Double, boolean)
 ErrorBars.fixed(double) → static ErrorBars
@@ -681,7 +696,6 @@ FilterOperator.LESS_THAN (field FilterOperator)
 FilterOperator.LESS_THAN_OR_EQUAL (field FilterOperator)
 FilterOperator.values() → static FilterOperator[]
 FilterOperator.valueOf(String) → static FilterOperator
-FilterOperator.code() → int
 FindFormat :: class in io.keikai.axyra.sheets (extends Record)
 new FindFormat(Color, Color, Boolean, Boolean, String)
 FindFormat.of() → static FindFormat
@@ -702,8 +716,6 @@ FontVertical.SUPERSCRIPT (field FontVertical)
 FontVertical.SUBSCRIPT (field FontVertical)
 FontVertical.values() → static FontVertical[]
 FontVertical.valueOf(String) → static FontVertical
-FontVertical.token() → String
-FontVertical.from(String) → static FontVertical
 FormControl :: class in io.keikai.axyra.sheets.content
 FormControl.checkBox(String) → static FormControl.Builder
 FormControl.optionButton(String) → static FormControl.Builder
@@ -766,12 +778,11 @@ FormControlType.GROUP_BOX (field FormControlType)
 FormControlType.UNKNOWN (field FormControlType)
 FormControlType.values() → static FormControlType[]
 FormControlType.valueOf(String) → static FormControlType
-FormControlType.code() → String
-FormControlType.fromCode(String) → static FormControlType
 Formats :: class in io.keikai.axyra.sheets.format
 Formats.format(double, String) → static String
 Formats.format(double, String, String) → static String
 Formats.parse(String) → static ParsedValue
+Formats.parse(String, String) → static ParsedValue
 FormulaPolicy :: class in io.keikai.axyra.sheets.io (extends Enum<FormulaPolicy>)
 FormulaPolicy.KEEP (field FormulaPolicy)
 FormulaPolicy.BLANK (field FormulaPolicy)
@@ -798,13 +809,13 @@ HAlign.CENTER_CONTINUOUS (field HAlign)
 HAlign.DISTRIBUTED (field HAlign)
 HAlign.values() → static HAlign[]
 HAlign.valueOf(String) → static HAlign
-HAlign.token() → String
-HAlign.from(String) → static HAlign
 HtmlOptions :: class in io.keikai.axyra.sheets.io
-new HtmlOptions()
-HtmlOptions.create() → static HtmlOptions
-HtmlOptions.singleFile(boolean) → HtmlOptions
+HtmlOptions.builder() → static HtmlOptions.Builder
+HtmlOptions.toBuilder() → HtmlOptions.Builder
 HtmlOptions.singleFile() → boolean
+HtmlOptions.Builder :: class in io.keikai.axyra.sheets.io
+HtmlOptions.Builder.singleFile(boolean) → HtmlOptions.Builder
+HtmlOptions.Builder.build() → HtmlOptions
 Hyperlink :: class in io.keikai.axyra.sheets.content (extends Record)
 new Hyperlink(String, String, String)
 Hyperlink.url(String) → static Hyperlink
@@ -834,12 +845,12 @@ ImageOptions.Builder.addFontDir(String) → ImageOptions.Builder
 ImageOptions.Builder.build() → ImageOptions
 ImportOptions :: class in io.keikai.axyra.sheets (extends Record)
 new ImportOptions(String[], boolean, String[], CellStyle)
+ImportOptions.columns() → String[]
+ImportOptions.columnLabels() → String[]
 ImportOptions.defaults() → static ImportOptions
 ImportOptions.builder() → static ImportOptions.Builder
 ImportOptions.toBuilder() → ImportOptions.Builder
-ImportOptions.columns() → String[]
 ImportOptions.headers() → boolean
-ImportOptions.columnLabels() → String[]
 ImportOptions.headerStyle() → CellStyle
 ImportOptions.Builder :: class in io.keikai.axyra.sheets
 ImportOptions.Builder.columns(String...) → ImportOptions.Builder
@@ -862,9 +873,9 @@ License :: class in io.keikai.axyra.sheets
 License.status() → static LicenseInfo
 License.isFeatureEnabled(String) → static boolean
 LicenseInfo :: class in io.keikai.axyra.sheets (extends Record)
+new LicenseInfo(LicenseStatus, String, String, List<String>, Long, String, String, String, String, String, String, String, String, String, Long, Long)
 new LicenseInfo(LicenseStatus, String, String, List<String>, Long)
 new LicenseInfo(LicenseStatus, String, String, List<String>, Long, String)
-new LicenseInfo(LicenseStatus, String, String, List<String>, Long, String, String, String, String, String, String, String, String, String, Long, Long)
 LicenseInfo.expiresAtInstant() → Instant
 LicenseInfo.validFromInstant() → Instant
 LicenseInfo.maintenanceUntilInstant() → Instant
@@ -957,8 +968,6 @@ PatternType.GRAY_125 (field PatternType)
 PatternType.GRAY_0625 (field PatternType)
 PatternType.values() → static PatternType[]
 PatternType.valueOf(String) → static PatternType
-PatternType.token() → String
-PatternType.from(String) → static PatternType
 PdfOptions :: class in io.keikai.axyra.sheets.io
 PdfOptions.builder() → static PdfOptions.Builder
 PdfOptions.toBuilder() → PdfOptions.Builder
@@ -1001,6 +1010,11 @@ PdfOptions.Fit.HEIGHT (field PdfOptions.Fit)
 PdfOptions.Fit.PAGE (field PdfOptions.Fit)
 PdfOptions.Fit.values() → static PdfOptions.Fit[]
 PdfOptions.Fit.valueOf(String) → static PdfOptions.Fit
+PivotBaseItemRelative :: class in io.keikai.axyra.sheets (extends Enum<PivotBaseItemRelative>)
+PivotBaseItemRelative.PREVIOUS (field PivotBaseItemRelative)
+PivotBaseItemRelative.NEXT (field PivotBaseItemRelative)
+PivotBaseItemRelative.values() → static PivotBaseItemRelative[]
+PivotBaseItemRelative.valueOf(String) → static PivotBaseItemRelative
 PivotCalculatedField :: class in io.keikai.axyra.sheets (extends Record)
 new PivotCalculatedField(String, String)
 PivotCalculatedField.name() → String
@@ -1020,7 +1034,6 @@ PivotDateGroupBy.MINUTES (field PivotDateGroupBy)
 PivotDateGroupBy.SECONDS (field PivotDateGroupBy)
 PivotDateGroupBy.values() → static PivotDateGroupBy[]
 PivotDateGroupBy.valueOf(String) → static PivotDateGroupBy
-PivotDateGroupBy.wire() → String
 PivotField :: class in io.keikai.axyra.sheets (extends Record)
 new PivotField(String, int, AggregateFunction, String, String, boolean)
 PivotField.name() → String
@@ -1052,19 +1065,19 @@ PivotLabelFilterType.EQUALS (field PivotLabelFilterType)
 PivotLabelFilterType.ENDS_WITH (field PivotLabelFilterType)
 PivotLabelFilterType.values() → static PivotLabelFilterType[]
 PivotLabelFilterType.valueOf(String) → static PivotLabelFilterType
-PivotLabelFilterType.wire() → String
 PivotLayout :: class in io.keikai.axyra.sheets (extends Enum<PivotLayout>)
 PivotLayout.COMPACT (field PivotLayout)
 PivotLayout.OUTLINE (field PivotLayout)
 PivotLayout.TABULAR (field PivotLayout)
 PivotLayout.values() → static PivotLayout[]
 PivotLayout.valueOf(String) → static PivotLayout
-PivotLayout.engineName() → String
 PivotShowDataAs :: class in io.keikai.axyra.sheets (extends Record)
+new PivotShowDataAs(PivotShowDataAsType, String, String, PivotBaseItemRelative)
 new PivotShowDataAs(PivotShowDataAsType, String, String)
 PivotShowDataAs.type() → PivotShowDataAsType
 PivotShowDataAs.baseField() → String
 PivotShowDataAs.baseItem() → String
+PivotShowDataAs.baseItemRelative() → PivotBaseItemRelative
 PivotShowDataAsType :: class in io.keikai.axyra.sheets (extends Enum<PivotShowDataAsType>)
 PivotShowDataAsType.NORMAL (field PivotShowDataAsType)
 PivotShowDataAsType.PERCENT_OF_TOTAL (field PivotShowDataAsType)
@@ -1083,7 +1096,6 @@ PivotShowDataAsType.PERCENT_OF_PARENT_COLUMN (field PivotShowDataAsType)
 PivotShowDataAsType.RUNNING_TOTAL_PERCENT (field PivotShowDataAsType)
 PivotShowDataAsType.values() → static PivotShowDataAsType[]
 PivotShowDataAsType.valueOf(String) → static PivotShowDataAsType
-PivotShowDataAsType.wire() → String
 PivotStyle :: class in io.keikai.axyra.sheets (extends Record)
 new PivotStyle(String, boolean, boolean, boolean, boolean, boolean)
 PivotStyle.of(String) → static PivotStyle
@@ -1146,6 +1158,7 @@ PivotTableView.ungroupField(String) → boolean
 PivotTableView.fieldGroup(String) → PivotFieldGroup
 PivotTableView.setShowDataAs(int, PivotShowDataAsType) → boolean
 PivotTableView.setShowDataAs(int, PivotShowDataAsType, String, String) → boolean
+PivotTableView.setShowDataAs(int, PivotShowDataAs) → boolean
 PivotTableView.clearShowDataAs(int) → boolean
 PivotTableView.showDataAs(int) → PivotShowDataAs
 PivotTableView.addCalculatedField(String, String) → void
@@ -1192,7 +1205,6 @@ PivotValueFilterType.NOT_EQUAL (field PivotValueFilterType)
 PivotValueFilterType.BETWEEN (field PivotValueFilterType)
 PivotValueFilterType.values() → static PivotValueFilterType[]
 PivotValueFilterType.valueOf(String) → static PivotValueFilterType
-PivotValueFilterType.wire() → String
 ProtectedRange :: class in io.keikai.axyra.sheets.content (extends Record)
 new ProtectedRange(String, String, boolean)
 ProtectedRange.name() → String
@@ -1231,7 +1243,7 @@ Range.sort(int, boolean) → void
 Range.sortLeftToRight(SortKey...) → void
 Range.autoFill(Range) → void
 Range.removeDuplicates(int[], boolean) → int
-Range.setValidation(Validation) → void
+Range.addValidation(Validation) → void
 Range.addConditionalFormat(ConditionalFormat) → void
 Range.createTable(String, String...) → void
 Range.merge() → void
@@ -1291,15 +1303,17 @@ RichText.RunInfo.underline() → boolean
 RichText.RunInfo.strike() → boolean
 RichText.RunInfo.color() → Color
 SaveOptions :: class in io.keikai.axyra.sheets.io
-new SaveOptions()
-SaveOptions.create() → static SaveOptions
-SaveOptions.formulaPolicy(FormulaPolicy) → SaveOptions
-SaveOptions.skipComments(boolean) → SaveOptions
-SaveOptions.skipHyperlinks(boolean) → SaveOptions
+SaveOptions.builder() → static SaveOptions.Builder
+SaveOptions.toBuilder() → SaveOptions.Builder
 SaveOptions.formulaPolicy() → FormulaPolicy
 SaveOptions.formulaPolicyExplicit() → boolean
 SaveOptions.skipComments() → boolean
 SaveOptions.skipHyperlinks() → boolean
+SaveOptions.Builder :: class in io.keikai.axyra.sheets.io
+SaveOptions.Builder.formulaPolicy(FormulaPolicy) → SaveOptions.Builder
+SaveOptions.Builder.skipComments(boolean) → SaveOptions.Builder
+SaveOptions.Builder.skipHyperlinks(boolean) → SaveOptions.Builder
+SaveOptions.Builder.build() → SaveOptions
 Sheet :: class in io.keikai.axyra.sheets
 Sheet.name() → String
 Sheet.index() → int
@@ -1419,6 +1433,8 @@ Sheet.textToColumns(String, String) → int
 Sheet.textToColumns(String, String, boolean) → int
 Sheet.textToColumns(String, int, int, String, boolean) → int
 Sheet.validations() → List<Validation>
+Sheet.addValidation(List<String>, Validation) → void
+Sheet.addConditionalFormat(List<String>, ConditionalFormat) → void
 Sheet.clearValidations() → void
 Sheet.removeValidation(int) → boolean
 Sheet.conditionalFormats() → List<ConditionalFormat>
@@ -1440,7 +1456,7 @@ Sheet.addChart(Chart) → int
 Sheet.addPivotChart(int, String, int, int, int, int) → int
 Sheet.charts() → List<Chart>
 Sheet.chart(int) → ChartView
-Sheet.replaceChart(int, Chart) → void
+Sheet.replaceChart(int, Chart) → boolean
 Sheet.clearCharts() → void
 Sheet.removeChart(int) → boolean
 Sheet.addCheckbox(String, int, int, int, int, String) → int
@@ -1469,6 +1485,7 @@ Sheet.setPictureLinkTarget(int, String) → boolean
 Sheet.setHeaderFooterPicture(String, byte[], String, double, double) → boolean
 Sheet.headerFooterPictureData(String) → byte[]
 Sheet.removeHeaderFooterPicture(String) → boolean
+Sheet.addOleObject(String, String, byte[], byte[], String, int, int, int, int) → int
 Sheet.anchorOleObject(int, byte[], String, int, int, int, int) → boolean
 Sheet.pictureData(int) → byte[]
 Sheet.pictureFormat(int) → String
@@ -1528,7 +1545,7 @@ Sheet.zoom() → int
 Sheet.protect() → void
 Sheet.protect(String) → void
 Sheet.protect(String, SheetProtection) → void
-Sheet.unprotect() → void
+Sheet.removeProtection() → void
 Sheet.unprotect(String) → boolean
 Sheet.isProtected() → boolean
 Sheet.isProtectedWithPassword() → boolean
@@ -1568,6 +1585,7 @@ Sheet.autoFitColumn(int) → void
 Sheet.subtotal(int firstDataRow, int lastRow, int groupByColumn, SubtotalFunction function, int... totalColumns) → int
 Sheet.subtotal(int firstRow, int lastRow, int groupByColumn, boolean hasHeaders, SubtotalFunction function, int... totalColumns) → int
 Sheet.consolidate(int destinationRow, int destinationColumn, ConsolidateFunction function, Range... sources) → int[]
+Sheet.consolidate(int, int, ConsolidateFunction, ConsolidateOptions, Range...) → int[]
 Sheet.addSparkline(String type, String dataRef, String location) → int
 Sheet.setSparklineStyle(int, SparklineStyle) → boolean
 Sheet.sparklineGroupCount() → int
@@ -1588,16 +1606,16 @@ Sheet.shapeStyleXml(int) → String
 Sheet.shapeRotation(int) → double
 Sheet.shapeFlip(int) → boolean[]
 Sheet.shapeAnchor(int) → int[]
-Sheet.setShapeFillColor(int, Color) → void
-Sheet.setShapeLineColor(int, Color) → void
-Sheet.setShapeStyleXml(int, String) → void
-Sheet.setShapeRotation(int, double) → void
-Sheet.setShapeText(int, String) → void
-Sheet.setShapeFlip(int, boolean, boolean) → void
+Sheet.setShapeFillColor(int, Color) → boolean
+Sheet.setShapeLineColor(int, Color) → boolean
+Sheet.setShapeStyleXml(int, String) → boolean
+Sheet.setShapeRotation(int, double) → boolean
+Sheet.setShapeText(int, String) → boolean
+Sheet.setShapeFlip(int, boolean, boolean) → boolean
 Sheet.shapeHyperlink(int) → String
-Sheet.setShapeHyperlink(int, String) → void
+Sheet.setShapeHyperlink(int, String) → boolean
 Sheet.shapeAltText(int) → String
-Sheet.setShapeAltText(int, String) → void
+Sheet.setShapeAltText(int, String) → boolean
 Sheet.shapeName(int) → String
 Sheet.setShapeName(int, String) → boolean
 Sheet.renderChartToPng(int, int, int) → byte[]
@@ -1915,8 +1933,6 @@ TimePeriod.LAST_MONTH (field TimePeriod)
 TimePeriod.NEXT_MONTH (field TimePeriod)
 TimePeriod.values() → static TimePeriod[]
 TimePeriod.valueOf(String) → static TimePeriod
-TimePeriod.token() → String
-TimePeriod.from(String) → static TimePeriod
 Timeline :: class in io.keikai.axyra.sheets.content (extends Record)
 new Timeline(String, String, String, String, String, String, Integer, int, int, int, int, int)
 Timeline.fromMap(Map<String,Object>) → static Timeline
@@ -1968,8 +1984,6 @@ Underline.SINGLE_ACCOUNTING (field Underline)
 Underline.DOUBLE_ACCOUNTING (field Underline)
 Underline.values() → static Underline[]
 Underline.valueOf(String) → static Underline
-Underline.token() → String
-Underline.from(String) → static Underline
 UserFunction :: interface in io.keikai.axyra.sheets.formula
 UserFunction.apply(double[]) → double
 VAlign :: class in io.keikai.axyra.sheets.style (extends Enum<VAlign>)
@@ -1980,8 +1994,6 @@ VAlign.JUSTIFY (field VAlign)
 VAlign.DISTRIBUTED (field VAlign)
 VAlign.values() → static VAlign[]
 VAlign.valueOf(String) → static VAlign
-VAlign.token() → String
-VAlign.from(String) → static VAlign
 Validation :: class in io.keikai.axyra.sheets.content
 Validation.list(String...) → static Validation
 Validation.wholeNumber(String, String, String) → static Validation
@@ -2007,6 +2019,7 @@ Validation.showErrorMessage() → boolean
 Validation.inputTitle() → String
 Validation.inputMessage() → String
 Validation.showInputMessage() → boolean
+Validation.ranges() → List<String>
 Validation.firstRow() → int
 Validation.firstColumn() → int
 Validation.lastRow() → int
@@ -2136,12 +2149,12 @@ Workbook.comments() → String
 Workbook.setComments(String) → void
 Workbook.lastModifiedBy() → String
 Workbook.setLastModifiedBy(String) → void
-Workbook.lastPrinted() → String
-Workbook.setLastPrinted(String) → void
-Workbook.created() → String
-Workbook.setCreated(String) → void
-Workbook.modified() → String
-Workbook.setModified(String) → void
+Workbook.lastPrinted() → Instant
+Workbook.setLastPrinted(Instant) → void
+Workbook.created() → Instant
+Workbook.setCreated(Instant) → void
+Workbook.modified() → Instant
+Workbook.setModified(Instant) → void
 Workbook.revision() → String
 Workbook.setRevision(String) → void
 Workbook.contentStatus() → String
@@ -2182,8 +2195,8 @@ Workbook.theme() → Theme
 Workbook.setTheme(Theme) → void
 Workbook.defaultStyle() → CellStyle
 Workbook.setDefaultFont(CellStyle) → void
-Workbook.formulaToR1C1(String formula, int oneBasedAnchorRow, int oneBasedAnchorColumn) → String
-Workbook.formulaToA1(String formula, int oneBasedAnchorRow, int oneBasedAnchorColumn) → String
+Workbook.formulaToR1C1(String formula, int zeroBasedAnchorRow, int zeroBasedAnchorColumn) → String
+Workbook.formulaToA1(String formula, int zeroBasedAnchorRow, int zeroBasedAnchorColumn) → String
 Workbook.precedents(Sheet, int, int) → List<CellRef>
 Workbook.dependents(Sheet, int, int) → List<CellRef>
 Workbook.allDependents(Sheet, int, int) → List<CellRef>
@@ -2212,7 +2225,7 @@ Workbook.range(String) → Range
 Workbook.goalSeek(Cell, double, Cell) → double
 Workbook.protect(boolean) → void
 Workbook.protect(boolean, boolean) → void
-Workbook.unprotect() → void
+Workbook.removeProtection() → void
 Workbook.isStructureLocked() → boolean
 Workbook.protectStructure(String) → void
 Workbook.protectStructure(String, boolean) → void
@@ -2242,7 +2255,6 @@ XmlMap.schema() → String
 XmlMap.bindings() → List<XmlMapBinding>
 XmlMapBinding :: class in io.keikai.axyra.sheets.content (extends Record)
 new XmlMapBinding(String, String, String, String, String)
-XmlMapBinding.fromMap(Map<String,Object>) → static XmlMapBinding
 XmlMapBinding.column() → String
 XmlMapBinding.xpath() → String
 XmlMapBinding.dataType() → String

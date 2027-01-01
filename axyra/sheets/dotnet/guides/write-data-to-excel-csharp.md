@@ -11,9 +11,9 @@ text; numeric amounts remain numbers and can be used by Excel formulas.
 
 # What you need
 
-Use .NET 8 or later and the `Axyra.Sheets` NuGet package. Configure the evaluation
-feed in `nuget.config` as shown in [Installation]({{ site.axyra_dotnet_devref }}/Installation),
-then add the package version your application targets:
+Use .NET 8 or later and the `Axyra.Sheets` NuGet package. Register the Axyra NuGet
+feed (`{{ site.axyra_dotnet_feed_url }}`) in `nuget.config` as shown in
+[Installation]({{ site.axyra_dotnet_devref }}/Installation), then add the package:
 
 ```sh
 dotnet new console -n WriteExcel
@@ -91,8 +91,8 @@ Console.WriteLine("Saved " + output);
 public sealed record Sale(string OrderId, string Product, double Amount);
 ```
 
-Run `dotnet run`. It prints `Saved output/sales.xlsx`. Reopening the saved file in
-the verification program produces:
+Run `dotnet run`. It prints `Saved output/sales.xlsx`. Opening the saved file
+shows:
 
 | Order ID | Product | Amount |
 |---|---|---|
@@ -100,10 +100,9 @@ the verification program produces:
 | 00043 | Mouse | 80.00 |
 | Total | | 1,330.00 |
 
-The ID in A2 is text, C4 retains `SUM(C2:C3)`, and the header is bold. These saved
-values, formula and formatting are checked by the guide verification harness.
-The total row in this two-record fixture is fixed; use the next pattern for
-variable-length input.
+The ID in A2 is text, C4 retains `SUM(C2:C3)`, and the header is bold. The total
+row in this two-record example is fixed; use the next pattern for variable-length
+input.
 
 # Variable-length totals
 
@@ -185,9 +184,9 @@ while (await reader.ReadAsync(cancellationToken))
 sheet.ImportData(0, 0, sales);
 ```
 
-Add `using System.Data.Common;` for these ADO.NET types. The verification harness
-executes this against an in-memory SQLite database and checks the saved field types
-and values. For very large results, materializing all rows as a list can consume
+Add `using System.Data.Common;` for these ADO.NET types. The pattern works with any
+ADO.NET provider, such as SQL Server, PostgreSQL or SQLite, and text columns stay
+text while numeric columns stay numbers. For very large results, materializing all rows as a list can consume
 substantial memory; use a forward-only export when calculation/rendering is unnecessary.
 
 # Large forward-only exports
@@ -214,9 +213,9 @@ using (var writer = new StreamWorkbook("large-export.xlsx"))
 ```
 
 Commit rows in increasing index order. The writer cannot edit existing workbooks,
-calculate formulas or render PDF. Dates require a registered date style. The guide
-harness exercises this path with 25,000 rows and reopens the output to check the
-text ID, numeric amount and format. See [Streaming]({{ site.axyra_dotnet_devref }}/Streaming).
+calculate formulas or render PDF. Dates require a registered date style. Memory use
+stays flat as rows are added, and the saved file keeps text IDs as text, amounts as
+numbers, and the number format. See [Streaming]({{ site.axyra_dotnet_devref }}/Streaming).
 
 # Verify your export
 

@@ -29,7 +29,7 @@ into the [Developer Reference]({{ site.axyra_dotnet_devref }}) for the full API 
 than restating it.
 
 Every guide uses the `Axyra.Sheets` NuGet package (.NET 8 or later) from the
-evaluation feed; the one-time setup is in
+public Axyra NuGet feed; the one-time setup is in
 [What you need]({{ site.axyra_dotnet }}/guides/create-excel-file-csharp#what-you-need).
 If you are new to Axyra Sheets, start with the
 [Quick Start]({{ site.axyra_dotnet_tutorial }}/quick_start) instead — it is shorter and

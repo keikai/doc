@@ -5,7 +5,7 @@ description: Build Java spreadsheet workflows with Axyra Sheets or migrate POI/A
 
 # Axyra Sheets facts
 
-Version: `io.keikai:axyra-sheets:1.0.0-Beta-Eval`. Package:
+Version: `io.keikai:axyra-sheets:1.0.0`. Package:
 `io.keikai.axyra.sheets`, separate from Keikai UI's `io.keikai.api`.
 The common signatures and imports below are exact for this version; use them
 directly without re-checking. For any other member, grep the
@@ -13,7 +13,7 @@ directly without re-checking. For any other member, grep the
 read it whole or page through it with `sed -n`/`head`:
 `grep -E '^Sheet\.(set|cell)|^PdfOptions\.Builder\.' .skill/axyra-sheets/references/api-index.md`.
 Batch several types in one grep. When execution is allowed, the bounded helper
-works too: `python3 .skill/axyra-sheets/scripts/api_lookup.py --version 1.0.0-Beta-Eval --type Sheet --member setColumnWidth`.
+works too: `python3 .skill/axyra-sheets/scripts/api_lookup.py --version 1.0.0 --type Sheet --member setColumnWidth`.
 The index lists signatures, not behavior.
 
 ```
@@ -29,7 +29,7 @@ Cell.value() → CellValue · setValue(CellValue) · setFormula(String) · formu
   · setDate(LocalDate) · style() · setStyle(CellStyle)
 Range.values() → CellValue[][] · setValues(CellValue[][]) · setNumbers(double[])
   · setFormula(String) · setFormulas(String[][]) · formulas() · autoFill(Range)
-  · copyTo(Sheet, int r, int c) · setStyle(CellStyle) · setValidation(Validation)
+  · copyTo(Sheet, int r, int c) · setStyle(CellStyle) · addValidation(Validation)
   · addConditionalFormat(ConditionalFormat)
 CellValue.number(double) · text(String) · bool(boolean) · blank()
   read: if (v instanceof CellValue.Number n) n.value()
@@ -64,8 +64,9 @@ io.keikai.axyra.sheets.template  TemplateMarkers
 - `Workbook.create()` starts with no sheets. `usedRange()` is null on an empty sheet.
 - `Sheet`, `Range` and `Cell` are workbook-owned views. Reads/writes after the
   owner closes throw; extracted `CellValue` records or serialized bytes are detached.
-- Workbook/sheet/row/column numeric indices are zero-based. A1 text is one-based;
-  formula-conversion anchors are one-based. Formula expressions omit the leading `=`.
+- Workbook/sheet/row/column numeric indices (including `formulaToR1C1` /
+  `formulaToA1` anchors) are zero-based. A1 text is one-based. Formula
+  expressions omit the leading `=`.
 - A sheet's `index()` reflects its current position. Repeated sheet lookups return
   different view objects; Java object identity does not identify a sheet.
 - A defined name is represented by `NamedRange`: `Workbook.findName(name)` returns
@@ -95,7 +96,7 @@ io.keikai.axyra.sheets.template  TemplateMarkers
 
 ## Formats and migration
 
-- This Beta build translates supported formulas into native ODS OpenFormula.
+- Version 1.0.0 translates supported formulas into native ODS OpenFormula.
   `FormulaPolicy.KEEP` rejects formula loss; ODS is not universally values-only.
 - POI rows/cells have no corresponding row-allocation requirement in Axyra.
   Axyra cells are addressed directly. Column widths use characters, whereas POI
@@ -113,8 +114,9 @@ io.keikai.axyra.sheets.template  TemplateMarkers
   `state()`, `reason()`, `isLicensed()`; `Workbook.licenseStatus()` reads global state.
 - The one-argument license overload can reject a token without throwing and fall
   back to evaluation mode. Evaluation adds a first "Axyra Evaluation Copy" sheet,
-  notice rows and page banners. Opens, saves, renders and stream creations share
-  a counter of 100 per process; the 101st throws `evaluation limit reached`.
+  page-header notices and PDF/image banners. Opens, saves, renders and stream creations share
+  a counter of 100 per process, valid for 72 hours after the first; beyond either
+  limit they throw `AxyraException`.
 - One workbook can be used by one thread at a time. Concurrent use of the same
   workbook throws `workbook is already in use`. Separate workbooks run in parallel.
   Read-only serialized template bytes can be shared; each worker/task can open
